@@ -5,8 +5,10 @@ import { Decoration, EditorView, WidgetType, type DecorationSet } from '@codemir
 import {
   addColumn,
   addRow,
+  findMath,
   findTables,
   formatTable,
+  mathToHtml,
   newTable,
   removeColumn,
   removeRow,
@@ -197,9 +199,23 @@ function cellKeys(e: KeyboardEvent, dom: HTMLElement, view: EditorView, row: num
   e.stopPropagation()
 }
 
-/** Shows a cell's Markdown formatted, with the marks dimmed, as the editor does. */
+/** Shows a cell's Markdown formatted, with the marks dimmed, as the editor does; `$formulas$` are drawn as maths. */
 function renderCell(cell: HTMLElement, text: string): void {
   cell.replaceChildren()
+  let at = 0
+  for (const m of findMath(text)) {
+    if (m.block) continue
+    renderMarks(cell, text.slice(at, m.from))
+    const math = document.createElement('span')
+    math.className = 'cm-math cm-table-math'
+    math.innerHTML = mathToHtml(m.tex, false)
+    cell.append(math)
+    at = m.to
+  }
+  renderMarks(cell, text.slice(at))
+}
+
+function renderMarks(cell: HTMLElement, text: string): void {
   for (const span of inlineSpans(text)) {
     if (span.marks.length === 0) {
       cell.append(span.text)
@@ -310,7 +326,7 @@ function fill(dom: HTMLElement, view: EditorView): void {
       state.col = col
       dom.classList.add('editing')
       // While editing, the cell shows its Markdown as written.
-      if (cell.querySelector('.cm-table-mark')) {
+      if (cell.querySelector('.cm-table-mark, .cm-table-math')) {
         cell.textContent = raw()
         const range = document.createRange()
         range.selectNodeContents(cell)

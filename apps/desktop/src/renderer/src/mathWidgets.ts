@@ -1,5 +1,6 @@
 import { EditorState, StateField, type Extension, type Range } from '@codemirror/state'
 import { Decoration, EditorView, WidgetType, type DecorationSet } from '@codemirror/view'
+import { getSearchQuery, searchPanelOpen, setSearchQuery } from '@codemirror/search'
 import { findMath, mathToHtml } from '@writingapp/core'
 
 class MathWidget extends WidgetType {
@@ -28,7 +29,11 @@ function build(state: EditorState): DecorationSet {
   const text = state.doc.toString()
   if (!text.includes('$')) return Decoration.none
   const out: Range<Decoration>[] = []
+  // While finding, a formula holding a match shows its TeX, so the match can be seen.
+  const query = searchPanelOpen(state) ? getSearchQuery(state) : null
+  const finding = query?.valid === true
   for (const m of findMath(text)) {
+    if (finding && !query.getCursor(state.doc, m.from, m.to).next().done) continue
     // Source shows while the cursor or a selection is in or touching the formula.
     if (state.selection.ranges.some((r) => r.from <= m.to && r.to >= m.from)) continue
     const widget = new MathWidget(m.tex, m.display)
@@ -45,7 +50,7 @@ function build(state: EditorState): DecorationSet {
 const field = StateField.define<DecorationSet>({
   create: build,
   update(value, tr) {
-    return tr.docChanged || tr.selection ? build(tr.state) : value
+    return tr.docChanged || tr.selection || tr.effects.some((e) => e.is(setSearchQuery)) ? build(tr.state) : value
   },
   provide: (f) => EditorView.decorations.from(f)
 })
