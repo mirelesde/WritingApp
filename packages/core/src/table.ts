@@ -89,6 +89,21 @@ export function findTables(text: string): TableBlock[] {
   return found
 }
 
+/**
+ * The text with a blank line after every table the next line runs straight into. The editor ends a
+ * table at the first line without a `|`, but GitHub-style parsers read that line as one more row.
+ */
+export function endTablesWithBlankLine(text: string): string {
+  const tables = findTables(text)
+  if (tables.length === 0) return text
+  const lines = text.split('\n')
+  for (const { to } of [...tables].reverse()) {
+    const next = lines[to]
+    if (next !== undefined && next.trim() !== '') lines.splice(to, 0, '')
+  }
+  return lines.join('\n')
+}
+
 function delimiterCell(align: Align, width: number): string {
   const dashes = '-'.repeat(Math.max(3, width))
   if (align === 'center') return ':' + dashes.slice(2) + ':'

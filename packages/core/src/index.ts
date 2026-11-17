@@ -79,6 +79,7 @@ export type { Heading } from './outline'
 export {
   addColumn,
   addRow,
+  endTablesWithBlankLine,
   findTables,
   formatTable,
   newTable,
@@ -136,7 +137,8 @@ export { backlinksTo, completeTitles, findWikiLinks, linkTargets, resolveWikiLin
 export type { Backlink, WikiLink } from './wikiLinks'
 export { markdownToDocx, type DocxOptions } from './docxExport'
 export { docxToMarkdown, type DocxImport, type DocxImportOptions } from './docxImport'
-export { importedMarkdown, rtfToMarkdown, textToMarkdown } from './importText'
+export { importedMarkdown, RTF_IMAGE, rtfToMarkdown, rtfToMarkdownWithImages, textToMarkdown } from './importText'
+export type { RtfImage } from './importText'
 export { findMath, mathToHtml, type MathSpan } from './math'
 export {
   changeCount,

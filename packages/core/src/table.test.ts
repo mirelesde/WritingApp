@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  endTablesWithBlankLine,
   addColumn,
   addRow,
   findTables,
@@ -99,5 +100,18 @@ describe('table edits', () => {
     removeColumn(t, 0)
     expect(t.rows.length).toBe(2)
     expect(t.header.length).toBe(2)
+  })
+})
+
+describe('endTablesWithBlankLine', () => {
+  it('separates a sentence that runs straight on from a table', () => {
+    const out = endTablesWithBlankLine('| a | b |\n|---|---|\n| 1 | 2 |\nAfter it.\n')
+    expect(out).toBe('| a | b |\n|---|---|\n| 1 | 2 |\n\nAfter it.\n')
+  })
+  it('leaves text alone when the table is followed by a blank line or the end', () => {
+    const a = '| a | b |\n|---|---|\n| 1 | 2 |\n\nAfter.'
+    expect(endTablesWithBlankLine(a)).toBe(a)
+    const b = '| a | b |\n|---|---|\n| 1 | 2 |'
+    expect(endTablesWithBlankLine(b)).toBe(b)
   })
 })

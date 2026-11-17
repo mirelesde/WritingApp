@@ -187,3 +187,11 @@ describe('wiki links in exports', () => {
     expect(html).not.toContain('[[')
   })
 })
+
+describe('a table followed by a sentence', () => {
+  it('does not take the sentence as a row', () => {
+    const html = markdownToHtml('| a | b |\n|---|---|\n| 1 | 2 |\nAfter it.\n')
+    expect(html).toContain('<p>After it.</p>')
+    expect(html.match(/<tr>/g)).toHaveLength(2)
+  })
+})

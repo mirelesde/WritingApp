@@ -4,6 +4,7 @@ import { Marked } from 'marked'
 import { stripComments } from './comments'
 import { addHeadingIds, expandContents, markContentsLinks } from './contents'
 import { mathToHtml } from './math'
+import { endTablesWithBlankLine } from './table'
 import { findFootnoteDefs, findFootnoteRefs } from './footnotes'
 import { sanitizeCss, STYLE_BLOCK_OPEN } from './exportStyles'
 import type { FileSystem } from './filesystem'
@@ -66,7 +67,7 @@ const marked = new Marked({
 
 /** Markdown as marked's tokens (with highlight and math), for exporters that build other formats. */
 export function markdownTokens(markdown: string): ReturnType<typeof marked.lexer> {
-  return marked.lexer(markdown)
+  return marked.lexer(endTablesWithBlankLine(markdown))
 }
 
 export function escapeHtml(text: string): string {
@@ -79,7 +80,7 @@ export function escapeHtml(text: string): string {
 
 /** Converts Markdown to an HTML fragment. */
 export function markdownToHtml(source: string): string {
-  const markdown = withoutWikiLinks(source)
+  const markdown = endTablesWithBlankLine(withoutWikiLinks(source))
   const defs = findFootnoteDefs(markdown)
   if (defs.length === 0) return marked.parse(markdown, { async: false })
 
