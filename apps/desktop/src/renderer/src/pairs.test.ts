@@ -1,6 +1,6 @@
 import { EditorState } from '@codemirror/state'
 import { describe, expect, it } from 'vitest'
-import { backspaceInBrackets, typedPair } from './pairs'
+import { backspaceInBrackets, typedBlockOpen, typedPair } from './pairs'
 
 /** Types `typed` at the `|` in `doc` (with `[a,b]` selection support via `{from,to}`). */
 function type(doc: string, typed: string): string {
@@ -71,5 +71,33 @@ describe('Backspace in an empty pair', () => {
     expect(backspaceInBrackets(state)).toBeNull()
     const mixed = EditorState.create({ doc: '(]', selection: { anchor: 1 } })
     expect(backspaceInBrackets(mixed)).toBeNull()
+  })
+})
+
+describe('opening a code fence or formula block', () => {
+  function open(doc: string, typed: string): string | null {
+    const cursor = doc.indexOf('|')
+    const state = EditorState.create({ doc: doc.replace('|', '') })
+    const spec = typedBlockOpen(state, cursor, cursor, typed)
+    if (!spec) return null
+    const next = state.update(spec).state
+    const head = next.selection.main.head
+    return next.doc.toString().slice(0, head) + '|' + next.doc.toString().slice(head)
+  }
+
+  it('adds the closing fence when the third backtick is typed', () => {
+    expect(open('``|', '`')).toBe('```\n|\n```')
+    expect(open('text\n``|', '`')).toBe('text\n```\n|\n```')
+  })
+
+  it('adds the closing $$ when the second dollar sign is typed', () => {
+    expect(open('$|', '$')).toBe('$$\n|\n$$')
+  })
+
+  it('leaves other typing alone', () => {
+    expect(open('word``|', '`')).toBeNull()
+    expect(open('a $|', '$')).toBeNull()
+    expect(open('``|more', '`')).toBeNull()
+    expect(open('|', '`')).toBeNull()
   })
 })

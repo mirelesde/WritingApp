@@ -1,5 +1,6 @@
 import { EditorView } from '@codemirror/view'
 import { htmlToMarkdown, isRichPaste } from '@writingapp/core'
+import { inLiteral } from './literal'
 
 /** Set by Cmd/Ctrl+Shift+V, which pastes the plain text as it is. */
 let plainNext = false
@@ -17,7 +18,8 @@ export const richPaste = EditorView.domEventHandlers({
   paste(event, view) {
     const plain = plainNext
     plainNext = false
-    if (plain) return false
+    // Inside code or a formula, pasted text goes in exactly as copied.
+    if (plain || inLiteral(view.state, view.state.selection.main.from)) return false
     const html = event.clipboardData?.getData('text/html')
     if (!html) return false
     const text = event.clipboardData?.getData('text/plain') ?? ''

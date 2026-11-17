@@ -2,6 +2,7 @@ import { syntaxTree } from '@codemirror/language'
 import { RangeSetBuilder, type EditorState, type Extension, type TransactionSpec } from '@codemirror/state'
 import { Decoration, EditorView, ViewPlugin, WidgetType, keymap, type DecorationSet, type ViewUpdate } from '@codemirror/view'
 import { insertNewlineAndIndent } from '@codemirror/commands'
+import { inLiteral } from './literal'
 
 /** Blocks where Return keeps its usual meaning: continuing a list, finishing a heading, and so on. */
 const OTHER_BLOCKS = new Set([
@@ -64,6 +65,8 @@ const returnKey = (view: EditorView): boolean => {
 /** Shift+Return: a soft line break, which keeps the text in the same paragraph. */
 const shiftReturnKey = (view: EditorView): boolean => {
   if (view.state.readOnly) return false
+  // Code and formulas take the line as typed: a backslash there would be part of the code.
+  if (inLiteral(view.state, view.state.selection.main.from)) return insertNewlineAndIndent(view)
   view.dispatch(view.state.replaceSelection('\\'))
   return insertNewlineAndIndent(view)
 }

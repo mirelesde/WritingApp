@@ -1,5 +1,6 @@
 import { EditorSelection, Prec, type EditorState, type TransactionSpec } from '@codemirror/state'
 import { EditorView, keymap } from '@codemirror/view'
+import { syntaxTree } from '@codemirror/language'
 
 /** Opening character to its closing one. Quotes and backticks close with themselves. */
 const PAIRS: Record<string, string> = { '(': ')', '[': ']', '{': '}', '"': '"', '`': '`' }
@@ -61,6 +62,30 @@ export function typedPair(
   }
 }
 
+/**
+ * Finishing the opening of a code fence (third backtick) or a formula block (second `$`) at the
+ * start of an empty line adds the closing line too, with the cursor on the line between them.
+ */
+export function typedBlockOpen(state: EditorState, from: number, to: number, typed: string): TransactionSpec | null {
+  if (from !== to || (typed !== '`' && typed !== '$')) return null
+  const line = state.doc.lineAt(from)
+  if (from !== line.to) return null
+  const before = state.doc.sliceString(line.from, from)
+  if (!new RegExp(`^ {0,3}${typed === '`' ? '``' : '\\$'}$`).test(before)) return null
+  // Not inside a code block already, where the lines are just text.
+  for (let node = syntaxTree(state).resolveInner(from, -1) as { name: string; parent: unknown } | null; node; node = node.parent as typeof node) {
+    if (node.name === 'FencedCode') return null
+  }
+  const fence = typed === '`' ? '```' : '$$'
+  const indent = /^ */.exec(before)![0]
+  const insert = `${typed}\n${indent}\n${indent}${fence}`
+  return {
+    changes: { from, insert },
+    selection: EditorSelection.cursor(from + typed.length + 1 + indent.length),
+    userEvent: 'input.type'
+  }
+}
+
 /** Backspace between an empty pair removes both characters. */
 export function backspaceInBrackets(state: EditorState): TransactionSpec | null {
   const range = state.selection.main
@@ -79,7 +104,7 @@ export function backspaceInBrackets(state: EditorState): TransactionSpec | null 
 export const bracketPairs = [
   EditorView.inputHandler.of((view, from, to, text) => {
     if (text.length !== 1) return false
-    const spec = typedPair(view.state, from, to, text)
+    const spec = typedBlockOpen(view.state, from, to, text) ?? typedPair(view.state, from, to, text)
     if (!spec) return false
     view.dispatch(spec)
     return true
