@@ -54,7 +54,7 @@ Also [[Cast]] and `[[Plot]]` in code.
 | 1.5 | In any sheet type `[[Ca`. | A list of titles pops up with Cast first. Press Enter. The text becomes `[[Cast]]` and the cursor sits after `]]`. |
 | 1.6 | Type `[[` then pick a title with the arrow keys and Enter. | Same result. Typing `]]` yourself over the auto-closed brackets steps over them. |
 | 1.7 | Type `[[CAST]]` or `[[ cast ]]`. | Still links to Cast (case and spaces ignored). |
-| 1.8 | Open **Plot** with the outline panel shown. | "Linked from" lists Cast and Notes, each with its location. A link inside a code span or from the sheet itself is not counted. |
+| 1.8 | Open **Plot** with the outline panel shown. | "Linked from" lists Cast, with its location, and not Notes: Notes only mentions `[[Plot]]` inside a code span, and a link from the sheet itself is not counted either. |
 | 1.9 | In Cast, delete the `[[Plot]]` links, then look at Plot's "Linked from". | Cast disappears from the list as you type. |
 | 1.10 | Click a name in "Linked from". | That sheet opens. |
 | 1.11 | Open a sheet nobody links to. | The list shows the hint "No sheet links here yet. Use [[title]] to link." |
@@ -128,18 +128,19 @@ Make these files in a scratch folder:
 
 | # | Steps | Expected |
 |---|-------|----------|
-| 4.1 | Select a sheet. File > Import…, pick `plain.txt`. **(dialog not yet checked live)** | A new sheet appears after the current one, selected, titled by its first line. A notice says "Imported 1 sheet." |
+| 4.1 | Select a sheet. File > Import…, pick `plain.txt`. **(dialog not yet checked live)** | A new sheet appears after the current one, selected, titled by its first line. A small message at the bottom right says "Imported 1 sheet." and goes away by itself. |
 | 4.2 | Check the accented letter in both encodings. | Shown correctly. |
 | 4.3 | Import `rich.rtf`. | Bold and italic show as `**` and `*`. Bullets are `- `, numbers `1.`, the link is `[text](url)`. Accents correct. Paragraphs separated by blank lines. |
 | 4.4 | Import `notes.md`. | Content arrives unchanged. |
 | 4.5 | Import `plain.txt`, `rich.rtf` and `notes.md` together (multi-select). | Three sheets, in the order picked, after the current sheet, all selected. Notice "Imported 3 sheets." |
-| 4.6 | Import `plain.txt` and `broken.txt` together. | `plain.txt` imports; a notice says "Imported 1. Could not import broken.txt." |
+| 4.6 | Import `plain.txt` and `broken.txt` together. | `plain.txt` imports; a message at the bottom right says "Imported 1. Could not import broken.txt." It stays until you click its × (or do something else), and is visible even with the library pane collapsed. |
 | 4.7 | Import `report.docx`. | One new sheet: `#` heading, `**`/`*` marks, `- ` and `1.` lists, `[text](url)` link, a Markdown table, `[^1]` with its definition at the end, and the picture shown (it is now in the library's assets). Import a `.doc` too: it is named in the "Could not import" notice. |
 | 4.8 | Import several files, then use **Undo Library Change** once. | All imported sheets go to the trash together and the sheet order is as it was before. The undo label reads "Import of N files". |
 | 4.9 | Cancel the dialog. | Nothing changes, no notice. |
 | 4.10 | Import with a group selected, then with a sheet in the middle of a long list selected. | New sheets land right after the current sheet (end of the group when a group is selected). |
 | 4.11 | Import 30+ text files. | Completes in a reasonable time; the list stays correct. |
-| 4.12 | Import an RTF with a table or picture. | The text comes through; the table and picture are dropped without error. |
+| 4.12 | Import an RTF with a table. | The text comes through; the table is dropped without error. |
+| 4.13 | Import an RTF with a picture: pick a Word-made `.rtf`, and a Mac **`.rtfd`** (TextEdit saves a document with pictures as RTFD). | The RTFD file can be picked in the dialog (it is not greyed out). The text arrives with the picture shown where it was, and the picture is now in the library's images folder. |
 
 Known gaps: legacy `.doc`, Word comments and text boxes, importing a folder as a project, and dropping files onto the window are not built.
 
@@ -157,11 +158,13 @@ Known gaps: legacy `.doc`, Word comments and text boxes, importing a folder as a
 | 5.8 | Export (HTML preview and PDF) a sheet with formulas. | Inline and block formulas appear as maths; prices stay as text. **(PDF not yet checked live)** |
 | 5.9 | Fold a section holding maths; hide Markdown marks on. | No errors; formulas still draw. |
 | 5.10 | Click a drawn formula, then arrow out of it. | Click shows the TeX with the cursor in it; arrowing away redraws it. Undo/redo works across both states. |
-| 5.11 | Put a formula in a table cell and in a footnote. | Not drawn as maths (known gap); nothing breaks. |
+| 5.11 | Put `$x^2$` in a table cell and in a footnote, then click into the cell. | Both are drawn as maths. Clicking into the cell shows its TeX; leaving redraws it. Right after a table, type a sentence on the very next line and export: the sentence is a paragraph below the table, not another row. |
 | 5.12 | Open a sheet with 50+ formulas and type at its end. | Typing stays responsive. |
 | 5.13 | Select across a formula and copy, then paste elsewhere. | The pasted text is the `$…$` source. |
-| 5.14 | Word count, sheet previews and Find on a sheet with formulas. | Counts and search work on the TeX text; previews show the raw `$…$`. |
+| 5.14 | Word count, sheet previews and Find on a sheet with formulas. Find a word that is only inside a formula, such as `frac`. | Counts and search work on the TeX text; previews show the raw `$…$`. While Find is open, a formula that holds a match shows its TeX so the match is visible. |
 | 5.15 | Open a very large fenced block (500+ lines) in a labelled language. | Scrolling and typing stay smooth. |
+| 5.16 | On an empty line type three backticks. On another empty line type `$$`. | Typing the third backtick adds the closing fence and leaves the cursor on the empty line between. Typing the second `$` adds the closing `$$` the same way. Inside an existing fence, nothing is added. |
+| 5.17 | Inside a code fence and inside a `$$` block press Shift+Enter, and paste code copied from a web page or a chat. | Shift+Enter is a plain new line there, with no backslash. Pasted code arrives exactly as copied, with no backslashes or added spaces. In ordinary prose Shift+Enter still gives a soft break. |
 
 Known gaps: exports leave code uncoloured; no KaTeX macros; no menu entry or shortcut for maths; maths in table cells and footnotes is not drawn.
 
