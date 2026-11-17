@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { importedMarkdown, rtfToMarkdown, textToMarkdown } from './importText'
+import { importedMarkdown, rtfToMarkdown, rtfToMarkdownWithImages, textToMarkdown } from './importText'
 
 describe('textToMarkdown', () => {
   it('normalises line endings, a BOM and spacing', () => {
@@ -57,5 +57,33 @@ describe('importedMarkdown', () => {
   it('chooses by extension', () => {
     expect(importedMarkdown('a.TXT', 'x\r\n')).toBe('x')
     expect(importedMarkdown('a.docx', 'x')).toBeNull()
+  })
+})
+
+describe('pictures in RTF', () => {
+  it('finds an RTFD attachment and drops the object character after it', () => {
+    const rtf = '{\\rtf1\\ansi Before\\\n{{\\NeXTGraphic Pasted Graphic.png \\width7320 \\height5460 \\noorient\n}\\\'ac}\\\nAfter\\par}'
+    const { markdown, images } = rtfToMarkdownWithImages(rtf)
+    expect(images).toEqual([{ name: 'Pasted Graphic.png' }])
+    expect(markdown).toContain('![](rtfimg:0)')
+    expect(markdown).toContain('Before')
+    expect(markdown).toContain('After')
+    expect(markdown).not.toContain('¬')
+    expect(markdown).not.toContain('width')
+  })
+
+  it('reads a Word picture from its hex bytes', () => {
+    const rtf = '{\\rtf1 Hi\\par {\\pict\\pngblip\\picw10\\pich10 89504e470d0a1a0a00}\\par Bye\\par}'
+    const { markdown, images } = rtfToMarkdownWithImages(rtf)
+    expect(images).toHaveLength(1)
+    expect(images[0]?.ext).toBe('png')
+    expect(Array.from(images[0]?.data ?? []).slice(0, 4)).toEqual([0x89, 0x50, 0x4e, 0x47])
+    expect(markdown).toContain('![](rtfimg:0)')
+    expect(markdown).toContain('Bye')
+  })
+
+  it('leaves pictures out of the plain conversion', () => {
+    const rtf = '{\\rtf1 Hi\\par {\\pict\\pngblip 89504e470d0a1a0a00}\\par Bye\\par}'
+    expect(rtfToMarkdown(rtf)).toBe('Hi\n\nBye')
   })
 })

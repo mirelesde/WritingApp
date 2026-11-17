@@ -84,8 +84,28 @@ function render(runs: Run[]): string {
     .join('')
 }
 
-/** Converts the text of an RTF file to Markdown. */
+/** A picture found in an RTF file: its bytes (a Word picture) or its file name (an RTFD attachment). */
+export interface RtfImage {
+  name?: string
+  ext?: string
+  data?: Uint8Array
+}
+
+/** Where `![](rtfimg:N)` stands for picture N until the caller has saved it. */
+export const RTF_IMAGE = /!\[\]\(rtfimg:(\d+)\)/g
+
+/** Converts the text of an RTF file to Markdown; pictures are left out. */
 export function rtfToMarkdown(rtf: string): string {
+  return rtfToMarkdownWithImages(rtf).markdown.replace(RTF_IMAGE, '').replace(/\n{3,}/g, '\n\n').trim()
+}
+
+/**
+ * Converts an RTF file to Markdown, with a placeholder `![](rtfimg:N)` wherever picture N sits in
+ * `images`. Handles Word's embedded PNG and JPEG pictures and RTFD's `NeXTGraphic` attachments.
+ */
+export function rtfToMarkdownWithImages(rtf: string): { markdown: string; images: RtfImage[] } {
+  const images: RtfImage[] = []
+  let objectMark = false
   const paragraphs: string[] = []
   let runs: Run[] = []
   let marker = ''
@@ -137,7 +157,39 @@ export function rtfToMarkdown(rtf: string): string {
       const m = /^\\([a-z]+)/i.exec(rtf.slice(j, j + 40))
       if (m) {
         const word = (m[1] ?? '').toLowerCase()
-        if (word === 'listtext' || word === 'pntext') fmt.marker = true
+        if (word === 'nextgraphic' && !fmt.dropped) {
+          // RTFD: the attachment's file name follows the word.
+          const name = /^\\nextgraphic ([^\\]+?)\s*\\/i.exec(rtf.slice(j, j + 400))?.[1]
+          if (name) {
+            images.push({ name })
+            runs.push({ text: `![](rtfimg:${images.length - 1})`, bold: false, italic: false, raw: true })
+            objectMark = true
+          }
+          fmt.dropped = true
+        } else if (word === 'pict' && !fmt.dropped) {
+          // A Word picture: hex bytes, in a group that ends at the matching brace.
+          let depth = 1
+          let end = j
+          while (end < n && depth > 0) {
+            const c = rtf[end]
+            if (c === '\\') end += 2
+            else {
+              if (c === '{') depth++
+              else if (c === '}') depth--
+              end++
+            }
+          }
+          const body = rtf.slice(j, end - 1)
+          const kind = /\\(png|jpeg)blip/i.exec(body)?.[1]?.toLowerCase()
+          const hex = body.replace(/\\[a-z]+-?\d* ?/gi, '').replace(/[^0-9a-f]/gi, '')
+          if (kind && hex.length >= 16) {
+            images.push({ ext: kind === 'png' ? 'png' : 'jpg', data: Uint8Array.from(hex.slice(0, hex.length - (hex.length % 2)).match(/../g) ?? [], (pair) => parseInt(pair, 16)) })
+            runs.push({ text: `![](rtfimg:${images.length - 1})`, bold: false, italic: false, raw: true })
+          }
+          fmt = stack.pop() ?? fmt
+          i = end
+          continue
+        } else if (word === 'listtext' || word === 'pntext') fmt.marker = true
         else if (word === 'fldinst') {
           fmt.instruction = true
           instruction = ''
@@ -174,6 +226,10 @@ export function rtfToMarkdown(rtf: string): string {
         if (fmt.skip > 0) {
           fmt.skip--
           continue
+        }
+        if (objectMark) {
+          objectMark = false
+          if (code === 0xac) continue
         }
         if (Number.isFinite(code)) add(decodeByte(code))
         continue
@@ -231,7 +287,7 @@ export function rtfToMarkdown(rtf: string): string {
   }
   if (runs.length) endParagraph()
 
-  return paragraphs
+  const markdown = paragraphs
     .join('\n')
     .split('\n')
     .reduce<string[]>((out, line) => {
@@ -248,6 +304,7 @@ export function rtfToMarkdown(rtf: string): string {
     }, [])
     .join('\n')
     .trim()
+  return { markdown, images }
 }
 
 /** Markdown for the contents of a file, chosen by its extension; null for a type that is not handled. */

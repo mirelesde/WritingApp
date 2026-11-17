@@ -13,6 +13,8 @@ import {
   createSheet,
   createSheetUndoable,
   importedMarkdown,
+  RTF_IMAGE,
+  rtfToMarkdownWithImages,
   dailyNote,
   listTemplates,
   saveAsTemplate,
@@ -231,6 +233,29 @@ export async function closeLibrary(): Promise<void> {
 }
 
 /** Runs a change to the library, then reloads it so the UI sees the result. */
+/**
+ * Markdown for an RTF file or a Mac RTFD package (a folder holding TXT.rtf and its pictures), with
+ * the pictures saved into the library's images.
+ */
+async function rtfToMarkdownSaving(file: string, root: string): Promise<string> {
+  const isPackage = (await nodeFs.stat(file)).isDirectory()
+  const bytes = await nodeFs.readFile(isPackage ? join(file, 'TXT.rtf') : file)
+  const { markdown, images } = rtfToMarkdownWithImages(bytes.toString('latin1'))
+  const saved = await Promise.all(
+    images.map(async (image) => {
+      try {
+        const data = image.data ?? (image.name && isPackage ? await nodeFs.readFile(join(file, basename(image.name))) : undefined)
+        if (!data) return ''
+        const name = image.name ? basename(image.name) : `picture.${image.ext ?? 'png'}`
+        return (await saveImage(fs, root, name, data, hashImage)).markdown
+      } catch {
+        return ''
+      }
+    })
+  )
+  return markdown.replace(RTF_IMAGE, (_all, n: string) => saved[Number(n)] ?? '').replace(/\n{3,}/g, '\n\n').trim()
+}
+
 /** The text of an imported file: UTF-16 or UTF-8 as marked, else UTF-8 falling back to Windows-1252. */
 function decodeImported(bytes: Buffer, ext: string): string {
   if (ext.toLowerCase() === '.rtf') return bytes.toString('latin1')
@@ -622,7 +647,7 @@ export function registerLibraryIpc(): void {
       title: 'Import',
       buttonLabel: 'Import',
       properties: ['openFile', 'multiSelections'],
-      filters: [{ name: 'Word, text, RTF and Markdown', extensions: ['docx', 'txt', 'text', 'rtf', 'md', 'markdown'] }]
+      filters: [{ name: 'Word, text, RTF, RTFD and Markdown', extensions: ['docx', 'txt', 'text', 'rtf', 'rtfd', 'md', 'markdown'] }]
     }
     const window = BrowserWindow.fromWebContents(event.sender)
     const picked = window ? await dialog.showOpenDialog(window, options) : await dialog.showOpenDialog(options)
@@ -634,13 +659,20 @@ export function registerLibraryIpc(): void {
       let at = typeof index === 'number' ? index : undefined
       for (const file of picked.filePaths) {
         try {
-          if ((await nodeFs.stat(file)).size > MAX_READ_BYTES) throw new Error('That file is too large to import')
-          const bytes = await nodeFs.readFile(file)
+          const stats = await nodeFs.stat(file)
+          if (!stats.isDirectory() && stats.size > MAX_READ_BYTES) throw new Error('That file is too large to import')
           const root = currentRoot
-          const markdown =
-            extname(file).toLowerCase() === '.docx' && root
-              ? (await docxToMarkdown(bytes, { saveImage: async (name, data) => (await saveImage(fs, root, name, data, hashImage)).name })).markdown
-              : importedMarkdown(basename(file), decodeImported(bytes, extname(file)))
+          const ext = extname(file).toLowerCase()
+          let markdown: string | null
+          if ((ext === '.rtf' || ext === '.rtfd') && root) {
+            markdown = await rtfToMarkdownSaving(file, root)
+          } else {
+            const bytes = await nodeFs.readFile(file)
+            markdown =
+              ext === '.docx' && root
+                ? (await docxToMarkdown(bytes, { saveImage: async (name, data) => (await saveImage(fs, root, name, data, hashImage)).name })).markdown
+                : importedMarkdown(basename(file), decodeImported(bytes, ext))
+          }
           if (markdown === null) throw new Error('Not a type that can be imported')
           copied.push(await createSheet(fs, parent, markdown, at))
           if (at !== undefined) at++
