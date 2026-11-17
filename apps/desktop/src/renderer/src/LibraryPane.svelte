@@ -9,9 +9,6 @@
     selectedGroup: string
     expanded: Record<string, boolean>
     renaming: string | null
-    /** An error, or else a passing message, shown at the foot of the pane. */
-    notice: string
-    info: string
     conflictCount: number
     keyMod: string
     /** Show the number of sheets beside each group. */
@@ -39,8 +36,6 @@
     selectedGroup,
     expanded,
     renaming,
-    notice,
-    info,
     conflictCount,
     keyMod,
     showCounts,
@@ -118,11 +113,6 @@
       {conflictCount} sync conflict{conflictCount === 1 ? '' : 's'} — compare and resolve
     </button>
   {/if}
-  {#if notice}
-    <p class="notice" role="alert">{notice}</p>
-  {:else if info}
-    <p class="info" role="status">{info}</p>
-  {/if}
 </div>
 
 <style>
@@ -190,12 +180,6 @@
   .library ul {
     padding-bottom: 12px;
   }
-  .info {
-    margin: 0;
-    padding: 8px 14px;
-    color: var(--muted);
-    font-size: calc(12px * var(--ui-scale, 1));
-  }
   .conflict-banner {
     margin: 6px 10px;
     padding: 6px 10px;
@@ -206,11 +190,5 @@
     border-radius: 7px;
     background: color-mix(in srgb, var(--accent) 12%, transparent);
     color: var(--text);
-  }
-  .notice {
-    margin: 0;
-    padding: 8px 14px;
-    color: var(--danger);
-    font-size: calc(12px * var(--ui-scale, 1));
   }
 </style>

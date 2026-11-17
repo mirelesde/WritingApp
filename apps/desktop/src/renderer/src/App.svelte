@@ -72,6 +72,7 @@
   import type { FormatKind, LineStyle } from './blockStyle'
   import Preferences from './Preferences.svelte'
   import ConfirmDialog from './ConfirmDialog.svelte'
+  import Toast from './Toast.svelte'
   import EditorBar from './EditorBar.svelte'
   import Outline from './Outline.svelte'
   import ExportPreview from './ExportPreview.svelte'
@@ -929,8 +930,6 @@
       selectedGroup={nav.selectedGroup}
       expanded={nav.expanded}
       renaming={ops.renaming}
-      {notice}
-      {info}
       conflictCount={conflictPairs.length}
       {keyMod}
       {keyShift}
@@ -1122,6 +1121,8 @@
     </section>
   </div>
 {/if}
+
+<Toast {notice} {info} ondismiss={() => (notice = '')} />
 
 {#if question}
   <ConfirmDialog title={question.title} body={question.body} yes={question.yes} onyes={() => question?.answer(true)} oncancel={() => question?.answer(false)} />
