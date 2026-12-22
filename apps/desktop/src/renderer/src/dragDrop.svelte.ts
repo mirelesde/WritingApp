@@ -47,7 +47,7 @@ export class DragDrop {
   private canDropOnGroup(target: string, zone: DropZone): boolean {
     const tree = this.host.tree()
     if (!this.drag || !tree) return false
-    if (this.drag.kind === 'sheets') return zone === 'inside'
+    if (this.drag.kind === 'sheets') return true // sheets have no place between groups, so anywhere on the row means inside
     const dragged = this.drag.paths[0]!
     if (target === dragged || target.startsWith(dragged + '/')) return false
     return zone === 'inside' || target !== tree.path // the root has no "before" or "after"
@@ -120,6 +120,7 @@ export class DragDrop {
         if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move'
       },
       over: (path, zone, e) => {
+        if (this.drag?.kind === 'sheets') zone = 'inside'
         if (!this.canDropOnGroup(path, zone)) {
           this.treeHint = null
           return
@@ -130,6 +131,7 @@ export class DragDrop {
       drop: (path, zone, e) => {
         e.preventDefault()
         const dragged = this.drag
+        if (dragged?.kind === 'sheets') zone = 'inside'
         const ok = this.canDropOnGroup(path, zone)
         this.end()
         if (!dragged || !ok) return

@@ -111,11 +111,11 @@ describe('dragging onto the tree', () => {
     expect(dnd.tree.hint).toBeNull()
   })
 
-  it('does not offer sheets a place between groups', () => {
+  it('treats the edges of a group row as inside for sheets, which have no place between groups', () => {
     const { dnd } = setup()
     dnd.sheetStart('/L/A/a', event())
     dnd.tree.over('/L/B', 'before', event())
-    expect(dnd.tree.hint).toBeNull()
+    expect(dnd.tree.hint).toEqual({ path: '/L/B', zone: 'inside' })
   })
 
   it('reorders a group among its siblings', () => {

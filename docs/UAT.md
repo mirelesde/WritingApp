@@ -174,7 +174,7 @@ Known gaps: exports leave code uncoloured; no KaTeX macros; no menu entry or sho
 |---|-------|----------|
 | 6.1 | Drag a sheet card over the gap between two other cards. | A straight 3px accent bar appears above or below the target, as wide as the card minus its rounded corners. It does not curve over the corners. |
 | 6.2 | Drag over the top half, then the bottom half, of a card. | The bar sits on the top edge, then the bottom edge. |
-| 6.3 | Drag a sheet over a group row in the sidebar tree. | Over its upper or lower edge: a straight bar inset from the corners. Over its middle: the whole row is outlined (drop inside). |
+| 6.3 | Drag a sheet over a group row in the sidebar tree. | Anywhere on the row, edges included: the whole row is outlined (drop inside). Sheets have no place between groups. Dragging a group over another group's edge still shows a straight bar inset from the corners. |
 | 6.4 | Drop in each case. | The sheet lands where the bar was shown; bars disappear afterwards. **(real drag not yet checked live)** |
 | 6.5 | Repeat in dark mode. | The bar stays visible. |
 | 6.6 | Drag several selected sheets. | Same bars; all move together. |
