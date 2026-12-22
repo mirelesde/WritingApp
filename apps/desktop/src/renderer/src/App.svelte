@@ -476,7 +476,14 @@
       tabs.remap(change)
       nav.follow(tree, change)
     },
-    notice: (text) => (notice = text)
+    notice: (text) => (notice = text),
+    // The editors keep the text they were given; show what a replace or an undo wrote to disk.
+    reloaded: () => {
+      for (const part of run.open?.parts ?? []) {
+        const editor = editors[part.path]
+        if (editor && editor.getText() !== part.text) editor.replaceText(part.text)
+      }
+    }
   })
   const { runOp, refreshOpen } = opRunner
 

@@ -13,6 +13,8 @@ export interface OpHost {
   /** Tells everything that holds sheet paths where they went. */
   remap(change: (path: string) => string, tree: LibraryInfo['tree']): void
   notice(text: string): void
+  /** Called after the open sheets were read again, so an editor can show what is on disk now. */
+  reloaded?(): void
 }
 
 /** Runs structural changes to the library and brings the UI in line with the result. */
@@ -50,5 +52,6 @@ export class OpRunner {
       return
     }
     if (force || !this.run.isOpen(this.sel.paths[0]!)) await this.run.load(this.sel.paths[0]!)
+    if (force) this.host.reloaded?.()
   }
 }
