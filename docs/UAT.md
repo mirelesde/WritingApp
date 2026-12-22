@@ -6,7 +6,7 @@ Items marked **(not yet checked live)** are ones the developer could not drive i
 
 ## Setup: a test library
 
-Create a library folder with a project `Test`, and these sheets (the first line is the title):
+Open a library folder that holds a group `Test` (so the library is the folder *above* `Test`, not `Test` itself), with these sheets in `Test` (the first line is the title):
 
 **Plot**
 ```
@@ -142,7 +142,7 @@ Make these files in a scratch folder:
 | 4.12 | Import an RTF with a table. | The text comes through; the table is dropped without error. |
 | 4.13 | Import an RTF with a picture: pick a Word-made `.rtf`, and a Mac **`.rtfd`** (TextEdit saves a document with pictures as RTFD). | The RTFD file can be picked in the dialog (it is not greyed out). The text arrives with the picture shown where it was, and the picture is now in the library's images folder. |
 
-Known gaps: legacy `.doc`, Word comments and text boxes, importing a folder as a project, and dropping files onto the window are not built.
+Known gaps: legacy `.doc`, Word comments and text boxes, importing a folder as a group, and dropping files onto the window are not built.
 
 ## 5. Code colours and maths
 
@@ -178,7 +178,7 @@ Known gaps: exports leave code uncoloured; no KaTeX macros; no menu entry or sho
 | 6.4 | Drop in each case. | The sheet lands where the bar was shown; bars disappear afterwards. **(real drag not yet checked live)** |
 | 6.5 | Repeat in dark mode. | The bar stays visible. |
 | 6.6 | Drag several selected sheets. | Same bars; all move together. |
-| 6.7 | In the sheets list of a project that has groups, drag a sheet onto a card that sits under another group's heading. | A bar shows above or below that card. On drop the sheet joins that group at that place. |
+| 6.7 | In the sheets list of a group that has groups inside it, drag a sheet onto a card that sits under another group's heading. | A bar shows above or below that card. On drop the sheet joins that group at that place. |
 
 ## 7. Images
 
@@ -213,12 +213,12 @@ Known gaps: exports leave code uncoloured; no KaTeX macros; no menu entry or sho
 
 | # | Steps | Expected |
 |---|---|---|
-| 9.1 | Open Find in Library with a group selected. | A "Look in" row offers that group and "Whole library"; the group is chosen. |
-| 9.2 | Search a word that is in another group too, then switch to "Whole library". | Results grow to include the other group. |
+| 9.1 | Select a group with a sheet open and press Cmd/Ctrl+F. Open the "Look in" menu. | It offers "Look in sheet" (the open sheet), "Look in group" (the selected group) and "Look in library". With nothing but the library selected, there is no group choice. |
+| 9.2 | Choose "Look in group", search a word that is in another group too, then switch to "Look in library". | Results grow to include the other group. |
 | 9.3 | Search `cat` with Whole words on. | "catalog" and "concat" are not counted. Match case (`Aa`) separates "Cat" from "cat". |
 | 9.4 | Turn on Regular expression and search `(\d+)-(\d+)-(\d+)`; Replace with `$3/$2/$1`. | Dates are rewritten day first; Undo Library Change restores them. |
 | 9.5 | Type `(` in regex mode. | "That is not a valid regular expression". |
-| 9.6 | Close and reopen the dialog. | The three toggles keep their state. **(Replace in a Windows or Linux build not yet checked)** |
+| 9.6 | Close and reopen the find bar. | The three toggles keep their state. **(Replace in a Windows or Linux build not yet checked)** |
 
 ## 10. Export styles
 
@@ -334,8 +334,8 @@ Quick checks that earlier features still work with today's changes.
 
 1. Click the magnifier. A bar opens above the editor with "Look in sheet", a box, Aa / ab / .* and a close button.
 2. Type a word in the open sheet. The box shows "1 of N", matches are marked, the first is selected. Enter and the arrows step through; Shift+Enter goes back; the count wraps.
-3. Pick "Look in project" (or group, library). The count covers every sheet; stepping past the last match in a sheet opens the next sheet.
-4. Click the chevron. A Replace box, Replace and Replace All appear. Replace changes the current match and moves on. Replace All in a sheet can be undone with Cmd/Ctrl+Z in the editor; in a group or project it reports the count and File > Undo Library Change restores it.
+3. Pick "Look in group" (or library). The count covers every sheet; stepping past the last match in a sheet opens the next sheet.
+4. Click the chevron. A Replace box, Replace and Replace All appear. Replace changes the current match and moves on. Replace All in a sheet can be undone with Cmd/Ctrl+Z in the editor; in a group or the library it reports the count and File > Undo Library Change restores it.
 5. Select text in the editor and press Cmd/Ctrl+F: the bar opens with it as the query. Escape closes the bar and returns to the editor.
 6. A bad pattern with .* on shows "Invalid" instead of a count.
 
@@ -359,7 +359,7 @@ Quick checks that earlier features still work with today's changes.
 ## 13.24 Undo create and rename
 
 1. Make a new sheet, then File > Undo Library Change: it disappears and the order is as before. Make another, type in it, then undo: a message says it has text and it stays.
-2. Make a new group or project, then undo: it is gone.
+2. Make a new group, then undo: it is gone.
 3. Rename a group, then undo: the old name and position return.
 
 ## 13.25 EPUB export
@@ -593,14 +593,14 @@ Added after a second audit that compared this file with the CHANGELOG, ARCHITECT
 
 | # | Do | Expect |
 |---|----|--------|
-| 17.1.1 | Open a library folder holding projects, nested groups and `.md` files. | Three panes: the library tree, the sheet list (cards with a title and the first lines) and the editor. Folders are projects and groups; `.md` files are sheets. |
+| 17.1.1 | Open a library folder holding nested groups and `.md` files. | Three panes: the library tree, the sheet list (cards with a title and the first lines) and the editor. Folders are groups; `.md` files are sheets. |
 | 17.1.2 | Put a `notes.txt`, a `photo.png` and a `.hidden.md` file in a group. | None of them shows. Only folders and `.md` files appear. |
 | 17.1.3 | Click a group, then a sheet. | The sheet's text shows in the editor. A group with sheets opens its first sheet by itself. |
 | 17.1.4 | Click the library name at the top of the sidebar. | The root is selected and lists its own sheets. |
-| 17.1.5 | Look at each group row. | An icon for projects and for groups, a chevron on groups with children, and a sheet-count badge (Preferences ▸ Appearance ▸ Sheet count in groups turns it off). |
+| 17.1.5 | Look at each group row. | An icon for each group, a chevron on groups with children, and a sheet-count badge (Preferences ▸ Appearance ▸ Sheet count in groups turns it off). |
 | 17.1.6 | Type part of a title in the Filter box above the sheet list. | The list narrows to matching sheets; clearing it restores the list. Choosing another group clears the filter. |
 | 17.1.7 | Click a few sheets, then the back and forward arrows in the editor's toolbar. | The arrows step through the sheets visited, and are dim when there is nowhere to go. |
-| 17.1.8 | Click the folder icon of a group or project (tooltip "Colour"), then pick a swatch; try "No colour". | A row of swatches opens under it; the folder icon takes the colour, and "No colour" clears it. It is still there after a restart and is kept in the folder's `.writingapp.json`. [L8] |
+| 17.1.8 | Click the folder icon of a group (tooltip "Colour"), then pick a swatch; try "No colour". | A row of swatches opens under it; the folder icon takes the colour, and "No colour" clears it. It is still there after a restart and is kept in the folder's `.writingapp.json`. [L8] |
 | 17.1.9 | Hide the sidebar (View > Toggle Sidebar, Cmd/Ctrl+\, or its button), then move the pointer to the window's left edge. | The sidebar hides and the editor widens. At the left edge the sidebar slides in over the editor and goes when the pointer leaves. The state is kept after a restart. [item 9] |
 | 17.1.10 | View > Toggle Sheet List. | The sheet list hides and shows; the editor widens. |
 | 17.1.11 | Rename a folder outside the app, add a file, delete a file. | The tree and list update by themselves. An open sheet that was not edited reloads quietly. [milestone 9] |
@@ -612,7 +612,7 @@ Added after a second audit that compared this file with the CHANGELOG, ARCHITECT
 | # | Do | Expect |
 |---|----|--------|
 | 17.2.1 | Cmd/Ctrl+N. | A new sheet appears in the selected group and is selected, with the cursor in the editor. Titled "Untitled" until you type a first line. |
-| 17.2.2 | Cmd/Ctrl+Shift+N, then type a name and press Return. | A new group in the selected group, with its name open for editing. Cmd/Ctrl+Alt+Shift+N makes a project at the top level. |
+| 17.2.2 | Cmd/Ctrl+Shift+N, then type a name and press Return. | A new group in the selected group, with its name open for editing. Cmd/Ctrl+Alt+Shift+N (New Group at Top Level) makes one directly in the library. |
 | 17.2.3 | Type a first line `# The Station` in a new sheet and click away. | The sheet's file becomes `The Station.md`; the card title is "The Station". Two sheets with the same title get `The Station 2.md`. |
 | 17.2.4 | Focus the tree with Cmd/Ctrl+1, the sheet list with 2, the editor with 3. | The keyboard focus moves to each pane. Escape in the editor returns to the sheet list. |
 | 17.2.5 | In the tree: Up/Down, Left/Right (collapse/expand), Return or F2. | The selection moves, groups open and close, and Return or F2 opens the rename box. |
@@ -622,7 +622,7 @@ Added after a second audit that compared this file with the CHANGELOG, ARCHITECT
 | 17.2.9 | Select a sheet; Cmd/Ctrl+Shift+M, type a group name, Return. | "Move to" lists the groups, narrows as you type, and the sheet moves there. The library and the sheet list follow. |
 | 17.2.10 | Select two groups' worth of sheets with Shift+click across sections. | The range selects across the section headings. |
 | 17.2.11 | Drag a sheet into a group row, and a group into another group. | The sheet moves; the group moves with its sheets. Dropping a group into itself or its own child is refused. One undo reverses it. |
-| 17.2.12 | Restructure a project (new group, move three sheets in, reorder, rename) without touching the mouse. | It can be done; that is the milestone's "done when". [milestone 5] |
+| 17.2.12 | Restructure a group (new group, move three sheets in, reorder, rename) without touching the mouse. | It can be done; that is the milestone's "done when". [milestone 5] |
 | 17.2.13 | Rename a group to the name of a sibling. | It says the name is taken (or adds a number) and nothing is lost. |
 
 ### 17.3 Right-click, clipboard and Finder [items 17, 43, 81]
@@ -711,7 +711,7 @@ Use a scratch sheet.
 | 17.8.3 | Edit an open, unedited sheet in another editor and save. | The sheet in the app updates quietly. |
 | 17.8.4 | Type in an open sheet in the app, then change the same file outside, then type again. | The save raises the "changed outside the app" dialog with both versions. |
 | 17.8.5 | Delete the open sheet's file outside the app. | The sheet leaves the list; the editor empties; nothing crashes. |
-| 17.8.6 | Move a project out of the library folder and back. | The library follows both changes. |
+| 17.8.6 | Move a group out of the library folder and back. | The library follows both changes. |
 
 ### 17.9 Themes, accent and look [items 8, 38, 50, 60]
 

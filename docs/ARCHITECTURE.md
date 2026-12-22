@@ -120,7 +120,7 @@ typecheck, build) before committing.
 
 Three things, and nothing else until they are good enough to write in daily:
 
-1. **Organisation** — project > group > sheets, manually ordered.
+1. **Organisation** — library > group > sheets, manually ordered.
 2. **Sheet operations** — split, merge, glue, move, all from the keyboard.
 3. **Export** — HTML and PDF of any sheet, glued run, or group.
 
@@ -140,12 +140,13 @@ Three things, and nothing else until they are good enough to write in daily:
 
 ## On-disk format
 
-A library is a folder the user picks. Top-level folders are projects,
-nested folders are groups, `.md` files are sheets.
+A library is a folder the user picks. Every folder inside it is a group,
+nested to any depth, and `.md` files are sheets. There is no separate
+"project" level.
 
 ```
 Library/
-  Novel/                    project
+  Novel/                    group
     .writingapp.json        order + glue flags for this folder
     Part One/               group
       .writingapp.json
@@ -213,8 +214,8 @@ tone instead of lines, quiet line icons, little chrome in the editor.
   a translucent sidebar on macOS, with the traffic lights inside the
   sidebar header; plain solid tones on Windows and Linux.
 - L7. ~~**Sidebar structure.**~~ **Done.** Small muted section headers, an icon per kind
-  of item (project, group), chevrons, and sheet-count badges.
-- L8. ~~**Project colours.**~~ **Done.** A colour per project, kept in its sidecar and
+  of item, chevrons, and sheet-count badges.
+- L8. ~~**Group colours.**~~ **Done.** A colour per group, kept in its sidecar and
   shown on its icon.
 - L9. ~~**Back and forward**~~ **Done.** arrows that step through the sheets visited.
 - L10. ~~**Filter field**~~ **Done.** in the sheet list that narrows it by text.

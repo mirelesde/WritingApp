@@ -2,7 +2,7 @@
   // Kept between openings, so a writer who likes whole-word search keeps it.
   const remembered = { caseSensitive: false, wholeWord: false, regex: false }
 
-  export type FindScope = 'sheet' | 'group' | 'project' | 'library'
+  export type FindScope = 'sheet' | 'group' | 'library'
 
   export interface ScopeChoice {
     value: FindScope

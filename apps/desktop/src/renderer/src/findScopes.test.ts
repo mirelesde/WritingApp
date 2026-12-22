@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { GroupNode } from '@writingapp/core'
-import { findScopeOptions, projectOf, replacedMessage, seedQuery, startScope } from './findScopes'
+import { findScopeOptions, replacedMessage, seedQuery, startScope } from './findScopes'
 
 const group = (path: string, ...children: GroupNode[]): GroupNode => ({
   kind: 'group',
@@ -16,39 +16,32 @@ const tree = group(
 const sheet = { path: '/L/Novel/Part/a.md', title: 'Alpha' }
 const values = (o: { value: string }[]): string[] => o.map((x) => x.value)
 
-describe('projectOf', () => {
-  it('is the first folder under the root', () => {
-    expect(projectOf('/L', '/L/Novel/Part/Sub')).toBe('/L/Novel')
-    expect(projectOf('/L', '/L/Novel')).toBe('/L/Novel')
-  })
-})
-
 describe('findScopeOptions', () => {
   it('offers the library alone at the root with no sheet open', () => {
     expect(values(findScopeOptions(tree, '/L', undefined))).toEqual(['library'])
   })
 
-  it('offers sheet, group, project and library from a nested group', () => {
+  it('offers sheet, group and library from a nested group', () => {
     const o = findScopeOptions(tree, '/L/Novel/Part', sheet)
-    expect(values(o)).toEqual(['sheet', 'group', 'project', 'library'])
-    expect(o.map((x) => x.name)).toEqual(['Alpha', 'Part', 'Novel', 'library'])
-    expect(o[3]!.path).toBeUndefined()
+    expect(values(o)).toEqual(['sheet', 'group', 'library'])
+    expect(o.map((x) => x.name)).toEqual(['Alpha', 'Part', 'L'])
+    expect(o[2]!.path).toBeUndefined()
   })
 
-  it('skips the group when the selected group is the project itself', () => {
-    expect(values(findScopeOptions(tree, '/L/Novel', undefined))).toEqual(['project', 'library'])
+  it('offers a top-level group as a group, with no project level in between', () => {
+    expect(values(findScopeOptions(tree, '/L/Novel', undefined))).toEqual(['group', 'library'])
   })
 })
 
 describe('startScope', () => {
   const all = findScopeOptions(tree, '/L/Novel/Part', sheet)
   it('takes the one asked for when offered', () => {
-    expect(startScope('project', all)).toBe('project')
+    expect(startScope('group', all)).toBe('group')
   })
   it('starts as narrow as makes sense otherwise', () => {
     expect(startScope(undefined, all)).toBe('sheet')
     expect(startScope('sheet', findScopeOptions(tree, '/L/Novel/Part', undefined))).toBe('group')
-    expect(startScope(undefined, findScopeOptions(tree, '/L/Novel', undefined))).toBe('project')
+    expect(startScope(undefined, findScopeOptions(tree, '/L/Novel', undefined))).toBe('group')
     expect(startScope('group', findScopeOptions(tree, '/L', undefined))).toBe('library')
   })
 })

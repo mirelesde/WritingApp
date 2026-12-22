@@ -249,9 +249,9 @@ function buildMenu(): Menu {
           click: () => sendCommand('new-group')
         },
         {
-          label: 'New Project',
+          label: 'New Group at Top Level',
           accelerator: 'CmdOrCtrl+Alt+Shift+N',
-          click: () => sendCommand('new-project')
+          click: () => sendCommand('new-top-group')
         },
         {
           label: 'New Sheet from Template…',

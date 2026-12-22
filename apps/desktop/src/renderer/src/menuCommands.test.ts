@@ -38,7 +38,7 @@ describe('runMenuCommand', () => {
 
   it('makes a group or a project for the commands left over', () => {
     expect(run('new-group')).toEqual([['newGroup', [false]]])
-    expect(run('new-project')).toEqual([['newGroup', [true]]])
+    expect(run('new-top-group')).toEqual([['newGroup', [true]]])
   })
 
   it('does not call an action it was not meant to', () => {

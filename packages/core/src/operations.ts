@@ -186,7 +186,7 @@ export async function renameGroupUndoable(
 }
 
 /**
- * Creates a group (or, at the library root, a project) and returns its
+ * Creates a group and returns its
  * path. A name already in use gets " 2", " 3", ... added.
  */
 export async function createGroup(
@@ -654,7 +654,7 @@ export async function unglueSheets(fs: FileSystem, paths: string[]): Promise<She
   return { undo: [sidecarBefore] }
 }
 
-/** Gives a project or group a colour from GROUP_COLORS, or clears it with null. */
+/** Gives a group a colour from GROUP_COLORS, or clears it with null. */
 export async function setGroupColor(
   fs: FileSystem,
   path: string,

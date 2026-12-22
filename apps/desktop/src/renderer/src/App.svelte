@@ -628,7 +628,7 @@
   let searchReturnFocus: HTMLElement | null = null
   let findBar = $state<FindBar>()
 
-  /** The scopes the Find bar offers: the open sheet, the selected group, its project, the library. */
+  /** The scopes the Find bar offers: the open sheet, the selected group, the library. */
   const findScopes = $derived(
     library
       ? findScopeOptions(
@@ -803,7 +803,7 @@
     glue: (glued) => void ops.glue(glued),
     editKeywords: keywords.open,
     undo: () => void ops.undo(),
-    newGroup: (project) => void ops.newGroup(project)
+    newGroup: (atTop) => void ops.newGroup(atTop)
   }
 
   // --- Command palette ---------------------------------------------------------

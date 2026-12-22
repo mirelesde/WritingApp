@@ -201,7 +201,7 @@ describe('groups', () => {
 
   it('names a new project in the root', async () => {
     await t.ops.newGroup(true)
-    expect(t.api.createGroup).toHaveBeenCalledWith('/L', 'Untitled Project')
+    expect(t.api.createGroup).toHaveBeenCalledWith('/L', 'Untitled Group')
   })
 
   it('renames only when the name changed', async () => {

@@ -7,7 +7,7 @@
   {#if !loading}
     <h1>WritingApp</h1>
     <p>
-      Choose a folder to use as your library. Its folders become projects and groups, and its
+      Choose a folder to use as your library. Its folders become groups, and its
       Markdown files become sheets.
     </p>
     <button class="primary" onclick={onchoose}>Choose library folder…</button>

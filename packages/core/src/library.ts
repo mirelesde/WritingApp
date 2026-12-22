@@ -118,7 +118,7 @@ export function groupLabel(group: GroupNode): string {
 
 /**
  * Reads a library folder into a tree. The returned group is the library
- * root; its group children are the projects. Order and glue come from each
+ * root; its group children are the top-level groups. Order and glue come from each
  * folder's sidecar, reconciled with what is really on disk.
  */
 export async function loadLibrary(

@@ -199,13 +199,13 @@ export class NodeOps {
 
   // --- Groups -----------------------------------------------------------------
 
-  /** Makes a group (a project, when `inRoot`) and opens its name for editing. */
+  /** Makes a group (at the top of the library when `inRoot`) and opens its name for editing. */
   newGroup = async (inRoot: boolean): Promise<void> => {
     const library = this.host.library()
     if (!library) return
     const parent = inRoot ? library.tree.path : this.nav.selectedGroup
     const result = await this.host.runOp(() =>
-      this.api.createGroup(parent, inRoot ? 'Untitled Project' : undefined)
+      this.api.createGroup(parent, inRoot ? 'Untitled Group' : undefined)
     )
     if (!result?.created) return
     this.nav.expand(parent)

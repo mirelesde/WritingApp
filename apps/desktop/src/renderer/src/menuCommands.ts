@@ -45,7 +45,7 @@ export interface CommandActions {
   glue(glued: boolean): void
   editKeywords(): void
   undo(): void
-  newGroup(project: boolean): void
+  newGroup(atTop: boolean): void
 }
 
 /** Runs a menu command. `format-…` commands name a format; the commands not listed make a group. */
@@ -103,5 +103,5 @@ export function runMenuCommand(command: MenuCommand, a: CommandActions): void {
   }
   const run = table[command]
   if (run) run()
-  else a.newGroup(command === 'new-project')
+  else a.newGroup(command === 'new-top-group')
 }

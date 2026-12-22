@@ -153,7 +153,7 @@
   header.library-bar {
     justify-content: flex-end;
   }
-  /* The library's name, big and bold above its projects. */
+  /* The library's name, big and bold above its groups. */
   .project {
     padding: 4px 14px 10px 34px;
   }

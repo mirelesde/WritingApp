@@ -21,7 +21,7 @@ export interface Sidecar {
   keywords?: Record<string, string[]>
 }
 
-/** The colours a project or group can take, by the name stored in its sidecar. */
+/** The colours a group can take, by the name stored in its sidecar. */
 export const GROUP_COLORS: Record<string, string> = {
   red: '#e5604d',
   orange: '#e8944a',

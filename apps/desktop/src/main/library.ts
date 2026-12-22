@@ -719,7 +719,7 @@ export function registerLibraryIpc(): void {
     change(async () => {
       const dir = inside(parent, true)
       const made = await createGroupUndoable(fs, dir, typeof name === 'string' ? name : undefined)
-      return { created: made.path, undo: { label: dir === currentRoot ? 'New Project' : 'New Group', actions: made.undo } }
+      return { created: made.path, undo: { label: 'New Group', actions: made.undo } }
     })
   )
 

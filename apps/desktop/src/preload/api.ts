@@ -29,7 +29,7 @@ export type MenuCommand =
   | 'save-all'
   | 'new-sheet'
   | 'new-group'
-  | 'new-project'
+  | 'new-top-group'
   | 'move-to'
   | 'export-html'
   | 'search'
@@ -156,7 +156,7 @@ export interface Api {
   newFromTemplate(group: string, template: string, index?: number): Promise<OpResult>
   /** Opens today's sheet in a group, creating it first if needed. */
   dailyNote(group: string): Promise<OpResult>
-  /** Creates a group inside `parent` (at the library root, a project). */
+  /** Creates a group inside `parent` (at the library root when it is at the top). */
   createGroup(parent: string, name?: string): Promise<OpResult>
   /** Renames a group. Rejects if a sibling already has the name. */
   renameGroup(path: string, name: string): Promise<OpResult>
@@ -184,7 +184,7 @@ export interface Api {
   glue(paths: string[]): Promise<OpResult>
   /** Adds and removes keywords on sheets (any groups); one undo step. Rejects if nothing would change. */
   changeKeywords(paths: string[], add: string[], remove?: string[]): Promise<OpResult>
-  /** Colours a project or group's icon; null clears it. */
+  /** Colours a group's icon; null clears it. */
   setColor(path: string, color: string | null): Promise<OpResult>
   /** Detaches sheets from the runs they are in. */
   unglue(paths: string[]): Promise<OpResult>

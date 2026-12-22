@@ -79,7 +79,7 @@ export function buildPaletteCommands(input: PaletteInput): PaletteCommand[] {
     menu('File', 'Daily Note', 'daily-note', `${keyMod}⌥D`),
     menu('File', 'Save Sheet as Template', 'save-template'),
     menu('File', 'New Group', 'new-group', `${keyMod}${keyShift}N`),
-    menu('File', 'New Project', 'new-project', `${keyMod}⌥${keyShift}N`),
+    menu('File', 'New Group at Top Level', 'new-top-group', `${keyMod}⌥${keyShift}N`),
     menu('File', 'Duplicate', 'duplicate', `${keyMod}D`),
     menu('File', 'Find and Replace…', 'find-replace', `${keyMod}⌥F`),
     menu('Sheet', 'Copy Sheets', 'copy-sheets', `${keyMod}C`),
