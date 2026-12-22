@@ -557,7 +557,7 @@ Added after an audit found features with no script: the folder chooser and Close
 | 16.6.6 | Duplicate; then Move to Trash on the copy. | A copy appears; then it is removed, and it is in the computer's trash. |
 | 16.6.7 | Cmd/Ctrl+P and type part of a sheet's name. | Matching sheets are listed; Return opens one. Escape closes the box. |
 | 16.6.8 | Cmd/Ctrl+Shift+P and type `export`. | The commands are listed with their shortcuts; Return runs one. |
-| 16.6.9 | Cmd/Ctrl+Shift+F, search for a word. | Every sheet that has it is listed; clicking a result opens the sheet at that place. |
+| 16.6.9 | Cmd/Ctrl+Shift+F, search for a word. | The Find bar opens looking in the library. The sheet list shows only the sheets that have it; stepping to a result opens the sheet at that place. |
 | 16.6.10 | Show the outline (View) in a sheet with headings; click a heading. | The editor jumps to it. |
 | 16.6.11 | The sheet list's sort button: choose each order. | The list re-orders; Manual puts it back. |
 

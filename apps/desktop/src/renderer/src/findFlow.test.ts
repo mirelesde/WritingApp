@@ -60,10 +60,10 @@ describe('FindFlow', () => {
     expect(t.flow.current).toMatchObject({ scope: 'sheet', replace: false, query: 'castle' })
   })
 
-  it('search starts on the group when there is one', () => {
+  it('search looks in the whole library', () => {
     const t = setup()
     t.flow.search()
-    expect(t.flow.current?.scope).toBe('group')
+    expect(t.flow.current?.scope).toBe('library')
   })
 
   it('reuses the open bar, changing its scope and focusing it', () => {

@@ -67,8 +67,8 @@ export class FindFlow {
     this.current = { scope: startScope(scope, scopes), replace, query: seed ?? '', key: ++this.key }
   }
 
-  /** Opens it for the whole group when that is a choice, else as narrowly as makes sense. */
-  search = (): void => this.open(this.host.scopes().some((x) => x.value === 'group') ? 'group' : undefined)
+  /** Find in Library: opens the bar looking in the whole library. */
+  search = (): void => this.open('library')
 
   toggle = (): void => (this.current ? this.close() : this.open())
 
