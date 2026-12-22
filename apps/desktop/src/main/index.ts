@@ -356,15 +356,34 @@ function buildMenu(): Menu {
           accelerator: 'CmdOrCtrl+Alt+K',
           click: () => sendCommand('edit-keywords')
         },
+      ]
+    },
+    {
+      label: 'Edit',
+      submenu: [
+        { role: 'undo' },
+        { role: 'redo' },
         { type: 'separator' },
         {
           label: 'Undo Library Change',
           accelerator: 'CmdOrCtrl+Alt+Z',
           click: () => sendCommand('undo-sheet-change')
-        }
+        },
+        { type: 'separator' },
+        { role: 'cut' },
+        { role: 'copy' },
+        { role: 'paste' },
+        { role: 'pasteAndMatchStyle' },
+        { role: 'delete' },
+        { role: 'selectAll' },
+        ...(isMac
+          ? [
+              { type: 'separator' as const },
+              { label: 'Speech', submenu: [{ role: 'startSpeaking' as const }, { role: 'stopSpeaking' as const }] }
+            ]
+          : [])
       ]
     },
-    { role: 'editMenu' },
     {
       label: 'Format',
       submenu: [

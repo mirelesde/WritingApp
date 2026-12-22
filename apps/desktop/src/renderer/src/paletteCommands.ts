@@ -99,7 +99,7 @@ export function buildPaletteCommands(input: PaletteInput): PaletteCommand[] {
     menu('Sheet', 'Keywords…', 'edit-keywords', `${keyMod}⌥K`),
     menu('Sheet', 'Glue Sheets', 'glue', `${keyMod}${keyShift}G`),
     menu('Sheet', 'Unglue Sheets', 'unglue', `${keyMod}⌥G`),
-    menu('Sheet', 'Undo Library Change', 'undo-sheet-change', `${keyMod}⌥Z`),
+    menu('Edit', 'Undo Library Change', 'undo-sheet-change', `${keyMod}⌥Z`),
     ...styles
       .flat()
       .map((s) =>

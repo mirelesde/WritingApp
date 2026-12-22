@@ -275,7 +275,7 @@ Known gaps: maths appears as its TeX source; export styles do not apply to Word;
 | 12.2 | Select two sheets and open Keywords…. | The title says "for 2 sheets"; a keyword on only one shows dashed with 1/2. |
 | 12.3 | In the dialog, click a keyword under "Used in this library". | It is added to every selected sheet. |
 | 12.4 | Click × on a keyword, then Done. | It is removed from the selected sheets. |
-| 12.5 | Library > Undo Library Change after a keyword edit. | The keywords go back. |
+| 12.5 | Edit > Undo Library Change after a keyword edit. | The keywords go back. |
 | 12.6 | Type `#plot` in the sheet filter. | The list shows every sheet in the library with that keyword, each with its group name. |
 | 12.7 | Type `#plot dragon`. | Only those with the keyword whose title or preview has "dragon". |
 | 12.8 | Click the # button beside the filter and pick a keyword. | `#keyword` is added to the filter; picking again removes it. |
@@ -335,7 +335,7 @@ Quick checks that earlier features still work with today's changes.
 1. Click the magnifier. A bar opens above the editor with "Look in sheet", a box, Aa / ab / .* and a close button.
 2. Type a word in the open sheet. The box shows "1 of N", matches are marked, the first is selected. Enter and the arrows step through; Shift+Enter goes back; the count wraps.
 3. Pick "Look in group" (or library). The count covers every sheet; stepping past the last match in a sheet opens the next sheet.
-4. Click the chevron. A Replace box, Replace and Replace All appear. Replace changes the current match and moves on. Replace All in a sheet can be undone with Cmd/Ctrl+Z in the editor; in a group or the library it reports the count and File > Undo Library Change restores it.
+4. Click the chevron. A Replace box, Replace and Replace All appear. Replace changes the current match and moves on. Replace All in a sheet can be undone with Cmd/Ctrl+Z in the editor; in a group or the library it reports the count and Edit > Undo Library Change restores it.
 5. Select text in the editor and press Cmd/Ctrl+F: the bar opens with it as the query. Escape closes the bar and returns to the editor.
 6. A bad pattern with .* on shows "Invalid" instead of a count.
 
@@ -358,7 +358,7 @@ Quick checks that earlier features still work with today's changes.
 
 ## 13.24 Undo create and rename
 
-1. Make a new sheet, then File > Undo Library Change: it disappears and the order is as before. Make another, type in it, then undo: a message says it has text and it stays.
+1. Make a new sheet, then Edit > Undo Library Change: it disappears and the order is as before. Make another, type in it, then undo: a message says it has text and it stays.
 2. Make a new group, then undo: it is gone.
 3. Rename a group, then undo: the old name and position return.
 
@@ -551,7 +551,7 @@ Added after an audit found features with no script: the folder chooser and Close
 |---|----|--------|
 | 16.6.1 | File > Daily Note (Cmd/Ctrl+Alt+D) twice. | A sheet for today is made, then the second time opens that same sheet. |
 | 16.6.2 | Save Sheet as Template; then New Sheet from Template…. | The template is offered, and a new sheet is made from it. |
-| 16.6.3 | Select two sheets; Sheet > Merge Sheets, then Undo Library Change. | They join, then separate again. |
+| 16.6.3 | Select two sheets; Sheet > Merge Sheets, then Edit > Undo Library Change. | They join, then separate again. |
 | 16.6.4 | Put the cursor mid-sheet; Sheet > Split at Cursor, then Undo Library Change. | The sheet becomes two, then one. |
 | 16.6.5 | Sheet > Glue Sheets on two neighbours; then Unglue. | They read as one run (a bar along the edge), then separate. |
 | 16.6.6 | Duplicate; then Move to Trash on the copy. | A copy appears; then it is removed, and it is in the computer's trash. |
