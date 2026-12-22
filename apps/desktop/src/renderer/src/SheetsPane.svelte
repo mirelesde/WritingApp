@@ -22,6 +22,7 @@
     menuTarget: string | null
     gluedFrom: Set<string>
     sheetHint: { path: string; after: boolean } | 'end' | null
+    sectionHint: string | null
     keyMod: string
     whereIs: (path: string) => string
     onkeydown: (e: KeyboardEvent) => void
@@ -31,6 +32,7 @@
     onsheetdragstart: (path: string, e: DragEvent) => void
     onsheetdragend: () => void
     onsheetdragover: (path: string, e: DragEvent) => void
+    onsectiondragover: (group: string, e: DragEvent) => void
     onsheetclick: (path: string, e: MouseEvent) => void
     onsheetmenu: (path: string, at: { x: number; y: number }) => void
     onnew: () => void
@@ -52,6 +54,7 @@
     menuTarget,
     gluedFrom,
     sheetHint,
+    sectionHint,
     keyMod,
     whereIs,
     onkeydown,
@@ -61,6 +64,7 @@
     onsheetdragstart,
     onsheetdragend,
     onsheetdragover,
+    onsectiondragover,
     onsheetclick,
     onsheetmenu,
     onnew,
@@ -175,7 +179,14 @@
     <ul>
       {#each shownSections as section (section.node.path)}
         {#if section.label}
-          <li class="sheet-section" role="presentation">{section.label}</li>
+          <li
+            class="sheet-section"
+            class:drop-inside={sectionHint === section.node.path}
+            role="presentation"
+            ondragover={(e) => onsectiondragover(section.node.path, e)}
+          >
+            {section.label}
+          </li>
         {/if}
       {#each section.sheets as sheet (sheet.path)}
         <li>
@@ -389,6 +400,11 @@
     right: 0;
     transform: none;
     min-width: 160px;
+  }
+  .sheet-section.drop-inside {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
   .sheet-section {
     margin: 14px 4px 2px;

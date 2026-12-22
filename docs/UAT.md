@@ -178,6 +178,8 @@ Known gaps: exports leave code uncoloured; no KaTeX macros; no menu entry or sho
 | 6.4 | Drop in each case. | The sheet lands where the bar was shown; bars disappear afterwards. **(real drag not yet checked live)** |
 | 6.5 | Repeat in dark mode. | The bar stays visible. |
 | 6.6 | Drag several selected sheets. | Same bars; all move together. |
+| 6.7 | In the sheets list of a project that has groups, drag a sheet onto a group's heading ("Group A"). | The heading is outlined. On drop the sheet joins the end of that group and appears under its heading. |
+| 6.8 | Drag a sheet onto a card that sits under another group's heading. | A bar shows above or below that card. On drop the sheet joins that group at that place. |
 
 ## 7. Images
 

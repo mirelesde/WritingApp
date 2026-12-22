@@ -6,7 +6,7 @@ const sheet = (path: string): SheetNode => ({ kind: 'sheet', path, name: path.sp
 const group = (path: string, children: (GroupNode | SheetNode)[] = []): GroupNode =>
   ({ kind: 'group', path, name: path.split('/').pop()!, children }) as GroupNode
 
-const tree = group('/L', [group('/L/A', [sheet('/L/A/a'), sheet('/L/A/b'), sheet('/L/A/c')]), group('/L/B'), group('/L/C')])
+const tree = group('/L', [group('/L/A', [sheet('/L/A/a'), sheet('/L/A/b'), sheet('/L/A/c')]), group('/L/B', [sheet('/L/B/x')]), group('/L/C')])
 
 // The mocks' types are inferred, so the helper's return type is left to inference.
 // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
@@ -30,7 +30,7 @@ function setup(over: Partial<{ manual: boolean; selected: string[] }> = {}) {
     tree: () => tree,
     selectedGroup: () => '/L/A',
     manualOrder: () => over.manual ?? true,
-    listPaths: () => ['/L/A/a', '/L/A/b', '/L/A/c'],
+    listPaths: () => ['/L/A/a', '/L/A/b', '/L/A/c', '/L/B/x'],
     isSelected: (p: string) => selected.includes(p),
     selection: () => [...selected],
     selectOnly: vi.fn((p: string) => (selected = [p])),
@@ -93,6 +93,34 @@ describe('dragging sheets in the list', () => {
     const { dnd, host } = setup()
     dnd.drop(event())
     expect(host.move).not.toHaveBeenCalled()
+  })
+})
+
+describe('dragging onto another group in the list', () => {
+  it('moves sheets to the end of a group dropped on by its heading', () => {
+    const { dnd, host } = setup()
+    dnd.sheetStart('/L/A/a', event())
+    dnd.sectionOver('/L/B', event())
+    expect(dnd.sectionHint).toBe('/L/B')
+    dnd.drop(event())
+    expect(host.move).toHaveBeenCalledWith(['/L/A/a'], '/L/B')
+  })
+
+  it('moves sheets into the group of a card of another group, at the card\'s slot', () => {
+    const { dnd, host } = setup()
+    dnd.sheetStart('/L/B/x', event())
+    dnd.sheetOver('/L/A/b', event({ clientY: 10 }))
+    expect(dnd.sheetHint).toEqual({ path: '/L/A/b', after: false })
+    dnd.drop(event())
+    expect(host.move).toHaveBeenCalledWith(['/L/B/x'], '/L/A', 1)
+  })
+
+  it('names no slot when the list is sorted', () => {
+    const { dnd, host } = setup({ manual: false })
+    dnd.sheetStart('/L/B/x', event())
+    dnd.sheetOver('/L/A/b', event())
+    dnd.drop(event())
+    expect(host.move).toHaveBeenCalledWith(['/L/B/x'], '/L/A', undefined)
   })
 })
 

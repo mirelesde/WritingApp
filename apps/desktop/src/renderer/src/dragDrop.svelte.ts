@@ -36,12 +36,15 @@ export class DragDrop {
   treeHint = $state<{ path: string; zone: DropZone } | null>(null)
   /** Where dragged sheets would land in the list: before or after a row, or at the end. */
   sheetHint = $state<{ path: string; after: boolean } | 'end' | null>(null)
+  /** The group whose heading in the list the dragged sheets would be dropped into. */
+  sectionHint = $state<string | null>(null)
 
   /** Ends any drag and clears the indicators. */
   end = (): void => {
     this.drag = null
     this.treeHint = null
     this.sheetHint = null
+    this.sectionHint = null
   }
 
   private canDropOnGroup(target: string, zone: DropZone): boolean {
@@ -72,30 +75,50 @@ export class DragDrop {
     if (!this.host.manualOrder()) return
     if (this.drag?.kind !== 'sheets' || this.drag.parent !== this.host.selectedGroup()) return
     e.preventDefault()
+    this.sectionHint = null
     this.sheetHint = 'end'
+  }
+
+  /** Over a group's heading in the list: the sheets would go to the end of that group. */
+  sectionOver = (group: string, e: DragEvent): void => {
+    if (this.drag?.kind !== 'sheets') return
+    e.preventDefault()
+    e.stopPropagation()
+    this.sheetHint = null
+    this.sectionHint = group
   }
 
   sheetOver = (path: string, e: DragEvent): void => {
     const drag = this.drag
-    if (!this.host.manualOrder()) return
-    if (drag?.kind !== 'sheets' || drag.parent === '' || parentPath(path) !== drag.parent || drag.paths.includes(path)) return
+    if (drag?.kind !== 'sheets' || drag.paths.includes(path)) return
+    // A sheet of another group is a place in that group; within one's own group the saved order must be the one shown.
+    const sameGroup = drag.parent !== '' && parentPath(path) === drag.parent
+    if (sameGroup && !this.host.manualOrder()) return
     e.preventDefault()
     e.stopPropagation()
+    this.sectionHint = null
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect()
     this.sheetHint = { path, after: e.clientY - rect.top > rect.height / 2 }
   }
 
-  /** Reorders the dragged sheets to the slot the indicator shows. */
+  /** Moves the dragged sheets to where the indicator shows: a slot in a group, or a group's end. */
   drop = (e: DragEvent): void => {
     e.preventDefault()
     const dragged = this.drag
     const hint = this.sheetHint
+    const section = this.sectionHint
     this.end()
+    if (dragged && section !== null) {
+      void this.host.move(dragged.paths, section)
+      return
+    }
     const tree = this.host.tree()
-    const parent = dragged && tree ? findGroup(tree, dragged.parent) : undefined
+    const target = hint === 'end' ? dragged?.parent : hint ? parentPath(hint.path) : undefined
+    const parent = dragged && tree && target !== undefined ? findGroup(tree, target) : undefined
     if (!dragged || !parent || !hint) return
     let slot: number | undefined
-    if (hint !== 'end') {
+    // A sorted list shows another order than the saved one, so there is no slot to name.
+    if (hint !== 'end' && this.host.manualOrder()) {
       const rest = parent.children.map((c) => c.path).filter((p) => !dragged.paths.includes(p))
       slot = rest.indexOf(hint.path) + (hint.after ? 1 : 0)
     }
