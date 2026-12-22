@@ -80,7 +80,7 @@ describe('search options', () => {
     const hits = await searchLibrary(lib, tree, 'colou?r', 50, { regex: true })
     expect(hits.map((h) => h.count)).toEqual([2])
     expect(await searchLibrary(lib, tree, '^the', 50, { regex: true })).toHaveLength(1)
-    await expect(searchLibrary(lib, tree, '(', 50, { regex: true })).rejects.toThrow('valid regular expression')
+    await expect(searchLibrary(lib, tree, '(', 50, { regex: true })).rejects.toThrow('Invalid pattern')
     await expect(searchLibrary(lib, tree, 'a*', 50, { regex: true })).rejects.toThrow('empty')
   })
 

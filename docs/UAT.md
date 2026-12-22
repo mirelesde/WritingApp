@@ -217,7 +217,7 @@ Known gaps: exports leave code uncoloured; no KaTeX macros; no menu entry or sho
 | 9.2 | Choose "Look in group", search a word that is in another group too, then switch to "Look in library". | Results grow to include the other group. |
 | 9.3 | Search `cat` with Whole words on. | "catalog" and "concat" are not counted. Match case (`Aa`) separates "Cat" from "cat". |
 | 9.4 | Turn on Regular expression and search `(\d+)-(\d+)-(\d+)`; Replace with `$3/$2/$1`. | Dates are rewritten day first; Undo Library Change restores them. |
-| 9.5 | Type `(` in regex mode. | "That is not a valid regular expression". |
+| 9.5 | Type `(` in regex mode. | "Invalid pattern". |
 | 9.6 | Close and reopen the find bar. | The three toggles keep their state. **(Replace in a Windows or Linux build not yet checked)** |
 
 ## 10. Export styles

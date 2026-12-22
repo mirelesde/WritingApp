@@ -165,7 +165,7 @@ export function buildMatcher(query: string, options: SearchOptions = {}): RegExp
   try {
     matcher = new RegExp(source, flags)
   } catch {
-    throw new Error('That is not a valid regular expression')
+    throw new Error('Invalid pattern')
   }
   if (options.regex && new RegExp(source, flags).exec('')) {
     throw new Error('That pattern matches empty text')
