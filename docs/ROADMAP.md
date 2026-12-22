@@ -137,6 +137,10 @@ Numbers refer to [CHANGELOG.md](CHANGELOG.md). Roughly easiest first within each
 ## 4b. Considering
 
 - **A spare window for drag-out:** dragging a tab onto the desktop waits while the new window loads (the tab snaps back at once, then the window appears). Idea: keep one hidden, pre-loaded window and show it on demand, handing it the sheet. It touches window lifecycle: quitting with only the spare left, reopening from the Dock, and the spare's own start-up flow. Not decided; not built.
+- **The cursor next to a picture:** the cursor can sit right after a picture's thumbnail, which looks odd. Consider making that position unreachable. Not decided.
+- **New Project asks for a folder:** "New Project" now makes a group inside the open project. It should ask for a folder with the system's own dialog, as opening a library does. Not decided how this fits the library, which is one folder holding all projects.
+- **Insert Image from a link:** a menu item for `![](https://…)`, since typing the Markdown is hard to discover. Also, "Copy Image Address" often gives a page or thumbnail address that does not load; a hint in the dialog could say to open the picture on its own first.
+- **Move To shows the folder structure:** the Move To menu lists every group at one level. Show them nested as in the sidebar.
 
 ### More preferences to consider
 
