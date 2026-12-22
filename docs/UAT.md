@@ -308,7 +308,7 @@ Known gaps: maths appears as its TeX source; export styles do not apply to Word;
 |---|-------|----------|
 | 13.16 | Make a group with two sheets, a subgroup with one, and a sub-subgroup with one. Select the outer group. | The list shows the group's own sheets, then a heading with the subgroup's name and its sheet, then `Sub › Subsub` and its sheet. Empty subgroups get no heading. |
 | 13.17 | Click a sheet under a heading; use the arrow keys down the list; shift-click to select across two sections. | The sheet opens; arrows cross headings; the range selects across sections. |
-| 13.18 | Drag a sheet to another place in its own section; then try dropping it among another section's sheets. | The first reorders; the second shows no drop line. Sorting by title sorts within each section. |
+| 13.18 | Drag a sheet to another place in its own section; then drop it among another section's sheets. | The first reorders. The second shows a drop line and moves the sheet into that section's group. Sorting by title sorts within each section. |
 
 **Click anywhere to write (13.19).** Open an empty sheet and click far below the first line, then in the empty space beside the text: the cursor is in the sheet and typing works. On a long sheet, clicking in the empty space under the last line puts the cursor at the end. Clicking on text still puts the cursor where you click.
 
