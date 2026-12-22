@@ -75,10 +75,10 @@
 
 <div class="diff">
   <div class="bar">
-    <span>{total === 0 ? 'The two versions are identical.' : `${total} difference${total === 1 ? '' : 's'}`}</span>
+    <span>{total === 0 ? 'No differences' : `${total} difference${total === 1 ? '' : 's'}`}</span>
     {#if total > 1}
       <span class="all">
-        Take all from <button onclick={() => setAll('a')}>{labelA}</button>
+        Use all from <button onclick={() => setAll('a')}>{labelA}</button>
         <button onclick={() => setAll('b')}>{labelB}</button>
       </span>
     {/if}
@@ -90,7 +90,7 @@
         <div class="same" role="listitem">{row.lines?.join('\n')}</div>
       {:else if row.kind === 'fold'}
         <button class="fold" onclick={() => (open[row.index ?? 0] = true)}>
-          {row.hidden} unchanged line{row.hidden === 1 ? '' : 's'} — show
+          Show {row.hidden} unchanged line{row.hidden === 1 ? '' : 's'}
         </button>
       {:else}
         {@const n = row.n ?? 0}
@@ -98,13 +98,13 @@
           <div class="side a" class:chosen={picks[n] === 'a'} class:empty={!row.hasA}>
             <pre>{#if row.hasA}{#each row.a ?? [] as seg, k (k)}<span class:mark={seg.changed}>{seg.text}</span>{/each}{:else}(nothing){/if}</pre>
             <button class="choose" aria-pressed={picks[n] === 'a'} onclick={() => pick(n, 'a')}>
-              {picks[n] === 'a' ? '✓ Using this' : 'Use this'}
+              {picks[n] === 'a' ? '✓ Using' : 'Use this'}
             </button>
           </div>
           <div class="side b" class:chosen={picks[n] === 'b'} class:empty={!row.hasB}>
             <pre>{#if row.hasB}{#each row.b ?? [] as seg, k (k)}<span class:mark={seg.changed}>{seg.text}</span>{/each}{:else}(nothing){/if}</pre>
             <button class="choose" aria-pressed={picks[n] === 'b'} onclick={() => pick(n, 'b')}>
-              {picks[n] === 'b' ? '✓ Using this' : 'Use this'}
+              {picks[n] === 'b' ? '✓ Using' : 'Use this'}
             </button>
           </div>
         </div>
