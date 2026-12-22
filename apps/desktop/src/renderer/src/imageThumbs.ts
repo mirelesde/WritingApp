@@ -1,4 +1,4 @@
-import { EditorState, RangeSet, StateField, type Range, type Text } from '@codemirror/state'
+import { EditorState, RangeSet, StateEffect, StateField, type Range, type Text } from '@codemirror/state'
 import { Decoration, EditorView, WidgetType, type DecorationSet } from '@codemirror/view'
 import { assetNameFromUrl, droppedImageLink, findImages } from '@writingapp/core'
 
@@ -188,9 +188,27 @@ function build(state: EditorState): DecorationSet {
   return Decoration.set(ranges, true)
 }
 
+/**
+ * True while the mouse button is held down in the editor. A drag-selection that crosses a picture
+ * would otherwise swap the thumbnail for its taller raw text under the pointer, which moves the
+ * pointer off the picture, which swaps it back, and so on. Pictures keep their state until release.
+ */
+const setHeld = StateEffect.define<boolean>()
+const held = StateField.define<boolean>({
+  create: () => false,
+  update: (value, tr) => {
+    for (const effect of tr.effects) if (effect.is(setHeld)) value = effect.value
+    return value
+  }
+})
+
 const field = StateField.define<DecorationSet>({
   create: build,
-  update: (value, tr) => (tr.docChanged || tr.selection ? build(tr.state) : value),
+  update: (value, tr) => {
+    if (tr.docChanged) return build(tr.state)
+    if (tr.state.field(held)) return value
+    return tr.selection || tr.startState.field(held) ? build(tr.state) : value
+  },
   provide: (f) => [
     EditorView.decorations.from(f),
     EditorView.atomicRanges.of((view) => view.state.field(f) ?? RangeSet.empty)
@@ -198,7 +216,20 @@ const field = StateField.define<DecorationSet>({
 })
 
 export const imageThumbs = [
+  held,
   field,
+  EditorView.domEventHandlers({
+    mousedown: (event, view) => {
+      if (event.button !== 0) return false
+      view.dispatch({ effects: setHeld.of(true) })
+      const release = (): void => {
+        window.removeEventListener('mouseup', release, true)
+        view.dispatch({ effects: setHeld.of(false) })
+      }
+      window.addEventListener('mouseup', release, true)
+      return false
+    }
+  }),
   EditorView.theme({
     '.cm-image-thumb': {
       display: 'inline-block',

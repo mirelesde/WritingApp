@@ -198,6 +198,7 @@ Known gaps: exports leave code uncoloured; no KaTeX macros; no menu entry or sho
 | 7.11 | Hover a thumbnail, click "Alt" (or "+ Alt"), type, press Enter; repeat with Escape and with text containing brackets. | Enter rewrites the alt text in the Markdown; Escape leaves it; brackets are dropped and the spaces around them collapse; the cursor returns to the editor. |
 | 7.12 | Link a picture by `![alt](https://…)`. | A dashed "Load from host" box shows and nothing is fetched until clicked; clicking loads the thumbnail (a click then opens the preview); a dead link shows the missing box. |
 | 7.13 | Drag a picture file from the file manager onto the sidebar, the sheet list and the toolbar. | Nothing happens: the window does not turn into the picture. **(real drag not yet checked live)** |
+| 7.14 | With a picture in the middle of a paragraph, press the mouse before it and drag the selection across it, slowly, then release. | The thumbnail stays as it is while you drag (no flicker between thumbnail and raw text). On release the selected picture shows its raw `![…](…)`. Dragging back out and releasing shows the thumbnail again. |
 
 ## 8. Sync conflicts
 
