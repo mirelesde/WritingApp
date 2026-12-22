@@ -448,6 +448,15 @@ describe('syncSheetName', () => {
     expect(await fs.exists('/Lib/untitled.md')).toBe(false)
   })
 
+  it('leaves a sync conflicted copy under its name, so it still pairs with its original', async () => {
+    const fs = new MemoryFileSystem({
+      '/Lib/Note.md': '# Note\n\none',
+      '/Lib/Note (conflicted copy).md': '# Note\n\ntwo'
+    })
+    expect(await syncSheetName(fs, '/Lib/Note (conflicted copy).md')).toBe('/Lib/Note (conflicted copy).md')
+    expect(await fs.exists('/Lib/Note (conflicted copy).md')).toBe(true)
+  })
+
   it('leaves a name that already fits, including numbered ones', async () => {
     const fs = new MemoryFileSystem({
       '/Lib/untitled.md': '',

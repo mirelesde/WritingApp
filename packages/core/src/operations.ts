@@ -1,5 +1,6 @@
 import type { DirEntry, FileSystem } from './filesystem'
 import { readableName, sheetFileName, stemFitsTitle } from './filename'
+import { conflictCopyOf } from './diff'
 import { sheetTitle } from './sheet'
 import { cleanKeywords } from './keywords'
 import { baseName, joinPath, parentPath, trimSlashes } from './path'
@@ -252,6 +253,8 @@ export async function syncSheetName(fs: FileSystem, path: string): Promise<strin
   const dir = parentPath(from)
   const oldName = baseName(from)
   if (!oldName.endsWith('.md') || !(await fs.exists(from))) return from
+  // A sync service's conflicted copy keeps its name, or it could no longer be matched with its original.
+  if (conflictCopyOf(oldName)) return from
   const stem = oldName.slice(0, -'.md'.length)
   if (stemFitsTitle(stem, sheetTitle(await fs.readText(from)))) return from
   const folder = await readFolder(fs, dir)
