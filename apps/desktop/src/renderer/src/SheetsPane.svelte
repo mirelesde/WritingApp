@@ -363,6 +363,7 @@
     border-radius: 1.5px;
     background: var(--accent);
     pointer-events: none;
+    z-index: 1; /* above the hairline between cards, which would otherwise show through it */
   }
   .sheet.drop-before::before {
     top: -4px;
