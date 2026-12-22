@@ -644,7 +644,8 @@
     selectedText: () => run.selectedText,
     only: () => sel.only,
     editor: (path) => editors[path],
-    editors: () => Object.entries(editors).filter((e): e is [string, Editor] => e[1] !== undefined),
+    // A closed editor leaves null behind, not undefined.
+    editors: () => Object.entries(editors).filter((e): e is [string, Editor] => !!e[1]),
     openSheet: async (path) => {
       if (!library) return
       if (!list.has(path)) nav.reveal(path.slice(0, path.lastIndexOf('/')), library.tree.path)
