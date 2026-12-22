@@ -967,7 +967,6 @@
       {sel}
       gluedFrom={list.gluedFrom}
       sheetHint={dnd.sheetHint}
-      sectionHint={dnd.sectionHint}
       {keyMod}
       whereIs={list.whereIs}
       onkeydown={keys.sheets}
@@ -977,7 +976,6 @@
       onsheetdragstart={dnd.sheetStart}
       onsheetdragend={dnd.end}
       onsheetdragover={dnd.sheetOver}
-      onsectiondragover={dnd.sectionOver}
       onsheetclick={clickSheet}
       onsheetmenu={(path, at) => void menus.showNode('sheet', path, at)}
       menuTarget={menus.target}

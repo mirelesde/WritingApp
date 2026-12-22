@@ -96,16 +96,7 @@ describe('dragging sheets in the list', () => {
   })
 })
 
-describe('dragging onto another group in the list', () => {
-  it('moves sheets to the end of a group dropped on by its heading', () => {
-    const { dnd, host } = setup()
-    dnd.sheetStart('/L/A/a', event())
-    dnd.sectionOver('/L/B', event())
-    expect(dnd.sectionHint).toBe('/L/B')
-    dnd.drop(event())
-    expect(host.move).toHaveBeenCalledWith(['/L/A/a'], '/L/B')
-  })
-
+describe('dragging onto a card of another group in the list', () => {
   it('moves sheets into the group of a card of another group, at the card\'s slot', () => {
     const { dnd, host } = setup()
     dnd.sheetStart('/L/B/x', event())
