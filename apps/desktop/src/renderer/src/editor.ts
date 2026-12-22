@@ -289,7 +289,8 @@ export function editorExtensions({
     mathWidgets,
     // Find and replace within this sheet; Find in Library searches all of them.
     search({ top: true, createPanel: hiddenPanel }),
-    highlightSelectionMatches(),
+    // Whole words only: with the Find bar's current match selected, "cat" must not light up inside "catalog".
+    highlightSelectionMatches({ wholeWords: true }),
     // Four spaces nests correctly under both "- " and "1. " markers.
     indentUnit.of('    '),
     keymap.of([
