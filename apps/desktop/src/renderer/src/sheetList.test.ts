@@ -14,11 +14,12 @@ const group = {
 } as unknown as GroupNode
 const tree = { kind: 'group', path: '/L', name: 'L', children: [group] } as unknown as GroupNode
 
-function make(): SheetList {
+function make(find: () => { hits: Set<string>; library: boolean } | null = () => null): SheetList {
   return new SheetList({
     library: () => ({ path: '/L', tree }) as unknown as LibraryInfo,
     group: () => group,
-    sortBy: () => 'manual'
+    sortBy: () => 'manual',
+    find
   })
 }
 
@@ -59,5 +60,16 @@ describe('SheetList', () => {
     expect(card.title).toBe('Pear')
     expect(card.preview).toContain('some words')
     l.edited('/nope', 'x')
+  })
+
+  it('keeps only the sheets with matches while a search is showing, groups included', () => {
+    const list = make(() => ({ hits: new Set(['/L/A/b']), library: false }))
+    expect(list.paths).toEqual(['/L/A/b'])
+  })
+
+  it('lists from the top of the library when the search spans it', () => {
+    const list = make(() => ({ hits: new Set(['/L/A/a']), library: true }))
+    expect(list.paths).toEqual(['/L/A/a'])
+    expect(list.shownSections.map((x) => x.label)).toEqual(['A'])
   })
 })

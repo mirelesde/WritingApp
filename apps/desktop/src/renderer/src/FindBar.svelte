@@ -42,6 +42,8 @@
     initialQuery?: string
     showReplace?: boolean
     host: FindHost
+    /** The sheets that have matches right now; null when there is no search to show. */
+    onresults?: (paths: string[] | null) => void
     onclose: () => void
     onscope: (scope: FindScope) => void
   }
@@ -49,7 +51,7 @@
   const mac = navigator.platform.startsWith('Mac')
   const replaceAllHint = mac ? '⌘⌥↩' : 'Ctrl+Alt+Enter'
 
-  let { scopes, scope, initialQuery = '', showReplace = false, host, onclose, onscope }: Props = $props()
+  let { scopes, scope, initialQuery = '', showReplace = false, host, onresults, onclose, onscope }: Props = $props()
 
   // svelte-ignore state_referenced_locally
   let query = $state(initialQuery)
@@ -272,7 +274,15 @@
     input?.select()
     if (!blank) void refresh(true)
   })
-  onDestroy(() => clearTimeout(timer))
+  // Tells the list around the bar which sheets to keep.
+  $effect(() => {
+    const paths = blank || problem ? null : sheets.map((s) => s.path)
+    onresults?.(paths)
+  })
+  onDestroy(() => {
+    clearTimeout(timer)
+    onresults?.(null)
+  })
 </script>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->

@@ -213,7 +213,14 @@
   const group = $derived(library ? findGroup(library.tree, nav.selectedGroup) : undefined)
   const prefs = $derived(ui.settings)
   const sortBy = $derived(prefs?.sheetSort ?? 'manual')
-  const list = new SheetList({ library: () => library, group: () => group, sortBy: () => sortBy })
+  /** The sheets with matches while the Find bar is searching more than one sheet, or null. */
+  let findHits = $state<string[] | null>(null)
+  const list = new SheetList({
+    library: () => library,
+    group: () => group,
+    sortBy: () => sortBy,
+    find: () => (findHits && find.current && find.current.scope !== 'sheet' ? { hits: new Set(findHits), library: find.current.scope === 'library' } : null)
+  })
 
   const keywords = new KeywordEdit({
     sheets: () => (library ? librarySheets(library.tree) : []),
@@ -643,6 +650,14 @@
     scopes: () => findScopes,
     selectedText: () => run.selectedText,
     only: () => sel.only,
+    selectedGroup: () => nav.selectedGroup,
+    restore: (groupPath, sheet) => {
+      if (!library || !findGroup(library.tree, groupPath)) return
+      if (nav.selectedGroup !== groupPath) nav.reveal(groupPath, library.tree.path)
+      // Back on the sheet that was open, if the one the search left open is not in this group's list.
+      const now = sel.only
+      if (sheet && sheetExists(library.tree, sheet) && (!now || !list.has(now))) void setSelection([sheet], sheet, false)
+    },
     editor: (path) => editors[path],
     // A closed editor leaves null behind, not undefined.
     editors: () => Object.entries(editors).filter((e): e is [string, Editor] => !!e[1]),
@@ -1061,6 +1076,7 @@
             initialQuery={find.current.query}
             showReplace={find.current.replace}
             host={find.bar}
+            onresults={(paths) => (findHits = paths)}
             onclose={find.close}
             onscope={(v) => find.current && (find.current.scope = v)}
           />

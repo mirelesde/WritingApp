@@ -17,6 +17,8 @@ export interface SheetListHost {
   /** The group the list is for. */
   group(): GroupNode | undefined
   sortBy(): SheetSort
+  /** While the Find bar has results beyond one sheet: the sheets with matches, and whether the search spans the library. */
+  find(): { hits: Set<string>; library: boolean } | null
 }
 
 /** The sheets list: what it shows for the selected group and the filter typed above it. */
@@ -38,12 +40,20 @@ export class SheetList {
    * tree order, each under the name of its group (relative to the selected one).
    * A keyword filter lists the whole library as one run instead.
    */
-  sections = $derived.by(() =>
-    buildSections(this.host.group(), this.host.library()?.tree, this.keywordMode, this.host.sortBy())
-  )
+  sections = $derived.by(() => {
+    const find = this.host.find()
+    const tree = this.host.library()?.tree
+    // A search of the whole library lists the groups from the top, not from the selected one.
+    return buildSections(find?.library ? tree : this.host.group(), tree, this.keywordMode, this.host.sortBy())
+  })
   /** Every sheet the list can show, before filtering. */
   listed = $derived(this.sections.flatMap((x) => x.sheets))
-  shownSections = $derived(filterSections(this.sections, this.parsedFilter.text, this.parsedFilter.keywords))
+  shownSections = $derived.by(() => {
+    const shown = filterSections(this.sections, this.parsedFilter.text, this.parsedFilter.keywords)
+    const hits = this.host.find()?.hits
+    // While searching, only the sheets with matches stay.
+    return hits ? shown.map((x) => ({ ...x, sheets: x.sheets.filter((s) => hits.has(s.path)) })).filter((x) => x.sheets.length > 0) : shown
+  })
   /** What the list shows: every sheet, or those that match the filter. */
   shown = $derived(this.shownSections.flatMap((x) => x.sheets))
   /** The sheets in the order the list shows them, for keyboard and range selection. */

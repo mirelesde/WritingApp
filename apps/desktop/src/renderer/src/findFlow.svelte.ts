@@ -18,6 +18,10 @@ export interface FindFlowHost {
   selectedText(): string
   /** The sheet that is the only one selected, if any. */
   only(): string | undefined
+  /** The group whose sheets the list shows. */
+  selectedGroup(): string
+  /** Goes back to the group and sheet the user was in before searching. */
+  restore(group: string, sheet: string | undefined): void
   editor(path: string): FindEditor | undefined
   /** Every editor that is open, by sheet. */
   editors(): [string, FindEditor][]
@@ -40,6 +44,8 @@ export class FindFlow {
   current = $state<{ scope: FindScope; replace: boolean; query: string; key: number } | null>(null)
   private key = 0
   private restoreFocus: (() => void) | null = null
+  /** Where the user was when the bar opened, to go back to on closing. */
+  private before: { group: string; sheet: string | undefined } | null = null
 
   constructor(
     private readonly api: Pick<Api, 'replaceAll'>,
@@ -57,6 +63,7 @@ export class FindFlow {
       return
     }
     this.restoreFocus = this.host.rememberFocus()
+    this.before = { group: this.host.selectedGroup(), sheet: this.host.only() }
     this.current = { scope: startScope(scope, scopes), replace, query: seed ?? '', key: ++this.key }
   }
 
@@ -68,6 +75,9 @@ export class FindFlow {
   close = (): void => {
     this.current = null
     for (const [, e] of this.host.editors()) e.clearMarks()
+    const before = this.before
+    this.before = null
+    if (before) this.host.restore(before.group, before.sheet)
     const path = this.host.only()
     const editor = path ? this.host.editor(path) : undefined
     if (editor) editor.focus()

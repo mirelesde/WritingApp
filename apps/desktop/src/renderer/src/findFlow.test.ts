@@ -29,6 +29,8 @@ function setup(over: Partial<FindFlowHost> = {}) {
     scopes: () => scopes,
     selectedText: () => '',
     only: () => 'a' as string | undefined,
+    selectedGroup: () => '/L/G',
+    restore: vi.fn(),
     editor: (p: string) => editors[p],
     editors: () => Object.entries(editors),
     openSheet: vi.fn(async () => undefined),
@@ -45,6 +47,13 @@ function setup(over: Partial<FindFlowHost> = {}) {
 }
 
 describe('FindFlow', () => {
+  it('goes back to the group and sheet the user was in when the bar closes', () => {
+    const t = setup()
+    t.flow.open()
+    t.flow.close()
+    expect(t.host.restore).toHaveBeenCalledWith('/L/G', 'a')
+  })
+
   it('opens narrow by default, seeded with the selected text', () => {
     const t = setup({ selectedText: () => 'castle' })
     t.flow.open()
