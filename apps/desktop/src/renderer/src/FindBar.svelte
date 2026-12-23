@@ -76,6 +76,8 @@
   const ordinal = $derived(sheets.slice(0, at.s).reduce((sum, s) => sum + s.count, 0) + at.m + 1)
   const current = $derived(scopes.find((s) => s.value === scope))
   const blank = $derived(query.trim() === '')
+  /** The bar has room for the first sentence of a problem; the whole text is in the tooltip. */
+  const problemHead = $derived(problem.split('. ')[0]!.replace(/\.$/, ''))
 
   function options(): SearchOptions {
     return { caseSensitive, wholeWord, regex }
@@ -318,7 +320,7 @@
       />
       <span class="count" role="status" class:bad={problem !== ''} title={problem}>
         {#if problem}
-          {problem}
+          {problemHead}
         {:else if blank}
           &nbsp;
         {:else if total === 0}

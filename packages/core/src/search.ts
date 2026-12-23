@@ -159,7 +159,7 @@ export function buildMatcher(query: string, options: SearchOptions = {}): RegExp
   if (options.wholeWord) source = `(?<!${WORD})(?:${source})(?!${WORD})`
   const flags = 'g' + (options.caseSensitive ? '' : 'i') + (options.regex ? 'm' : '')
   if (options.regex && (hasNestedRepeat(source) || hasSlowShape(source))) {
-    throw new Error('That pattern could take far too long (for example (a+)+ or (a|aa)+), which can freeze the app. Simplify it.')
+    throw new Error('Pattern too slow. It could take far too long (for example (a+)+ or (a|aa)+) and freeze the app. Simplify it.')
   }
   let matcher: RegExp
   try {

@@ -384,7 +384,7 @@ Quick checks that earlier features still work with today's changes.
 
 ## 13.28 Find: patterns that could freeze
 
-1. Open Find (⌘F) and turn on the regular-expression toggle (`.*`). Type `(a+)+$`. The bar says the pattern repeats a repeat and that it can freeze the app; the app stays responsive. Try it in both the sheet and library scopes.
+1. Open Find (⌘F) and turn on the regular-expression toggle (`.*`). Type `(a+)+$`. The bar says "Pattern too slow" (hover it for the full explanation); the app stays responsive. Try it in both the sheet and library scopes.
 2. Type `(\w+\s?)+$` and `([a-z]+)*`: the same message.
 3. Ordinary patterns still work: `(foo|bar)+`, `^#+ `, `(\d+)-(\d+)`, `Chapter \d+`. Replace All with `$1` still expands.
 
@@ -408,7 +408,7 @@ Quick checks that earlier features still work with today's changes.
 
 ## 13.32 Find: more slow patterns
 
-1. With the regular-expression toggle on, type `(a|aa)+$` and `(\w|\d)+x`: the bar says the pattern could take far too long; the app stays responsive.
+1. With the regular-expression toggle on, type `(a|aa)+$` and `(\w|\d)+x`: the bar says "Pattern too slow" (hover it for the full explanation); the app stays responsive.
 2. Type `.*a.*b.*c.*d`: the same message. `.*a.*b` and `(foo|bar)+` still work.
 
 ## 13.33 A crashed window comes back
