@@ -372,7 +372,7 @@ Quick checks that earlier features still work with today's changes.
 ## 13.26 Export extras
 
 1. Export, choose PDF. Tick Number chapters, Title page (fill title and author) and Title in the top margin. The preview shows a title page and numbered headings. Export: page 1 is the title page, headings read "1. …", each page has the title at the top. A table of contents (if any) still shows the right page numbers.
-2. Make a style with `@page { size: 6in 9in; margin: 0.8in }`, export as PDF: the pages are 6 by 9 inches whatever the dialog says.
+2. Make a style with `@page { size: 6in 9in; margin: 0.8in }` (6 inches wide: a width under about 2 inches cannot hold text, and the page size is then ignored), export as PDF: the pages are 6 by 9 inches whatever the dialog says.
 3. Number chapters also works for HTML and EPUB; Title page for HTML.
 
 ## 13.27 Dropdowns in dialog headers (macOS)
