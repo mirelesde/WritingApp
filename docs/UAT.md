@@ -394,6 +394,8 @@ Quick checks that earlier features still work with today's changes.
 2. Reopen the app. A dialog says the sheet "has since been deleted, renamed or moved" and shows the recovered text alone.
 3. "Restore as a sheet" makes the sheet again in its old folder (or at the top of the library if the folder is gone), with a different name if that one is taken, and says where it went. "Throw it away" discards the text.
 
+4. Recovery when the file also changed: type in a sheet in manual save mode (autosave off), force quit, then edit the same sheet in another editor and save. Reopen the app: the dialog shows both versions with three buttons. "Keep both" leaves the file as it is and saves the recovered text beside it as `Name (conflicted copy).md`, with a note saying so; the conflict banner then offers to compare them.
+
 ## 13.30 Closing right after typing
 
 1. Type a few words and press ⌘W (or click the red close button, or press ⌘Q) within a fraction of a second. Reopen the app: the words are there, and no recovery dialog appears.

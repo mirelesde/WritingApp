@@ -17,9 +17,10 @@
     total: number
     onrestore: () => void
     ondiscard: () => void
+    onkeepboth: () => void
   }
 
-  let { name, recovered, disk, savedAt, missing = false, position, total, onrestore, ondiscard }: Props = $props()
+  let { name, recovered, disk, savedAt, missing = false, position, total, onrestore, ondiscard, onkeepboth }: Props = $props()
 
   const words = (text: string): string => `${textStats(text).words.toLocaleString()} words`
   const when = $derived(
@@ -43,7 +44,7 @@
         moved. The text was kept safe at {when}. Restore it to make the sheet again, or throw it away.
       {:else}
         The app closed before this text was saved. It was kept safe at {when}. Restore it to put it back
-        in the sheet, or keep the file as it is now.
+        in the sheet, keep the file as it is now, or keep both: the file stays and the recovered text is saved beside it as a conflicted copy.
       {/if}
     </p>
     <div class="versions" class:single={missing}>
@@ -62,7 +63,12 @@
     </div>
     <div class="buttons">
       <button onclick={ondiscard}>{missing ? 'Throw it away' : 'Keep the file as it is'}</button>
-      <button class="primary" onclick={onrestore}>{missing ? 'Restore as a sheet' : 'Restore recovered text'}</button>
+      {#if missing}
+        <button class="primary" onclick={onrestore}>Restore as a sheet</button>
+      {:else}
+        <button onclick={onrestore}>Restore recovered text</button>
+        <button class="primary" onclick={onkeepboth}>Keep both</button>
+      {/if}
     </div>
   </div>
 </div>

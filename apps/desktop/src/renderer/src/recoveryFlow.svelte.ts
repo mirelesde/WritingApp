@@ -44,6 +44,22 @@ export class RecoveryFlow {
     }
   }
 
+  /** Leaves the file as it is and saves the recovered text beside it as a conflicted copy. */
+  keepBoth = async (): Promise<void> => {
+    const entry = this.pending[0]
+    if (!entry || entry.missing) return
+    try {
+      const copy = entry.path.replace(/\.md$/i, '') + ' (conflicted copy).md'
+      const made = await this.api.recreateSheet(copy, entry.text)
+      this.host.info(`Kept both: the recovered text is in “${made.slice(made.lastIndexOf('/') + 1)}”`)
+    } catch (e) {
+      this.host.fail(e)
+      return
+    }
+    void this.api.journalClear(entry.path)
+    this.pending = this.pending.slice(1)
+  }
+
   /** Restores or drops the current sheet's text, then moves on to the next. */
   finish = async (restore: boolean): Promise<void> => {
     const entry = this.pending[0]

@@ -50,6 +50,16 @@ describe('RecoveryFlow', () => {
     expect(flow.current?.path).toBe('/L/B.md')
   })
 
+  it('keeps both: the file is untouched and the text goes to a conflicted copy', async () => {
+    const { api, host, flow } = setup([sheet('A'), sheet('B')])
+    await flow.check()
+    await flow.keepBoth()
+    expect(api.recreateSheet).toHaveBeenCalledWith('/L/A (conflicted copy).md', 'text A')
+    expect(host.save).not.toHaveBeenCalled()
+    expect(api.journalClear).toHaveBeenCalledWith('/L/A.md')
+    expect(flow.current?.path).toBe('/L/B.md')
+  })
+
   it('discards without touching the sheet', async () => {
     const { api, host, flow } = setup([sheet('A')])
     await flow.check()

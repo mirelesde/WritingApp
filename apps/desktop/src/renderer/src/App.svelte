@@ -1188,6 +1188,7 @@
     total={recovery.total}
     onrestore={() => void recovery.finish(true)}
     ondiscard={() => void recovery.finish(false)}
+    onkeepboth={() => void recovery.keepBoth()}
   />
 {/if}
 
