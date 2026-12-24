@@ -399,6 +399,9 @@
   }
   .count.bad {
     color: var(--danger, #d44);
+    /* The count lets clicks through to the box, but a problem has a tooltip to show. */
+    pointer-events: auto;
+    cursor: help;
   }
   button {
     font: inherit;
