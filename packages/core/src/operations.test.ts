@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { loadLibrary, type GroupNode } from './library'
 import {
   createGroup,
@@ -446,6 +446,14 @@ describe('syncSheetName', () => {
       glued: ['The Station.md']
     })
     expect(await fs.exists('/Lib/untitled.md')).toBe(false)
+  })
+
+  it('never reads a file too big to be prose just to rename it', async () => {
+    const fs = new MemoryFileSystem({ '/Lib/huge.md': '# Different title\n\ntext' })
+    const read = vi.spyOn(fs, 'readText')
+    fs.fileTimes = async () => ({ modified: 1, created: 1, size: 60_000_000 })
+    expect(await syncSheetName(fs, '/Lib/huge.md')).toBe('/Lib/huge.md')
+    expect(read).not.toHaveBeenCalled()
   })
 
   it('leaves a sync conflicted copy under its name, so it still pairs with its original', async () => {

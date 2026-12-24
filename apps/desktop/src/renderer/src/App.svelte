@@ -1093,7 +1093,10 @@
       <!-- svelte-ignore a11y_no_static_element_interactions -->
       <div class="scroller" onmousedown={clickBelowText}>
       {#if run.error}
-        <p class="hint">{run.error}</p>
+        <div class="placeholder error" role="alert">
+          <span>Can’t Open This Sheet</span>
+          <small>{run.error} It may be locked, or too large to open.</small>
+        </div>
       {:else if run.open}
         {#key run.open.parts.map((p) => p.path).join('\n')}
           <div class="run" class:focus-mode={ui.focusMode} class:typewriter={ui.typewriter}>
@@ -1378,10 +1381,19 @@
     width: 6px;
     z-index: 29;
   }
-  .hint {
+  .placeholder.error {
+    place-items: unset;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    color: var(--danger, #d44);
+    pointer-events: auto;
+    user-select: text;
+  }
+  .placeholder.error small {
+    font-size: calc(14px * var(--ui-scale, 1));
+    font-weight: 400;
     color: var(--muted);
-    padding: 12px 14px;
-    margin: 0;
   }
   .editor {
     min-width: 0;

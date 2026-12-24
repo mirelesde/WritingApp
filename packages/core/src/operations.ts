@@ -1,6 +1,7 @@
 import type { DirEntry, FileSystem } from './filesystem'
 import { readableName, sheetFileName, stemFitsTitle } from './filename'
 import { conflictCopyOf } from './diff'
+import { MAX_READ_BYTES } from './library'
 import { sheetTitle } from './sheet'
 import { cleanKeywords } from './keywords'
 import { baseName, joinPath, parentPath, trimSlashes } from './path'
@@ -255,6 +256,9 @@ export async function syncSheetName(fs: FileSystem, path: string): Promise<strin
   if (!oldName.endsWith('.md') || !(await fs.exists(from))) return from
   // A sync service's conflicted copy keeps its name, or it could no longer be matched with its original.
   if (conflictCopyOf(oldName)) return from
+  // A file too big to be prose is never read just to be renamed.
+  const size = (await fs.fileTimes?.(from).catch(() => undefined))?.size
+  if (size !== undefined && size > MAX_READ_BYTES) return from
   const stem = oldName.slice(0, -'.md'.length)
   if (stemFitsTitle(stem, sheetTitle(await fs.readText(from)))) return from
   const folder = await readFolder(fs, dir)

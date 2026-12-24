@@ -405,7 +405,7 @@ Quick checks that earlier features still work with today's changes.
 ## 13.31 Unreadable and enormous files
 
 1. In a library folder, add a file you cannot read (`chmod 000 locked.md`) and a very large one (`head -c 60000000 /dev/zero | tr '\0' a > huge.md`). The library still loads. The locked file is listed under its file name with no preview; the huge one says "Too large to preview".
-2. Opening the huge file shows an error saying it is too large; the app stays responsive. Find in Library and Replace All skip both files and still work on the rest.
+2. Opening the huge file shows a centred red heading, "Can’t Open This Sheet", with a line saying it may be locked or too large; the app stays responsive. Moving to another sheet afterwards does not make the app busy, and the huge file's title in the sheet list does not change. Find in Library and Replace All skip both files and still work on the rest.
 3. `chmod 644` the locked file: it shows its real title and text after the library reloads.
 
 ## 13.32 Find: more slow patterns
