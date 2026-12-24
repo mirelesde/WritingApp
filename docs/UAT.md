@@ -400,7 +400,7 @@ Quick checks that earlier features still work with today's changes.
 
 1. Type a few words and press ⌘W (or click the red close button, or press ⌘Q) within a fraction of a second. Reopen the app: the words are there, and no recovery dialog appears.
 2. With two windows open and unsaved typing in both, press ⌘Q: both save, both close, the app quits.
-3. Make the save fail (put the library on a disk image and eject it, or make the folder read-only), type, then close. The window closes within a few seconds, and the next launch offers the text back in the recovery dialog.
+3. Make the save fail (put the library on a disk image and eject it, or make the folder read-only with `chmod u-w <folder>` and check it with `ls -ld`), type, then close. Do this in a folder outside iCloud Drive (for example `~/LockLib`): iCloud resets the permissions of folders on the Desktop and in Documents within a second, so the lock does not hold there and the save succeeds. With the lock held the toolbar says "Could not save - retrying". The window closes within a few seconds, and the next launch offers the text back in the recovery dialog.
 
 ## 13.31 Unreadable and enormous files
 
