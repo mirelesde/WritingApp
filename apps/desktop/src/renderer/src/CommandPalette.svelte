@@ -3,9 +3,20 @@
 
   let {
     commands,
+    label,
+    placeholder,
+    empty,
     onrun,
     oncancel
-  }: { commands: PaletteCommand[]; onrun: (command: PaletteCommand) => void; oncancel: () => void } = $props()
+  }: {
+    commands: PaletteCommand[]
+    label: string
+    placeholder: string
+    /** Shown when nothing is listed. */
+    empty: string
+    onrun: (command: PaletteCommand) => void
+    oncancel: () => void
+  } = $props()
 
   let query = $state('')
   let index = $state(0)
@@ -36,7 +47,7 @@
     class="dlg dialog"
     role="dialog"
     aria-modal="true"
-    aria-label="Command palette"
+    aria-label={label}
     tabindex="-1"
     onmousedown={(e) => e.stopPropagation()}
     onkeydown={keydown}
@@ -46,7 +57,7 @@
       use:focusInput
       bind:value={query}
       oninput={() => (index = 0)}
-      placeholder="Type a command…"
+      {placeholder}
       aria-label="Command"
     />
     <ul role="listbox">
@@ -65,7 +76,7 @@
           </button>
         </li>
       {:else}
-        <li class="none">No command matches</li>
+        <li class="none">{empty}</li>
       {/each}
     </ul>
   </div>

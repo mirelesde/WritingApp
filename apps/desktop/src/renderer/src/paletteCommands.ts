@@ -31,6 +31,13 @@ export interface PaletteInput {
   toggleOutline(): void
 }
 
+const TEMPLATE_ID = 'File:template:'
+
+/** Whether an entry makes a sheet from a template. */
+export function isTemplateCommand(command: PaletteCommand): boolean {
+  return command.id.startsWith(TEMPLATE_ID)
+}
+
 /** The command palette's entries: every menu command and the quick view settings. */
 export function buildPaletteCommands(input: PaletteInput): PaletteCommand[] {
   const { keyMod, keyShift, styles, sorts, templates, unusedCount, conflictCount, zen, view } =
@@ -60,7 +67,7 @@ export function buildPaletteCommands(input: PaletteInput): PaletteCommand[] {
   return [
     menu('File', 'New Sheet', 'new-sheet', `${keyMod}N`),
     ...templates.map((t) => ({
-      id: `File:template:${t.path}`,
+      id: `${TEMPLATE_ID}${t.path}`,
       section: 'File',
       label: `New Sheet from Template: ${t.name}`,
       run: () => input.newFromTemplate(t.path)

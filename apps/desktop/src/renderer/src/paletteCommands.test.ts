@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { DEFAULT_VIEW } from '@writingapp/core'
-import { buildPaletteCommands, type PaletteInput } from './paletteCommands'
+import { buildPaletteCommands, isTemplateCommand, type PaletteInput } from './paletteCommands'
 import type { PaletteCommand } from './palette'
 
 let input: PaletteInput
@@ -107,5 +107,12 @@ describe('buildPaletteCommands', () => {
     input.view = null
     find('Larger Text')!.run()
     expect(calls.setView).toHaveBeenLastCalledWith({ fontSize: 19 })
+  })
+})
+
+describe('isTemplateCommand', () => {
+  it('picks out the templates and nothing else', () => {
+    const labels = buildPaletteCommands(input).filter(isTemplateCommand).map((c) => c.label)
+    expect(labels).toEqual(['New Sheet from Template: Letter'])
   })
 })

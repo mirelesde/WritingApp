@@ -30,7 +30,7 @@
   import { GroupNav } from './groupNav.svelte'
   import { ExportFlow } from './exportFlow.svelte'
   import { UnusedImages } from './unusedImages.svelte'
-  import { buildPaletteCommands } from './paletteCommands'
+  import { buildPaletteCommands, isTemplateCommand } from './paletteCommands'
   import { findScopeOptions } from './findScopes'
   import { ConflictFlow } from './conflictFlow.svelte'
   import { createSaveGuard, SaveConflict } from './conflict'
@@ -798,7 +798,7 @@
     newSheet: () => void creation.newSheet(),
     dailyNote: () => void creation.dailyNote(),
     saveTemplate: () => void creation.saveAsTemplate(),
-    openTemplates: () => openPalette(),
+    openTemplates: () => openPalette(true),
     moveTo: move.open,
     exportHtml: () => void openExport(),
     search: find.search,
@@ -838,8 +838,11 @@
   // --- Command palette ---------------------------------------------------------
 
   let palette = $state(false)
+  /** Set by New Sheet from Template…, which offers nothing else. */
+  let templatesOnly = $state(false)
 
-  function openPalette(): void {
+  function openPalette(onlyTemplates = false): void {
+    templatesOnly = onlyTemplates
     searchReturnFocus = document.activeElement as HTMLElement | null
     palette = true
     void creation.loadTemplates()
@@ -1172,7 +1175,18 @@
 {/if}
 
 {#if palette}
-  <CommandPalette commands={paletteCommands} onrun={runPaletteCommand} oncancel={closePalette} />
+  <CommandPalette
+    commands={templatesOnly ? paletteCommands.filter(isTemplateCommand) : paletteCommands}
+    label={templatesOnly ? 'New sheet from template' : 'Command palette'}
+    placeholder={templatesOnly ? 'Choose a template…' : 'Type a command…'}
+    empty={!templatesOnly
+      ? 'No command matches'
+      : creation.templates.length === 0
+        ? 'No templates yet. Save a sheet with File ▸ Save Sheet as Template.'
+        : 'No template matches'}
+    onrun={runPaletteCommand}
+    oncancel={closePalette}
+  />
 {/if}
 
 {#if unsavedPrompt.current}
