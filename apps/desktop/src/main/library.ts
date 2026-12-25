@@ -336,16 +336,18 @@ export function registerLibraryIpc(): void {
     }
     return path
   }
-  ipcMain.handle('journal:put', (_event, path: unknown, text: unknown) => {
+  // A window that crashes or closes no longer holds its unsaved text, so the next look offers it back.
+  app.on('web-contents-created', (_event, contents) => {
+    const release = (): void => journal.release(contents.id)
+    contents.on('render-process-gone', release)
+    contents.once('destroyed', release)
+  })
+  ipcMain.handle('journal:put', (event, path: unknown, text: unknown) => {
     if (typeof text !== 'string') throw new Error('Nothing to journal')
-    return journal.put(currentRoot!, journalPath(path), text)
+    return journal.put(currentRoot!, journalPath(path), text, event.sender.id)
   })
   ipcMain.handle('journal:clear', (_event, path: unknown) => journal.clear(journalPath(path)))
-  // Text journaled during this run is still in flight, not left over from a crash.
-  const startedAt = Date.now()
-  ipcMain.handle('journal:pending', async () =>
-    currentRoot ? (await journal.pending(currentRoot)).filter((entry) => entry.savedAt < startedAt) : []
-  )
+  ipcMain.handle('journal:pending', async () => (currentRoot ? journal.pending(currentRoot) : []))
 
   ipcMain.handle('image:choose', async (event) => {
     if (!currentRoot) return []

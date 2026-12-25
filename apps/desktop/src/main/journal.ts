@@ -28,18 +28,24 @@ interface Entry {
  * unsaved text here a moment after each change and clears it once the file is
  * written, so whatever is still here at the next launch was lost to a crash,
  * a power cut or a write that kept failing.
+ *
+ * A window that puts text here holds it until it is cleared or the window is
+ * released (crashed or closed). Held text is still in flight, so it is not offered.
  */
 export function createJournal(
   dir: string,
   log?: (what: string, error: unknown) => void
 ): {
-  put(root: string, path: string, text: string): Promise<void>
+  put(root: string, path: string, text: string, owner?: number): Promise<void>
+  /** Gives up everything `owner` holds, so it is offered back. */
+  release(owner: number): void
   clear(path: string): Promise<void>
-  /** Entries for `root` whose text differs from the file. The rest are deleted. */
+  /** Entries for `root` whose text differs from the file and that no window holds. Matching ones are deleted. */
   pending(root: string): Promise<RecoveredSheet[]>
 } {
   // Operations on one sheet run in order, so a late write cannot undo a clear.
   const queues = new Map<string, Promise<unknown>>()
+  const held = new Map<string, number>()
   const fileFor = (path: string): string => join(dir, `${createHash('sha1').update(path).digest('hex')}.json`)
 
   function inOrder<T>(path: string, task: () => Promise<T>): Promise<T> {
@@ -51,16 +57,25 @@ export function createJournal(
   }
 
   return {
-    put: (root, path, text) =>
-      inOrder(path, async () => {
+    put: (root, path, text, owner) => {
+      if (owner !== undefined) held.set(path, owner)
+      return inOrder(path, async () => {
         await nodeFs.mkdir(dir, { recursive: true })
         const file = fileFor(path)
         const entry: Entry = { version: 1, root, path, text, savedAt: Date.now() }
         await nodeFs.writeFile(`${file}.tmp`, JSON.stringify(entry), 'utf8')
         await nodeFs.rename(`${file}.tmp`, file)
-      }),
+      })
+    },
 
-    clear: (path) => inOrder(path, () => nodeFs.rm(fileFor(path), { force: true })),
+    release: (owner) => {
+      for (const [path, by] of held) if (by === owner) held.delete(path)
+    },
+
+    clear: (path) => {
+      held.delete(path)
+      return inOrder(path, () => nodeFs.rm(fileFor(path), { force: true }))
+    },
 
     async pending(root) {
       const found: RecoveredSheet[] = []
@@ -78,7 +93,7 @@ export function createJournal(
             await nodeFs.rm(file, { force: true })
             continue
           }
-          if (entry.root !== root) continue // another library's
+          if (entry.root !== root || held.has(entry.path)) continue // another library's, or in flight
           let disk: string | undefined
           try {
             disk = await nodeFs.readFile(entry.path, 'utf8')

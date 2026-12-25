@@ -83,4 +83,16 @@ describe('journal', () => {
     expect(calls).toHaveLength(1)
     expect(calls[0]).toContain('unreadable recovery file')
   })
+
+  it('holds back a window’s text until that window is released', async () => {
+    const sheet = join(lib, 'a.md')
+    await writeFile(sheet, 'old')
+    const journal = createJournal(join(dir, 'j'))
+    await journal.put(lib, sheet, 'new', 7)
+    expect(await journal.pending(lib)).toEqual([])
+    journal.release(8)
+    expect(await journal.pending(lib)).toEqual([])
+    journal.release(7)
+    expect((await journal.pending(lib)).map((e) => e.text)).toEqual(['new'])
+  })
 })
