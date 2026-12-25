@@ -1,5 +1,6 @@
 import { BrowserWindow, ipcMain, nativeTheme, type MenuItemConstructorOptions } from 'electron'
 import {
+  DEFAULT_VIEW,
   clampFontSize,
   FONTS,
   parseViewSettings,
@@ -139,7 +140,7 @@ export function viewMenu(isMac: boolean): MenuItemConstructorOptions {
       {
         label: 'Default Text Size',
         accelerator: 'CmdOrCtrl+0',
-        click: () => setView({ fontSize: 18 })
+        click: () => setView({ fontSize: DEFAULT_VIEW.fontSize })
       },
       { type: 'separator' },
       { role: 'togglefullscreen' },
