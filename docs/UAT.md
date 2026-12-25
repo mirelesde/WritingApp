@@ -13,15 +13,10 @@ The developer ran these by driving the built app (`apps/desktop/e2e/harness.mjs`
 | 13.30, 13.33 to 13.38, 13.40 | Passed. |
 | 13.39 | Passed, except step 11 (dragging a tab between windows), not run. |
 | 16 | Passed. |
-| 17 | Passed, except 17.4.17 (spelling) and 17.4.19, not run, and the two points below. |
+| 17 | Passed, except 17.4.17 (spelling) and 17.4.19, not run. |
 | 6.4, 13.18 (drag and drop) | Passed. |
 
-Found and fixed: 13.33 step 2 (text lost after a window crash), 16.2.3 and 17.9.1 (new theme not listed until restart), 16.7.2 (Default Text Size set the wrong size), 16.8 (Close brackets and quotes "Off" ignored after a restart), 13.40 step 8 (Quick Open showed folder names), 17.5.2 (footnotes counted as words). The failing steps were run again after the fixes.
-
-Still open:
-
-- 17.4.1: a `>` quote ends on the second Return on an empty line, not the first.
-- 17.5.5: File > New Sheet from Template… opens the whole command palette with New Sheet first, so Return at once makes a blank sheet.
+Found and fixed: 13.33 step 2 (text lost after a window crash), 16.2.3 and 17.9.1 (new theme not listed until restart), 16.7.2 (Default Text Size set the wrong size), 16.8 (Close brackets and quotes "Off" ignored after a restart), 13.40 step 8 (Quick Open showed folder names), 17.5.2 (footnotes counted as words), 17.4.1 (a quote took two Returns to end), 17.5.5 (Return in New Sheet from Template… made a blank sheet). The failing steps were run again after the fixes.
 
 ## Setup: a test library
 
@@ -693,7 +688,7 @@ Use a scratch sheet.
 | 17.5.2 | Type a comment `<!-- x -->` and a footnote definition. | They do not add to the count. |
 | 17.5.3 | Show the outline (View > Show Outline, Cmd/Ctrl+Alt+O, or the toolbar button). | Headings of the open sheet are listed, indented by level; clicking one moves the cursor there. Headings in code and comments are skipped. The panel's state is kept. |
 | 17.5.4 | Sort button in the sheet list header: Manual, Title, Modified, Created, Words. | The list re-orders each way within each section; Modified, Created and Words also show the value on each card. Dragging to reorder is off while sorted; Manual restores your saved order. |
-| 17.5.5 | Save Sheet as Template; File > New Sheet from Template…; open the Command Palette and type the template's name. | The template is listed in both; the new sheet has its text. `{{date}}`, `{{time}}` and `{{weekday}}` in the template are filled in. Templates live in a hidden `.templates` group that the tree does not show. |
+| 17.5.5 | Save Sheet as Template; File > New Sheet from Template…; open the Command Palette and type the template's name. | The template is listed in both (New Sheet from Template… lists only templates); the new sheet has its text. `{{date}}`, `{{time}}` and `{{weekday}}` in the template are filled in. Templates live in a hidden `.templates` group that the tree does not show. |
 | 17.5.6 | Make a template titled "Daily Note" with `{{date}}`; File > Daily Note. | Today's sheet is made from it; running it again the same day opens the same sheet. |
 
 ### 17.6 Sheet operations [milestone 6]
