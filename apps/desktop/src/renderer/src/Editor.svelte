@@ -311,6 +311,8 @@
       )
     })
     updateWikiHost(view, { titles: [...titles], open: (target) => onwiki?.(target) })
+    // The state starts with bracket pairing on, and the effect above ran before there was a view.
+    if (!autoClose) view.dispatch({ effects: pairing.reconfigure([]) })
     if (foldKey) restoreFolds(view, recallFolds(foldKey))
     if (autofocus) view.focus()
     return () => view?.destroy()
