@@ -9,6 +9,7 @@ import {
 } from '@codemirror/commands'
 import { ensureSyntaxTree } from '@codemirror/language'
 import { EditorSelection, type StateCommand, type Transaction } from '@codemirror/state'
+import { keymap, type EditorView } from '@codemirror/view'
 import { describe, expect, it } from 'vitest'
 import { createEditorState } from './editor'
 
@@ -115,5 +116,34 @@ describe('keyboard behaviour audit', () => {
       }
     })
     expect(state.sliceDoc(state.selection.main.from, state.selection.main.to)).toBe('two\n')
+  })
+})
+
+/** What the Return key does: the bindings in the editor's own order, until one handles it. */
+const pressReturn: StateCommand = (target) =>
+  target.state
+    .facet(keymap)
+    .flat()
+    .some((binding) => binding.key === 'Enter' && binding.run?.(target as unknown as EditorView))
+
+describe('Return in a quote', () => {
+  it('continues a quote with text', () => {
+    expect(run('> one', pressReturn)).toBe('> one\n> ')
+  })
+
+  it('leaves the quote on an empty line, with a blank line between', () => {
+    expect(run('> one\n> ', pressReturn)).toBe('> one\n\n')
+  })
+
+  it('removes a lone marker', () => {
+    expect(run('> ', pressReturn)).toBe('')
+  })
+
+  it('leaves one level of a nested quote', () => {
+    expect(run('> > one\n> > ', pressReturn)).toBe('> > one\n>\n> ')
+  })
+
+  it('leaves a marker inside a code block alone', () => {
+    expect(run('```\n> ', pressReturn)).toContain('```\n> ')
   })
 })

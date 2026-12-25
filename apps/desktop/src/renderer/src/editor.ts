@@ -17,6 +17,7 @@ import { bracketPairs } from './pairs'
 import { linkBehaviour } from './links'
 import { richPaste } from './richPaste'
 import { blankLines } from './blankLines'
+import { quoteReturn } from './quoteReturn'
 import { taskBoxes } from './taskBoxes'
 import { contentsChip } from './contentsChip'
 import { tableWidgets } from './tableWidget'
@@ -272,6 +273,7 @@ export function editorExtensions({
     footnotes,
     imageThumbs,
     EditorView.lineWrapping,
+    quoteReturn,
     // GitHub-flavoured base: strikethrough, task lists, tables.
     // The markdown keymap (included) continues lists on Enter and
     // removes list markers on Backspace.
