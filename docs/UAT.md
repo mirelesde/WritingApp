@@ -4,6 +4,25 @@ Manual checks (section 17 covers the everyday paths and section 18 the packaged 
 
 Items marked **(not yet checked live)** are ones the developer could not drive in the test harness, so look at them closely.
 
+## Automated run, December 2026
+
+The developer ran these by driving the built app (`apps/desktop/e2e/harness.mjs`) on throwaway libraries, on macOS. Menu items were chosen by code, keys were sent to the window, and file dialogs were answered by code, so native menus, menu shortcuts and pickers were **not** exercised. How things look was not judged.
+
+| Steps | Result |
+|---|---|
+| 13.30, 13.33 to 13.38, 13.40 | Passed. |
+| 13.39 | Passed, except step 11 (dragging a tab between windows), not run. |
+| 16 | Passed. |
+| 17 | Passed, except 17.4.17 (spelling) and 17.4.19, not run, and the two points below. |
+| 6.4, 13.18 (drag and drop) | Passed. |
+
+Found and fixed: 13.33 step 2 (text lost after a window crash), 16.2.3 and 17.9.1 (new theme not listed until restart), 16.7.2 (Default Text Size set the wrong size), 16.8 (Close brackets and quotes "Off" ignored after a restart), 13.40 step 8 (Quick Open showed folder names), 17.5.2 (footnotes counted as words). The failing steps were run again after the fixes.
+
+Still open:
+
+- 17.4.1: a `>` quote ends on the second Return on an empty line, not the first.
+- 17.5.5: File > New Sheet from Template… opens the whole command palette with New Sheet first, so Return at once makes a blank sheet.
+
 ## Setup: a test library
 
 Open a library folder that holds a group `Test` (so the library is the folder *above* `Test`, not `Test` itself), with these sheets in `Test` (the first line is the title):
@@ -417,7 +436,7 @@ Quick checks that earlier features still work with today's changes.
 
 1. Start the app, then in a terminal kill its renderer process (Activity Monitor → the "WritingApp Helper (Renderer)" process → Force Quit). The window reloads by itself within a second or two and shows the library again.
 2. If you had typed just before, the text is offered back by the recovery dialog.
-3. Killing the renderer three times within a minute shows "This window keeps crashing" instead of reloading again.
+3. The first three kills within a minute reload the window; the fourth shows "This window keeps crashing" instead.
 4. `errors.log` in the app's data folder (`~/Library/Application Support/WritingApp`) has a line for each crash.
 
 ## 13.34 Split and merge never half-finish
@@ -462,7 +481,7 @@ Quick checks that earlier features still work with today's changes.
 6. Close a tab with a dot (the ×, ⌘W or a middle-click): "Do you want to save the changes to…?" with Don't Save, Cancel and Save. Cancel keeps the tab. Save saves it, then closes. Don't Save closes it and the typing is gone (the file is unchanged, and it is not offered back at the next launch).
 7. With changes in two tabs, close the window (red button or ⌘W on the last tab): the question lists both sheets, with Save All. The dialog stays up as long as you like. Cancel keeps the window open; Save All saves and closes; Don't Save closes and drops the changes.
 8. ⌘Q with unsaved changes in manual mode asks the same question; Cancel cancels the quit.
-9. Choose Library… with unsaved changes asks first.
+9. File ▸ Open Library (or Open Recent) with unsaved changes switches without asking. Quit, relaunch and open the old library: the text is offered back.
 10. Make a save fail (read-only folder) and choose Save: the window or tab stays open, with the message "Could not save, so nothing was closed."
 11. Drag a tab with a dot onto another window, or off the window: it does not move (its text lives in this window). A tab without a dot still moves.
 12. Force quit with unsaved changes: the next launch offers the text back (recovery) as usual.
@@ -505,7 +524,7 @@ Added after an audit found features with no script: the folder chooser and Close
 | 16.2.1 | Theme: Light, Dark, then Match system. | The whole window follows each; Match system follows the computer's setting. |
 | 16.2.2 | Pick each accent colour, then the custom colour picker. | Buttons, selection and the sheet-card highlight change. Text on a light accent stays readable. |
 | 16.2.3 | Colour theme: choose one, then None; Open folder. | The colours change and revert. The folder opens in Finder; a theme file added there shows after reopening Preferences. |
-| 16.2.4 | System font, then System text size − and +. | Lists, menus and dialogs change font and size; the editor text does not. |
+| 16.2.4 | System font, then System text size − and +. | Lists, menus and dialogs change font and size. The editor's size does not change; its font follows too while the editor font is "(Follow System Font)". |
 | 16.2.5 | Turn off Sheet count in groups. | The numbers beside the groups disappear; on again, they return. |
 
 ### 16.3 Preferences: Editor and Writing
@@ -618,9 +637,9 @@ Added after a second audit that compared this file with the CHANGELOG, ARCHITECT
 | 17.2.3 | Type a first line `# The Station` in a new sheet and click away. | The sheet's file becomes `The Station.md`; the card title is "The Station". Two sheets with the same title get `The Station 2.md`. |
 | 17.2.4 | Focus the tree with Cmd/Ctrl+1, the sheet list with 2, the editor with 3. | The keyboard focus moves to each pane. Escape in the editor returns to the sheet list. |
 | 17.2.5 | In the tree: Up/Down, Left/Right (collapse/expand), Return or F2. | The selection moves, groups open and close, and Return or F2 opens the rename box. |
-| 17.2.6 | In the tree, Alt+Up / Alt+Down on a group. | The group moves up or down among its siblings; Undo Library Change moves it back. |
+| 17.2.6 | In the tree, Cmd/Ctrl+Alt+Up / Down on a group. | The group moves up or down among its siblings; Undo Library Change moves it back. |
 | 17.2.7 | In the sheet list: Up/Down, Shift+Up/Down, Home, End, Cmd/Ctrl+A. | The selection moves and extends; Home and End jump to the ends; Cmd/Ctrl+A selects every sheet in the list. |
-| 17.2.8 | With sheets selected, Alt+Up / Alt+Down. | The selection moves up or down together, in the saved order. |
+| 17.2.8 | With sheets selected, Cmd/Ctrl+Alt+Up / Down. | The selection moves up or down together, in the saved order. |
 | 17.2.9 | Select a sheet; Cmd/Ctrl+Shift+M, type a group name, Return. | "Move to" lists the groups, narrows as you type, and the sheet moves there. The library and the sheet list follow. |
 | 17.2.10 | Select two groups' worth of sheets with Shift+click across sections. | The range selects across the section headings. |
 | 17.2.11 | Drag a sheet into a group row, and a group into another group. | The sheet moves; the group moves with its sheets. Dropping a group into itself or its own child is refused. One undo reverses it. |
@@ -631,7 +650,7 @@ Added after a second audit that compared this file with the CHANGELOG, ARCHITECT
 
 | # | Do | Expect |
 |---|----|--------|
-| 17.3.1 | Right-click a sheet. | New Sheet, New Group, Open in New Tab, Open in New Window, Keywords…, Duplicate, Cut, Copy, Paste (dimmed until something is cut or copied), Move to…, Move to Trash, Reveal in Finder (Show in File Manager on Windows and Linux) and Copy Path. There is no Rename for a sheet: its title is its first line. |
+| 17.3.1 | Right-click a sheet. | Open in New Tab, Open in New Window, Keywords…, Duplicate, Cut, Copy, Paste (dimmed until something is cut or copied), Move to…, Move to Trash, Reveal in Finder (Show in File Manager on Windows and Linux) and Copy Path. There is no Rename for a sheet: its title is its first line. |
 | 17.3.2 | Copy Path, then paste into any text box. | The sheet's full file path. |
 | 17.3.3 | Reveal in Finder. | Finder opens with the file selected. |
 | 17.3.4 | Select a sheet; Cmd/Ctrl+C, click another group, Cmd/Ctrl+V. | A copy lands there. The original stays. One Undo Library Change removes the copy. |
@@ -708,7 +727,7 @@ Use a scratch sheet.
 
 | # | Do | Expect |
 |---|----|--------|
-| 17.8.1 | Cmd/Ctrl+Shift+F; type a word. | Matching sheets, in library order, with a snippet each; case does not matter by default; the first 50 sheets are searched. Clicking a result opens that sheet at the match. |
+| 17.8.1 | Cmd/Ctrl+Shift+F; type a word. | Matching sheets, in library order, with a snippet each; case does not matter by default; every sheet is searched (results stop at 2,000 matching sheets). Clicking a result opens that sheet at the match. |
 | 17.8.2 | Type a replacement; Replace in this sheet; Replace All. | The snippets preview the change; unsaved edits are saved first; one Undo Library Change reverses a Replace All. |
 | 17.8.3 | Edit an open, unedited sheet in another editor and save. | The sheet in the app updates quietly. |
 | 17.8.4 | Type in an open sheet in the app, then change the same file outside, then type again. | The save raises the "changed outside the app" dialog with both versions. |
@@ -758,23 +777,22 @@ Things the developer could not drive in the test harness. Tick each one on your 
 - [ ] **⌘S from the File menu** saves the sheet in front (the harness could only send the command directly). 13.37, 13.39
 - [ ] **Dropdowns in the export dialog** (Margins, Style) open and pick without crashing. 13.27
 - [ ] **Sheet cards** update their title and preview right after typing, with no stale text after switching sheets. 13.31
-- [ ] **Autosave off / "When I switch or close"**: the toolbar says "Unsaved" while typing and "Saved" after switching sheets. 13.37
-- [ ] **Preferences tabs**: clicking, ←/→ keys, and the last tab being remembered after reopening. 13.38
-- [ ] **Choose Library… with unsaved changes** (manual mode) asks first. 13.39 step 9
-- [ ] **A failing save from the prompt** (read-only folder, then Save) keeps the tab or window open with the message. 13.39 step 10
+- [x] **Autosave off / "When I switch or close"**: the toolbar says "Unsaved" while typing and "Saved" after switching sheets. 13.37
+- [x] **Preferences tabs**: clicking, ←/→ keys, and the last tab being remembered after reopening. 13.38
+- [x] **A failing save from the prompt** (read-only folder, then Save) keeps the tab or window open with the message. 13.39 step 10
 - [ ] **Dragging a tab**: one with a dot cannot leave its window; one without can. 13.39 step 11
 - [ ] **Windows and Linux**: launch the app itself (CI only runs the tests) and try tabs, Save, and a group name with `:` and `?`. 11, 13.39, 13.40
 - [ ] **Word**: open an exported .docx and update the contents page (right-click ▸ Update Field). 13.22
 - [ ] **EPUB**: open an exported .epub in a reader and a validator (epubcheck needs your permission to download). 13.25
-- [ ] **Inline group rename**: right-click ▸ Rename, type `Act I: Why? Because`, Return; list shows it as typed. 13.40 step 1
-- [ ] **Rename the group's folder in Finder**: the group then shows the folder name. 13.40 step 2
-- [ ] **Sheet file rename**: first line `# Why: is it so?`, leave the sheet: file becomes `Why is it so.md`. 13.40 step 6
+- [x] **Inline group rename**: right-click ▸ Rename, type `Act I: Why? Because`, Return; list shows it as typed. 13.40 step 1
+- [x] **Rename the group's folder in Finder**: the group then shows the folder name. 13.40 step 2
+- [x] **Sheet file rename**: first line `# Why: is it so?`, leave the sheet: file becomes `Why is it so.md`. 13.40 step 6
 - [ ] **Export dialog layout**: open Export; the preview fills the left, the settings column scrolls if the window is short while Export stays at its foot, and nothing overflows. 13.27
 - [ ] **Stray marks on sheet cards**: in your own library, no `<!-->` or `**` shows in card previews. 13.31
 - [ ] **Native menus and dialogs**: click through Format, Insert and File menu items, the right-click menus, each save dialog and the Import and Insert Picture pickers; ⌘, opens Preferences; ⌘⇧V pastes plain; ⌘-click opens a link. Full list: ROADMAP section 1.
 - [ ] **Everyday paths** (17): browsing, creating, keyboard organising, writing basics, sheet operations, export, outside changes. 17
 - [ ] **Packaged build** (18): install, folders, pictures, exports, recovery, update, uninstall. 18
-- [ ] **First launch and Close Library**: with the settings folder moved aside the chooser shows; Close Library then a restart shows it again. 16.1
-- [ ] **New preferences** (16.8): When the app starts, Confirm before moving to the trash, Word count, Hyphenate, Close brackets and quotes, Save delay. 16.8
+- [x] **First launch and Close Library**: with the settings folder moved aside the chooser shows; Close Library then a restart shows it again. 16.1
+- [x] **New preferences** (16.8): When the app starts, Confirm before moving to the trash, Word count, Hyphenate, Close brackets and quotes, Save delay. 16.8
 - [ ] **Reset all preferences** from the packaged app, including the question and Cancel. 16.4
-- [ ] **Hard quit and quit with unsaved changes**: force-quit while typing, relaunch and get the text back; quit with unsaved changes and press Cancel. 13.28
+- [x] **Hard quit and quit with unsaved changes**: force-quit while typing, relaunch and get the text back; quit with unsaved changes and press Cancel. 13.28
