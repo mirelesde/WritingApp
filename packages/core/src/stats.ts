@@ -1,4 +1,5 @@
 import { stripComments } from './comments'
+import { stripFootnotes } from './footnotes'
 import { stripImages } from './images'
 import type { GroupNode } from './library'
 
@@ -19,7 +20,7 @@ export interface TextStats {
  */
 export function countWords(text: string): number {
   let count = 0
-  for (const token of stripImages(stripComments(text)).split(/\s+/)) {
+  for (const token of stripImages(stripFootnotes(stripComments(text))).split(/\s+/)) {
     if (/[\p{L}\p{N}]/u.test(token)) count++
   }
   return count
@@ -27,7 +28,7 @@ export function countWords(text: string): number {
 
 export function textStats(text: string): TextStats {
   const words = countWords(text)
-  text = stripComments(text)
+  text = stripFootnotes(stripComments(text))
   return {
     words,
     characters: [...text.replace(/[\r\n]/g, '')].length,

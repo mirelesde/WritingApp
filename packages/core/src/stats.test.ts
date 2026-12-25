@@ -61,3 +61,11 @@ describe('images in counts', () => {
     expect(countWords('one ![a cat](.assets/cat.png) two')).toBe(2)
   })
 })
+
+describe('footnotes', () => {
+  it('leaves footnote markers and definitions out of the counts', () => {
+    const text = 'one two[^1]\n\n[^1]: a note\n    that runs on'
+    expect(countWords(text)).toBe(2)
+    expect(textStats(text).characters).toBe('one two'.length)
+  })
+})
