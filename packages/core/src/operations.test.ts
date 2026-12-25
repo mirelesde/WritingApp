@@ -451,7 +451,8 @@ describe('syncSheetName', () => {
   it('never reads a file too big to be prose just to rename it', async () => {
     const fs = new MemoryFileSystem({ '/Lib/huge.md': '# Different title\n\ntext' })
     const read = vi.spyOn(fs, 'readText')
-    fs.fileTimes = async () => ({ modified: 1, created: 1, size: 60_000_000 })
+    // The in-memory files have no times of their own, so this one is added.
+    Object.assign(fs, { fileTimes: async () => ({ modified: 1, created: 1, size: 60_000_000 }) })
     expect(await syncSheetName(fs, '/Lib/huge.md')).toBe('/Lib/huge.md')
     expect(read).not.toHaveBeenCalled()
   })

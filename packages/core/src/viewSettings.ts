@@ -257,8 +257,9 @@ export function parseViewSettings(data: unknown): Partial<ViewSettings> {
   if (typeof named === 'string' && (FONTS as readonly string[]).includes(named)) {
     out.font = named as Font
   }
-  if (typeof (data as Record<string, unknown>).fontCustom === 'string' && ((data as Record<string, unknown>).fontCustom === '' || isFontName((data as Record<string, unknown>).fontCustom as string))) {
-    out.fontCustom = (data as Record<string, string>).fontCustom.trim()
+  const { fontCustom } = data as Record<string, unknown>
+  if (typeof fontCustom === 'string' && (fontCustom === '' || isFontName(fontCustom))) {
+    out.fontCustom = fontCustom.trim()
   }
   if (typeof fontSize === 'number' && Number.isFinite(fontSize)) {
     out.fontSize = clampFontSize(fontSize)
