@@ -335,6 +335,9 @@
 
   let themes = $state<ColorTheme[]>([])
   const activeTheme = $derived(themes.find((t) => t.id === prefs?.colorTheme))
+  function refreshThemes(): void {
+    void window.api.listThemes().then((found) => (themes = found))
+  }
   $effect(() => {
     if (prefs) applyView(prefs, activeTheme)
   })
@@ -803,7 +806,10 @@
     quickOpen: () => openQuick(),
     commandPalette: () => openPalette(),
     distractionFree: () => void ui.toggleZen(),
-    preferences: () => (preferencesOpen = true),
+    preferences: () => {
+      preferencesOpen = true
+      refreshThemes() // theme files may have been added since the last look
+    },
     closeLibrary: () => void closeLibrary(),
     insertTable: editing.insertTable,
     insertFootnote: editing.insertFootnote,
@@ -869,7 +875,7 @@
   )
 
   onMount(() => {
-    void window.api.listThemes().then((found) => (themes = found))
+    refreshThemes()
     void window.api.getView().then(ui.apply)
     const unsubscribeView = window.api.onViewChanged(ui.apply)
     window.api
@@ -1159,7 +1165,7 @@
   <Preferences
     view={prefs}
     {themes}
-    onrefreshthemes={() => void window.api.listThemes().then((found) => (themes = found))}
+    onrefreshthemes={refreshThemes}
     onchange={(patch) => void window.api.setView(patch)}
     onclose={() => (preferencesOpen = false)}
   />
