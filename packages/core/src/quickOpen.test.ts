@@ -20,6 +20,13 @@ describe('listSheets', () => {
       ['Night market', 'Novel / Part 2'],
     ])
   })
+
+  it('shows a group by the name it was given, not its folder name', async () => {
+    const tree = await loadLibrary(fs, '/Lib')
+    const novel = tree.children.find((c) => c.kind === 'group')!
+    if (novel.kind === 'group') novel.title = 'My Novel: Draft?'
+    expect(listSheets(tree).map((i) => i.where)).toContain('My Novel: Draft? / Part 2')
+  })
 })
 
 describe('fuzzyScore', () => {

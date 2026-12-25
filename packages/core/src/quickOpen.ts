@@ -1,4 +1,4 @@
-import type { GroupNode } from './library'
+import { groupLabel, type GroupNode } from './library'
 
 export interface QuickOpenItem {
   path: string
@@ -12,8 +12,8 @@ export function listSheets(root: GroupNode): QuickOpenItem[] {
   const items: QuickOpenItem[] = []
   const walk = (group: GroupNode, trail: string[]): void => {
     for (const child of group.children) {
-      if (child.kind === 'group') walk(child, [...trail, child.name])
-      else items.push({ path: child.path, title: child.title, where: trail.join(' / ') || root.name })
+      if (child.kind === 'group') walk(child, [...trail, groupLabel(child)])
+      else items.push({ path: child.path, title: child.title, where: trail.join(' / ') || groupLabel(root) })
     }
   }
   walk(root, [])
