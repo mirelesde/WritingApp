@@ -1,5 +1,11 @@
 import { EditorState, RangeSet, StateField, type Range } from '@codemirror/state'
-import { Decoration, EditorView, WidgetType, type DecorationSet } from '@codemirror/view'
+import {
+  Decoration,
+  EditorView,
+  ViewPlugin,
+  WidgetType,
+  type DecorationSet
+} from '@codemirror/view'
 import {
   addFootnoteChanges,
   findFootnoteDefs,
@@ -82,7 +88,7 @@ const field = StateField.define<{ all: DecorationSet; chips: DecorationSet }>({
   ]
 })
 
-let popover: { el: HTMLElement; close: () => void } | null = null
+let popover: { view: EditorView; close: () => void; discard: () => void } | null = null
 
 /** Closes the note popover, if one is open. */
 export function closeFootnote(): void {
@@ -115,7 +121,9 @@ export function openFootnote(view: EditorView, id: string, anchor?: HTMLElement)
     area.style.height = `${area.scrollHeight}px`
   }
   const place = (): void => {
-    const target = anchor ?? view.dom.querySelector<HTMLElement>(`.cm-footnote-chip[data-id="${CSS.escape(id)}"]`)
+    const target =
+      anchor ??
+      view.dom.querySelector<HTMLElement>(`.cm-footnote-chip[data-id="${CSS.escape(id)}"]`)
     const ref = findFootnoteRefs(view.state.doc.toString()).find((r) => r.id === id)
     const rect = target?.isConnected
       ? target.getBoundingClientRect()
@@ -130,10 +138,14 @@ export function openFootnote(view: EditorView, id: string, anchor?: HTMLElement)
   fit()
   place()
 
-  const close = (): void => {
+  // Takes the popover off the page without touching the text.
+  const discard = (): void => {
     document.removeEventListener('mousedown', outside, true)
     el.remove()
     popover = null
+  }
+  const close = (): void => {
+    discard()
     // An empty note is not worth keeping.
     const now = view.state.doc.toString()
     const def = findFootnoteDefs(now).find((d) => d.id === id)
@@ -145,7 +157,7 @@ export function openFootnote(view: EditorView, id: string, anchor?: HTMLElement)
   const outside = (event: MouseEvent): void => {
     if (!el.contains(event.target as Node)) close()
   }
-  popover = { el, close }
+  popover = { view, close, discard }
   document.addEventListener('mousedown', outside, true)
 
   area.addEventListener('input', () => {
@@ -172,9 +184,7 @@ export function openFootnote(view: EditorView, id: string, anchor?: HTMLElement)
     }
   })
   remove.addEventListener('click', () => {
-    el.remove()
-    document.removeEventListener('mousedown', outside, true)
-    popover = null
+    discard()
     view.dispatch({
       changes: removeFootnoteChanges(view.state.doc.toString(), id),
       userEvent: 'delete.footnote'
@@ -208,5 +218,13 @@ export function goToFootnote(view: EditorView): boolean {
 /** Cmd/Ctrl+Alt+J. */
 export const footnoteKeymap = [{ key: 'Mod-Alt-j', run: goToFootnote, preventDefault: true }]
 
+// The popover sits outside the editor's own element, so it goes when its editor does:
+// the sheet was closed, trashed or swapped for another.
+const popoverOwner = ViewPlugin.define((view) => ({
+  destroy: () => {
+    if (popover?.view === view) popover.discard()
+  }
+}))
+
 /** The footnote chips and hidden notes, plus the popover editor. */
-export const footnotes = [field]
+export const footnotes = [field, popoverOwner]

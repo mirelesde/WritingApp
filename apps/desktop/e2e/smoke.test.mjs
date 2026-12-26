@@ -358,3 +358,16 @@ describe('launch and trash preferences', () => {
   })
 })
 
+
+describe('footnotes', () => {
+  it('closes the note popover when its sheet is trashed from the menu', async () => {
+    await start({ ...LIB, 'Novel/Noted.md': '# Noted\n\nText[^1]\n\n[^1]: A note.\n' })
+    await app.open('Noted')
+    await app.click(`document.querySelector('.cm-footnote-chip')`)
+    const popover = `document.querySelector('.cm-footnote-popover')`
+    await until(() => app.eval(`${popover} !== null`), 'the popover')
+    await app.menu('delete')
+    await until(async () => !(await names('Novel')).includes('Noted.md'), 'the trash')
+    await until(() => app.eval(`${popover} === null`), 'the popover to close', 3000)
+  })
+})
