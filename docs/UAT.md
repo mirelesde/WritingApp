@@ -751,6 +751,21 @@ Use a scratch sheet.
 
 The dev build runs from the source folder; an installed app runs inside its own bundle, with its own paths and the OS's file rules. Do these on the DMG, installer or AppImage, not `npm run dev`. [ROADMAP section 2]
 
+**Run on the macOS DMG build of `7108be9`, 2026-12-25** (x64, built and installed on the same Mac):
+
+| Step | Result |
+|---|---|
+| 18.1 | **Failed.** Opens with no Gatekeeper warning (built locally, so never quarantined). The About box name is right, but the icon is Electron's default, and the menus said "@writingapp/desktop". The name is now fixed (checked on a rebuilt app: "About WritingApp", "Quit WritingApp", existing settings carried over to the new folder); the icon is still Electron's. |
+| 18.2 | Passed for Desktop and Documents (both iCloud-synced). External drive not run. |
+| 18.3 | Passed: insert, paste, and pictures in the PDF, Word, EPUB, HTML and Markdown exports. |
+| 18.4 | Passed, saving by hand (26 December). PDF text, pictures and page numbers right; Word opens (view only, no licence); HTML renders; Markdown and EPUB checked by their contents. The EPUB was not opened in a reader or validator. HTML and Markdown put pictures in a `-images` folder beside the file. |
+| 18.5, 18.6 | Passed. |
+| 18.7 | Passed (force quit in "Only when I save" mode, then Restore recovered text). |
+| 18.8 | Passed. `themes` was not there; no theme had been added on this run. The folder was then named `@writingapp/desktop`; it is now `WritingApp`. |
+| 18.9 | Passed (0.0.0 replaced by 0.0.1: settings unchanged, same library opened). Recent libraries compared through `settings.json`. |
+| 18.10 | Not run (Windows and Linux). |
+| 18.11 | Passed. Libraries unchanged after moving the app to the Trash. |
+
 | # | Do | Expect |
 |---|----|--------|
 | 18.1 | Install from the DMG (drag to Applications) and open it. | It opens. On a Mac without the developer's certificate, Gatekeeper may ask you to confirm; note exactly what it says. The icon and the app name are right in the Dock and the About box. |
@@ -760,7 +775,7 @@ The dev build runs from the source folder; an installed app runs inside its own 
 | 18.5 | Check the fonts: the interface in Geist, an editor with Source Serif 4. | They show; nothing falls back to a system font unless chosen. |
 | 18.6 | Spell check: misspell a word. | The underline and suggestions appear. |
 | 18.7 | Force quit while typing; relaunch. | The text comes back through the recovery dialog. |
-| 18.8 | Open the settings folder (`~/Library/Application Support/@writingapp/desktop` on macOS, `%APPDATA%` on Windows, `~/.config` on Linux). | `settings.json`, `sheet-cache`, `journal`, `themes` and `export-styles` live there, and `errors.log` once something fails. |
+| 18.8 | Open the settings folder (`~/Library/Application Support/WritingApp` on macOS, `%APPDATA%\WritingApp` on Windows, `~/.config/WritingApp` on Linux). | `settings.json`, `sheet-cache`, `journal`, `themes` and `export-styles` live there, and `errors.log` once something fails. |
 | 18.9 | Replace the app with a newer build over the old one. | Settings, recent libraries and the open library survive the update. |
 | 18.10 | Windows and Linux only: menu accelerators use Ctrl (not ⌘); the menu bar and window frame look right; tabs, drag-out, Save and Export work; a group named `Act I: Why?` is handled. | As on macOS. Note any toast or dialog that still says ⌘ on these platforms. |
 | 18.11 | Uninstall the app. | Your libraries are untouched. |
