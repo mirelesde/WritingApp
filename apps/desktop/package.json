@@ -1,5 +1,6 @@
 {
   "name": "@writingapp/desktop",
+  "productName": "WritingApp",
   "version": "0.0.0",
   "private": true,
   "description": "WritingApp desktop app",

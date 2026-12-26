@@ -2,6 +2,7 @@ import { app, shell, BrowserWindow, Menu, ipcMain } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
+import { migrateUserData } from './migrateData'
 import { attachContextMenu, registerContextActions } from './contextActions'
 import { logError, logUncaught, recoverFromCrashes, showErrorLog } from './crash'
 import { registerThemeIpc } from './themes'
@@ -19,6 +20,8 @@ import {
   inside
 } from './library'
 
+// Before anything reads the data folder.
+migrateUserData(app.getPath('appData'), app.getPath('userData'), app.getName())
 registerAssetScheme()
 
 /** Sheets that a new window should open, by the window's web contents. */
