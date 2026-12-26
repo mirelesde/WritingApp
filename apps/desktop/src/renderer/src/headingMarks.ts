@@ -1,6 +1,6 @@
 import { syntaxTree } from '@codemirror/language'
 import { RangeSetBuilder } from '@codemirror/state'
-import { Decoration, EditorView, ViewPlugin, type DecorationSet, type ViewUpdate } from '@codemirror/view'
+import { Decoration, EditorView, ViewPlugin, type DecorationSet, type KeyBinding, type ViewUpdate } from '@codemirror/view'
 
 const hang = Decoration.mark({ class: 'cm-hang' })
 const gap = Decoration.mark({ class: 'cm-hang-gap' })
@@ -62,3 +62,31 @@ export const headingMarks = ViewPlugin.fromClass(
   },
   { decorations: (plugin) => plugin.decorations }
 )
+
+/*
+ * CodeMirror finds the start of a line by looking at the left edge of the text, which
+ * with hung marks falls among them (between the two hashes of `##`). When that is where
+ * it lands, go to the real start instead.
+ */
+function lineStart(view: EditorView, extend: boolean): boolean {
+  const range = view.state.selection.main
+  const line = view.state.doc.lineAt(range.head)
+  const marks = /^(#{1,6} +|-{3,})/.exec(line.text)?.[0].length ?? 0
+  const found = view.moveToLineBoundary(range, false).head - line.from
+  // Past the marks means a later row of a wrapped heading, which the usual command handles.
+  if (found <= 0 || found > marks) return false
+  view.dispatch({
+    selection: { anchor: extend ? range.anchor : line.from, head: line.from },
+    scrollIntoView: true,
+    userEvent: 'select'
+  })
+  return true
+}
+
+const toStart = (view: EditorView): boolean => lineStart(view, false)
+const selectToStart = (view: EditorView): boolean => lineStart(view, true)
+
+export const headingLineStartKeymap: readonly KeyBinding[] = [
+  { key: 'Home', run: toStart, shift: selectToStart },
+  { mac: 'Cmd-ArrowLeft', run: toStart, shift: selectToStart }
+]

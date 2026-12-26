@@ -31,7 +31,7 @@ import { mathWidgets } from './mathWidgets'
 import { imagePaste, imageThumbs } from './imageThumbs'
 import { formattingKeymap } from './formatting'
 import { blockKeymap } from './blockStyle'
-import { headingMarks } from './headingMarks'
+import { headingLineStartKeymap, headingMarks } from './headingMarks'
 import { paragraphStarts } from './paragraphs'
 import { lineBreaks } from './breaks'
 import { currentHeading, nextHeading, previousHeading } from './headingJump'
@@ -317,6 +317,7 @@ export function editorExtensions({
       ...footnoteKeymap,
       { key: 'Mod-Alt-ArrowUp', run: previousHeading },
       { key: 'Mod-Alt-ArrowDown', run: nextHeading },
+      ...headingLineStartKeymap,
       indentWithTab,
       ...defaultKeymap,
       ...historyKeymap

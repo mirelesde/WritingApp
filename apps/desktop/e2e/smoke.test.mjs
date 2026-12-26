@@ -416,3 +416,15 @@ describe('the Edit menu', () => {
     await until(() => app.eval(`${filter}.value === ''`), 'the box to empty', 3000)
   })
 })
+
+describe('headings with hanging marks', () => {
+  it('takes the cursor to the very start of the line, ahead of the marks', async () => {
+    await start({ ...LIB, 'Novel/Head.md': '# Head\n\n## Section\n\nText.\n' })
+    await app.open('Head')
+    await app.click(`[...document.querySelectorAll('.cm-line')].find(l => l.textContent.includes('Section'))`)
+    if (process.platform === 'darwin') await app.key('ArrowLeft', app.mod)
+    else await app.key('Home')
+    await app.type('X')
+    await until(async () => (await readFile(join(library, 'Novel', 'Head.md'), 'utf8')).includes('\nX## Section\n'), 'X ahead of the marks', 4000)
+  })
+})
