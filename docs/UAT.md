@@ -784,9 +784,9 @@ The dev build runs from the source folder; an installed app runs inside its own 
 
 Things the developer could not drive in the test harness. Tick each one on your own machine; the full steps are in the section named at the end of each line.
 
-- [ ] **⌘S from the File menu** saves the sheet in front (the harness could only send the command directly). 13.37, 13.39
-- [ ] **Dropdowns in the export dialog** (Margins, Style) open and pick without crashing. 13.27
-- [ ] **Sheet cards** update their title and preview right after typing, with no stale text after switching sheets. 13.31
+- [x] **⌘S from the File menu** saves the sheet in front (the harness could only send the command directly). 13.37, 13.39
+- [x] **Dropdowns in the export dialog** (Margins, Style) open and pick without crashing. 13.27
+- [x] **Sheet cards** update their title and preview right after typing, with no stale text after switching sheets. 13.31
 - [x] **Autosave off / "When I switch or close"**: the toolbar says "Unsaved" while typing and "Saved" after switching sheets. 13.37
 - [x] **Preferences tabs**: clicking, ←/→ keys, and the last tab being remembered after reopening. 13.38
 - [x] **A failing save from the prompt** (read-only folder, then Save) keeps the tab or window open with the message. 13.39 step 10
@@ -797,12 +797,16 @@ Things the developer could not drive in the test harness. Tick each one on your 
 - [x] **Inline group rename**: right-click ▸ Rename, type `Act I: Why? Because`, Return; list shows it as typed. 13.40 step 1
 - [x] **Rename the group's folder in Finder**: the group then shows the folder name. 13.40 step 2
 - [x] **Sheet file rename**: first line `# Why: is it so?`, leave the sheet: file becomes `Why is it so.md`. 13.40 step 6
-- [ ] **Export dialog layout**: open Export; the preview fills the left, the settings column scrolls if the window is short while Export stays at its foot, and nothing overflows. 13.27
+- [x] **Export dialog layout**: open Export; the preview fills the left, the settings column scrolls if the window is short while Export stays at its foot, and nothing overflows. 13.27
 - [ ] **Stray marks on sheet cards**: in your own library, no `<!-->` or `**` shows in card previews. 13.31
 - [ ] **Native menus and dialogs**: click through Format, Insert and File menu items, the right-click menus, each save dialog and the Import and Insert Picture pickers; ⌘, opens Preferences; ⌘⇧V pastes plain; ⌘-click opens a link. Full list: ROADMAP section 1.
 - [ ] **Everyday paths** (17): browsing, creating, keyboard organising, writing basics, sheet operations, export, outside changes. 17
 - [ ] **Packaged build** (18): install, folders, pictures, exports, recovery, update, uninstall. 18
 - [x] **First launch and Close Library**: with the settings folder moved aside the chooser shows; Close Library then a restart shows it again. 16.1
 - [x] **New preferences** (16.8): When the app starts, Confirm before moving to the trash, Word count, Hyphenate, Close brackets and quotes, Save delay. 16.8
-- [ ] **Reset all preferences** from the packaged app, including the question and Cancel. 16.4
+- [x] **Reset all preferences** from the packaged app, including the question and Cancel. 16.4
 - [x] **Hard quit and quit with unsaved changes**: force-quit while typing, relaunch and get the text back; quit with unsaved changes and press Cancel. 13.28
+
+Run in the installed macOS app on 2026-12-26 (throwaway library): the ticked items above that were still open passed. No stray marks showed on test cards, but your own library was not checked. From the native menus, Task List, Toggle Task, Footnote, Table, Horizontal Rule, Save, Duplicate, Move to Trash and Command Palette worked; the other menu items, right-click menus and pickers are still to do.
+
+Found: the footnote popup stayed on screen after its sheet was moved to the Trash. Fixed, with an end-to-end test.
