@@ -70,7 +70,8 @@ export function createAutosaver({
   let timer: ReturnType<typeof setTimeout> | undefined
   let tail: Promise<void> = Promise.resolve()
   let writing = 0
-  let failed = false
+  // The sheets whose last write failed. A sheet leaves when it is saved or its text is discarded.
+  const failed = new Set<string>()
 
   let reported = ''
   function status(): void {
@@ -80,7 +81,9 @@ export function createAutosaver({
       reported = key
       onUnsaved(paths)
     }
-    onStatus(writing > 0 ? 'saving' : failed ? 'error' : unsaved.size > 0 ? 'unsaved' : 'saved')
+    onStatus(
+      writing > 0 ? 'saving' : failed.size > 0 ? 'error' : unsaved.size > 0 ? 'unsaved' : 'saved'
+    )
   }
 
   function schedule(ms: number): void {
@@ -91,14 +94,14 @@ export function createAutosaver({
   async function write(path: string, text: string): Promise<void> {
     try {
       await save(path, text)
-      failed = false
+      failed.delete(path)
       if (unsaved.get(path) === text) {
         unsaved.delete(path)
         clearJournal(path)
       }
     } catch (e) {
       report('saving a sheet', e)
-      failed = true
+      if (unsaved.has(path)) failed.add(path)
       if (enabled()) schedule(retryDelay)
     } finally {
       writing--
@@ -144,6 +147,7 @@ export function createAutosaver({
     unsavedPaths: () => [...unsaved.keys()],
     discard(path) {
       unsaved.delete(path)
+      failed.delete(path)
       clearJournal(path)
       status()
     }

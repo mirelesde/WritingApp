@@ -25,7 +25,10 @@ describe('createAutosaver', () => {
   it('asks for the delay each time, so a setting can change it', async () => {
     const writes: string[] = []
     let ms = 300
-    const autosaver = createAutosaver({ save: async (_p, t) => void writes.push(t), delay: () => ms })
+    const autosaver = createAutosaver({
+      save: async (_p, t) => void writes.push(t),
+      delay: () => ms
+    })
     autosaver.change('/a.md', 'one')
     await vi.advanceTimersByTimeAsync(350)
     expect(writes).toEqual(['one'])
@@ -190,7 +193,11 @@ describe('createAutosaver with autosave off', () => {
   it('saves by itself again once turned back on', async () => {
     let on = false
     const writes: string[] = []
-    const autosaver = createAutosaver({ save: async (_p, t) => void writes.push(t), enabled: () => on, delay: 800 })
+    const autosaver = createAutosaver({
+      save: async (_p, t) => void writes.push(t),
+      enabled: () => on,
+      delay: 800
+    })
     autosaver.change('/a.md', 'one')
     await vi.advanceTimersByTimeAsync(2000)
     expect(writes).toEqual([])
@@ -271,7 +278,10 @@ describe('createAutosaver journal', () => {
       save: async () => {
         throw new Error('disk full')
       },
-      journal: { put: async (p, t) => void puts.push([p, t]), clear: async (p) => void clears.push(p) },
+      journal: {
+        put: async (p, t) => void puts.push([p, t]),
+        clear: async (p) => void clears.push(p)
+      },
       retryDelay: 100000
     })
     autosaver.change('/a.md', 'precious')
@@ -302,5 +312,34 @@ describe('createAutosaver journal', () => {
     await autosaver.flush()
     expect(put).toHaveBeenCalledWith('/a.md', 'typed a moment ago')
     autosaver.discard('/a.md')
+  })
+})
+
+describe('the error status', () => {
+  it('clears when the text that could not be saved is discarded', async () => {
+    let status = ''
+    const saver = createAutosaver({
+      save: () => Promise.reject(new Error('changed on disk')),
+      onStatus: (s) => (status = s),
+      enabled: () => false
+    })
+    saver.change('a.md', 'mine')
+    await saver.flush()
+    expect(status).toBe('error')
+    saver.discard('a.md')
+    expect(status).toBe('saved')
+  })
+
+  it('stays while another sheet still cannot be saved', async () => {
+    let status = ''
+    const saver = createAutosaver({
+      save: (path) => (path === 'a.md' ? Promise.reject(new Error('no')) : Promise.resolve()),
+      onStatus: (s) => (status = s),
+      enabled: () => false
+    })
+    saver.change('a.md', 'one')
+    saver.change('b.md', 'two')
+    await saver.flush()
+    expect(status).toBe('error')
   })
 })

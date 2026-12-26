@@ -371,3 +371,16 @@ describe('footnotes', () => {
     await until(() => app.eval(`${popover} === null`), 'the popover to close', 3000)
   })
 })
+
+describe('a sheet changed outside the app', () => {
+  it('drops the save warning once the disk version is taken', async () => {
+    await start()
+    await app.open('Alpha')
+    await app.type('mine ')
+    await writeFile(join(library, 'Novel', 'Alpha.md'), '# Alpha\n\nOutside.\n')
+    await app.type('more ')
+    await until(() => app.eval(`document.body.innerText.includes('changed outside')`), 'the dialog')
+    await app.click(app.button('Use the disk version'))
+    await until(() => app.eval(`!document.body.innerText.includes('Could not save')`), 'the warning to go', 3000)
+  })
+})
