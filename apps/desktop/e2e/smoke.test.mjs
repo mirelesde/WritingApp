@@ -384,3 +384,13 @@ describe('a sheet changed outside the app', () => {
     await until(() => app.eval(`!document.body.innerText.includes('Could not save')`), 'the warning to go', 3000)
   })
 })
+
+describe('the Edit menu', () => {
+  it('pastes plain text with Cmd/Ctrl+Shift+V on every platform', async () => {
+    await start()
+    const accelerator = await app.mainEval(
+      `process.mainModule.require('electron').Menu.getApplicationMenu().items.find(i => i.label === 'Edit').submenu.items.find(i => i.role === 'pasteandmatchstyle').accelerator`
+    )
+    assert.equal(accelerator, 'CmdOrCtrl+Shift+V')
+  })
+})

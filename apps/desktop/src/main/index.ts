@@ -376,7 +376,8 @@ function buildMenu(): Menu {
         { role: 'cut' },
         { role: 'copy' },
         { role: 'paste' },
-        { role: 'pasteAndMatchStyle' },
+        // macOS would otherwise put this on Cmd+Option+Shift+V.
+        { role: 'pasteAndMatchStyle', accelerator: 'CmdOrCtrl+Shift+V' },
         { role: 'delete' },
         { role: 'selectAll' },
         ...(isMac
