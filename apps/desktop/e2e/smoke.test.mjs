@@ -393,4 +393,26 @@ describe('the Edit menu', () => {
     )
     assert.equal(accelerator, 'CmdOrCtrl+Shift+V')
   })
+
+  it('undoes and redoes a formatting command, not only typing', async () => {
+    await start()
+    await app.open('Alpha')
+    const file = () => readFile(join(library, 'Novel', 'Alpha.md'), 'utf8')
+    await app.eval(`(document.querySelector('.cm-content').focus(), 1)`)
+    await app.menu('format-quote')
+    await until(async () => (await file()) !== LIB['Novel/Alpha.md'], 'the quote')
+    const quoted = await file()
+    await app.menu('edit-undo')
+    await until(async () => (await file()) === LIB['Novel/Alpha.md'], 'the undo', 5000)
+    await app.menu('edit-redo')
+    await until(async () => (await file()) === quoted, 'the redo', 5000)
+  })
+
+  it('still undoes typing in a plain text box', async () => {
+    await start()
+    const filter = `document.querySelector('[aria-label="Filter sheets"]')`
+    await app.type('zzz', '[aria-label="Filter sheets"]')
+    await app.menu('edit-undo')
+    await until(() => app.eval(`${filter}.value === ''`), 'the box to empty', 3000)
+  })
 })

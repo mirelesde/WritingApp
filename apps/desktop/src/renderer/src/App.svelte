@@ -20,6 +20,7 @@
   import { NodeOps } from './nodeOps.svelte'
   import { SheetRun } from './sheetRun.svelte'
   import { DiskConflicts } from './diskConflicts.svelte'
+  import { editHistory } from './editHistory'
   import { TabDrag } from './tabDrag'
   import { SheetCreation } from './sheetCreation.svelte'
   import { Trail } from './trail.svelte'
@@ -832,6 +833,7 @@
     glue: (glued) => void ops.glue(glued),
     editKeywords: keywords.open,
     undo: () => void ops.undo(),
+    history: (direction) => editHistory(direction, isMac),
     newGroup: (atTop) => void ops.newGroup(atTop)
   }
 

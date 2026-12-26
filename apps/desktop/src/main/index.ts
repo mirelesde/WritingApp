@@ -364,8 +364,9 @@ function buildMenu(): Menu {
     {
       label: 'Edit',
       submenu: [
-        { role: 'undo' },
-        { role: 'redo' },
+        // Not the 'undo' and 'redo' roles: those only undo typing, not the editor's own commands.
+        { label: 'Undo', accelerator: 'CmdOrCtrl+Z', click: () => sendCommand('edit-undo') },
+        { label: 'Redo', accelerator: isMac ? 'Cmd+Shift+Z' : 'Ctrl+Y', click: () => sendCommand('edit-redo') },
         { type: 'separator' },
         {
           label: 'Undo Library Change',

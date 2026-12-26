@@ -45,6 +45,7 @@ export interface CommandActions {
   glue(glued: boolean): void
   editKeywords(): void
   undo(): void
+  history(direction: 'undo' | 'redo'): void
   newGroup(atTop: boolean): void
 }
 
@@ -99,7 +100,9 @@ export function runMenuCommand(command: MenuCommand, a: CommandActions): void {
     glue: () => a.glue(true),
     unglue: () => a.glue(false),
     'edit-keywords': a.editKeywords,
-    'undo-sheet-change': a.undo
+    'undo-sheet-change': a.undo,
+    'edit-undo': () => a.history('undo'),
+    'edit-redo': () => a.history('redo')
   }
   const run = table[command]
   if (run) run()

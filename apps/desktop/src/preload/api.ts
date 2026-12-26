@@ -43,6 +43,8 @@ export type MenuCommand =
   | 'glue'
   | 'unglue'
   | 'undo-sheet-change'
+  | 'edit-undo'
+  | 'edit-redo'
   | 'import'
   | 'fold-all'
   | 'unfold-all'
