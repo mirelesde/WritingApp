@@ -747,6 +747,21 @@ Use a scratch sheet.
 | 17.10.2 | Change a file outside the app and reopen the app. | The changed sheet shows its new title and preview; unchanged ones are not slow. |
 | 17.10.3 | Type in a 5,000-line sheet. | Typing and scrolling stay smooth. |
 
+### Run on the macOS build of `e2698e0`, 2026-12-26
+
+A partial run in the installed app on a throwaway library.
+
+**Worked:** the Format menu (headings, body text, quote, lists, bold, italic, strikethrough, highlight, inline code, link, code block, comment); split, merge, glue and unglue by shortcut, with Undo Library Change after split and merge; the sheet, group and library right-click menus; Open in New Tab; Copy Path; formatted paste; pasting a URL over a selection; spelling suggestion; Find in Library; Quick Open; Move to; Save Sheet as Template; Daily Note; outline; line numbers, distraction-free, sidebar and sheet list toggles; filter; sort by title; New Group at Top Level; Insert Image picker (cancelled); outside edit, add, rename and delete; the changed-outside dialog.
+
+**Failed (all four fixed afterwards, with tests; not yet re-run in an installed build):**
+
+- 17.4.8: Cmd+Shift+V does nothing on macOS. Paste as plain text is on Cmd+Option+Shift+V.
+- Edit ▸ Undo in the menu does not reverse a formatting command. Cmd+Z does.
+- Cmd+Left on a `##` heading with hanging marks puts the cursor between the two `#` marks.
+- 17.8.4: after "Use the disk version", "Could not save — retrying" stays in the header, on other sheets too.
+
+**Not run:** drag and drop, keyboard organising in the tree, export paths and Cancel in save dialogs, Import, Preferences themes, large libraries.
+
 ## 18. Checks only a packaged build can do
 
 The dev build runs from the source folder; an installed app runs inside its own bundle, with its own paths and the OS's file rules. Do these on the DMG, installer or AppImage, not `npm run dev`. [ROADMAP section 2]
