@@ -753,7 +753,7 @@ A partial run in the installed app on a throwaway library.
 
 **Worked:** the Format menu (headings, body text, quote, lists, bold, italic, strikethrough, highlight, inline code, link, code block, comment); split, merge, glue and unglue by shortcut, with Undo Library Change after split and merge; the sheet, group and library right-click menus; Open in New Tab; Copy Path; formatted paste; pasting a URL over a selection; spelling suggestion; Find in Library; Quick Open; Move to; Save Sheet as Template; Daily Note; outline; line numbers, distraction-free, sidebar and sheet list toggles; filter; sort by title; New Group at Top Level; Insert Image picker (cancelled); outside edit, add, rename and delete; the changed-outside dialog.
 
-**Failed (all four fixed afterwards, with tests; not yet re-run in an installed build):**
+**Failed (all four fixed afterwards, with tests; re-run below):**
 
 - 17.4.8: Cmd+Shift+V does nothing on macOS. Paste as plain text is on Cmd+Option+Shift+V.
 - Edit ▸ Undo in the menu does not reverse a formatting command. Cmd+Z does.
@@ -761,6 +761,8 @@ A partial run in the installed app on a throwaway library.
 - 17.8.4: after "Use the disk version", "Could not save — retrying" stays in the header, on other sheets too.
 
 **Not run:** drag and drop, keyboard organising in the tree, export paths and Cancel in save dialogs, Import, Preferences themes, large libraries.
+
+**Re-run of the four on the installed macOS build of `cd15d7a`, 2026-12-26, all passed:** Cmd+Shift+V pasted plain text where Cmd+V kept bold; Edit ▸ Undo and Redo reversed and restored a bulleted list, and Undo worked in the filter box; Cmd+Left and Home went to the start of a `##` heading; after a failed save, "Use the disk version" cleared "Could not save".
 
 ## 18. Checks only a packaged build can do
 
