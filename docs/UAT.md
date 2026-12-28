@@ -764,6 +764,12 @@ A partial run in the installed app on a throwaway library.
 
 **Re-run of the four on the installed macOS build of `cd15d7a`, 2026-12-26, all passed:** Cmd+Shift+V pasted plain text where Cmd+V kept bold; Edit ▸ Undo and Redo reversed and restored a bulleted list, and Undo worked in the filter box; Cmd+Left and Home went to the start of a `##` heading; after a failed save, "Use the disk version" cleared "Could not save".
 
+**Second Mac pass, installed build of `cd15d7a`, 2026-12-28** (throwaway library of 1,200 sheets):
+
+- **Passed:** dragging sheets and groups, with undo, and refusal to drop a group into its own child; keyboard organising in the tree and sheet list, including the taken-name refusal; 13.39 step 11 (an unsaved tab stays, a saved one opens its own window); a custom colour theme, with a broken theme file ignored; the Dark theme; Smaller Text and Default Text Size; Cmd-click on a link; Import of a text file; exporting a whole group (preview); Cancel in all five save dialogs; the large library showed within about 4 seconds.
+- **Failed:** after a save dialog is cancelled, Escape no longer closes Export (it does before).
+- **To confirm by hand:** in a sheet of about 38,000 words, very fast automated typing misplaced spaces and saved them that way (`some more words` became `some morewords`); the same phrase in a short sheet was correct. Cmd+= and Cmd+Shift+= did not enlarge the text when sent by automation; View ▸ Larger Text did.
+
 ## 18. Checks only a packaged build can do
 
 The dev build runs from the source folder; an installed app runs inside its own bundle, with its own paths and the OS's file rules. Do these on the DMG, installer or AppImage, not `npm run dev`. [ROADMAP section 2]
