@@ -21,6 +21,7 @@ import { quoteReturn } from './quoteReturn'
 import { taskBoxes } from './taskBoxes'
 import { contentsChip } from './contentsChip'
 import { tableWidgets } from './tableWidget'
+import { commentSyntax } from './commentMark'
 import { highlightSyntax, highlightTag } from './highlightMark'
 import { footnoteKeymap, footnotes } from './footnotes'
 import { linkChips } from './linkChips'
@@ -277,7 +278,7 @@ export function editorExtensions({
     // GitHub-flavoured base: strikethrough, task lists, tables.
     // The markdown keymap (included) continues lists on Enter and
     // removes list markers on Backspace.
-    markdown({ base: markdownLanguage, extensions: [highlightSyntax], codeLanguages: languages }),
+    markdown({ base: markdownLanguage, extensions: [highlightSyntax, commentSyntax], codeLanguages: languages }),
     ...emphasisPairs,
     pairing.of(bracketPairs),
     linkBehaviour,

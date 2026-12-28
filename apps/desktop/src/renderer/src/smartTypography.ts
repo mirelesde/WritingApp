@@ -10,12 +10,14 @@ const opensAfter = (ch: string): boolean => ch === '' || /\s/.test(ch) || '([{â€
 /** Syntax nodes whose text is code, where typography must be left alone. */
 const CODE = new Set(['FencedCode', 'CodeBlock', 'InlineCode', 'CodeText', 'CodeMark', 'CodeInfo'])
 
-/** True when `pos` is inside code or an HTML comment. */
+/** True when `pos` is inside code or a comment. */
 export function inLiteral(state: EditorState, pos: number): boolean {
   for (let node = syntaxTree(state).resolveInner(pos, -1); ; node = node.parent!) {
-    if (CODE.has(node.name)) return true
+    if (CODE.has(node.name) || node.name === 'Comment' || node.name === 'CommentBlock') return true
     if (!node.parent) break
   }
+  const line = state.doc.lineAt(pos)
+  if (/^\s*%%/.test(state.sliceDoc(line.from, pos))) return true
   const before = state.sliceDoc(0, pos)
   return before.lastIndexOf('<!--') > before.lastIndexOf('-->')
 }

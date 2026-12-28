@@ -25,6 +25,29 @@ describe('stripComments', () => {
   })
 })
 
+describe('Ulysses comments', () => {
+  it('removes inline comments and comment lines', () => {
+    expect(stripComments('one ++two++ three')).toBe('one  three')
+    expect(stripComments('a\n%% gone\n  %% also\nb\n')).toBe('a\nb\n')
+    expect(stripComments('a\n%% last')).toBe('a\n')
+  })
+
+  it('leaves plus signs and percent signs in ordinary text', () => {
+    for (const text of ['C++ and D++', 'i++; j++', 'x ++ y ++', '50%% off', 'rise of 5 %%', '\\++not++']) {
+      expect(stripComments(text)).toBe(text)
+    }
+  })
+
+  it('leaves marks in code alone', () => {
+    const text = 'run `++i++` now\n```\n%% code\n++x++\n```\n'
+    expect(stripComments(text)).toBe(text)
+  })
+
+  it('blanks them without moving anything', () => {
+    expect(maskComments('a ++b++ c\n%% d\ne')).toBe('a       c\n    \ne')
+  })
+})
+
 describe('maskComments', () => {
   it('blanks comments without moving anything', () => {
     const text = 'a <!-- x\ny --> b\n'

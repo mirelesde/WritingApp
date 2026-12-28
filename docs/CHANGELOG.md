@@ -1082,3 +1082,6 @@ the items marked done above.
       comparison also checked every attribute, handler, timer, effect, `bind:`, prop, API call and
       default value from the old `App.svelte` against the new code, and found nothing else missing.
 
+## Comments the Ulysses way
+
+Comments are now `++inline++` and `%%` at the start of a line, replacing `<!-- -->` as what Cmd/Ctrl+/ writes. HTML comments are still hidden from exports and counts, so earlier sheets and imported Markdown behave as before. Inline marks must hug their text and not touch a word outside, so `C++` stays text; code is never a comment. Note that `++` and `%%` are not comments to other Markdown programs, which will show them.

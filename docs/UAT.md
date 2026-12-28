@@ -671,7 +671,7 @@ Use a scratch sheet.
 | 17.4.10 | Click the Aa button in the editor header. | A popover offers styles, lists and inline marks; each acts on the cursor or selection. |
 | 17.4.11 | Press Alt+Up / Alt+Down on a line in the editor. | The line moves up or down. |
 | 17.4.12 | Type `- [ ] item`; click the box; press Cmd/Ctrl+Return on it. | The box draws as a checkbox; clicking ticks and unticks it in the text (`[x]`); Cmd/Ctrl+Return toggles the item at the cursor. |
-| 17.4.13 | Cmd/Ctrl+/ on a line and on a selection. | `<!-- … -->` wraps it and it is dimmed. A comment does not appear in HTML or PDF export, is not counted in the word count, but Find still finds it. A comment inside a code fence stays as code. [item 13] |
+| 17.4.13 | Cmd/Ctrl+/ with nothing selected, then on part of a line, then on several lines. | A whole line gets `%% ` in front; part of a line becomes `++text++`; both are dimmed, and the same key takes them off. A comment does not appear in HTML or PDF export, is not counted in the word count, but Find still finds it. `C++` and marks inside code are not comments. Older `<!-- -->` comments are still treated as comments. [item 13] |
 | 17.4.14 | Insert > Footnote; type its note; click the `[^1]` chip. | The chip opens the note in an editable popover; the definition is hidden from the text, previews and word count; the export numbers it. Insert > Go to Footnote moves between mark and note. [item 20] |
 | 17.4.15 | Insert > Table; edit a cell; Tab through cells; add and delete rows and columns; change a column's alignment. | The table is an editable grid. Clicking into it shows its Markdown; the saved Markdown is clean. Undo works. [item 28] |
 | 17.4.16 | Cmd/Ctrl+Alt+Up and Down in a sheet with headings. | The cursor moves to the previous and next heading; the outline marks the current one. |
@@ -685,7 +685,7 @@ Use a scratch sheet.
 | # | Do | Expect |
 |---|----|--------|
 | 17.5.1 | Look at the pill in the editor's corner; select some text. | "N words"; with a selection, "n of N words selected". Hovering shows characters with spaces, minutes to read and the group's total. Folding does not change it. |
-| 17.5.2 | Type a comment `<!-- x -->` and a footnote definition. | They do not add to the count. |
+| 17.5.2 | Type a comment `++x++`, a line `%% y` and a footnote definition. | They do not add to the count. |
 | 17.5.3 | Show the outline (View > Show Outline, Cmd/Ctrl+Alt+O, or the toolbar button). | Headings of the open sheet are listed, indented by level; clicking one moves the cursor there. Headings in code and comments are skipped. The panel's state is kept. |
 | 17.5.4 | Sort button in the sheet list header: Manual, Title, Modified, Created, Words. | The list re-orders each way within each section; Modified, Created and Words also show the value on each card. Dragging to reorder is off while sorted; Manual restores your saved order. |
 | 17.5.5 | Save Sheet as Template; File > New Sheet from Template…; open the Command Palette and type the template's name. | The template is listed in both (New Sheet from Template… lists only templates); the new sheet has its text. `{{date}}`, `{{time}}` and `{{weekday}}` in the template are filled in. Templates live in a hidden `.templates` group that the tree does not show. |

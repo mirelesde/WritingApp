@@ -68,7 +68,7 @@ export {
 export type { AutosaveDelay, Font, OnLaunch, SheetSort, Theme, ViewSettings } from './viewSettings'
 export { fuzzyScore, listSheets, rankSheets } from './quickOpen'
 export type { QuickOpenItem } from './quickOpen'
-export { stripComments } from './comments'
+export { stripComments, INLINE_COMMENT } from './comments'
 export { maskComments } from './comments'
 export { CHAPTER_NUMBER_CSS, setsPageSize, withTitlePage } from './exportExtras'
 export { exportEpub, toXhtml } from './epub'

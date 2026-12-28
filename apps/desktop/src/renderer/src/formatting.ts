@@ -1,5 +1,5 @@
 import { ensureSyntaxTree } from '@codemirror/language'
-import { ChangeSet, EditorSelection, type EditorState, type TransactionSpec } from '@codemirror/state'
+import { type Line, ChangeSet, EditorSelection, type EditorState, type TransactionSpec } from '@codemirror/state'
 import type { Command } from '@codemirror/view'
 
 /** Counts the `marker` characters in a row ending at `pos`, going back. */
@@ -137,7 +137,7 @@ export function insertLink(state: EditorState): TransactionSpec {
   }
 }
 
-/** The `<!-- -->` comment around `pos`, if any, as a range. */
+/** The inline comment around the range, in either form. */
 function commentAt(state: EditorState, from: number, to: number): { from: number; to: number } | null {
   const tree = ensureSyntaxTree(state, state.doc.length, 200)
   if (!tree) return null
@@ -158,11 +158,12 @@ function commentAt(state: EditorState, from: number, to: number): { from: number
   return found
 }
 
-/** Removes the `<!--` and `-->` (and one space inside each) from the comment at `range`. */
+/** Takes the `++` marks, or an HTML comment's and one space inside each, off the comment at `range`. */
 function unwrapComment(state: EditorState, range: { from: number; to: number }): TransactionSpec {
   const text = state.sliceDoc(range.from, range.to)
-  const open = text.startsWith('<!-- ') ? 5 : 4
-  const close = text.endsWith(' -->') ? 4 : 3
+  const html = text.startsWith('<!--')
+  const open = !html ? 2 : text.startsWith('<!-- ') ? 5 : 4
+  const close = !html ? 2 : text.endsWith(' -->') ? 4 : 3
   return {
     changes: [
       { from: range.from, to: range.from + open },
@@ -173,42 +174,63 @@ function unwrapComment(state: EditorState, range: { from: number; to: number }):
   }
 }
 
+/** The indentation and `%%` that make a line a comment. */
+const COMMENT_LINE = /^(\s*)%%[ \t]?/
+
 /**
- * Comments text out with `<!-- -->`, or brings it back. Works on the
- * selection, or on the line when nothing is selected; selecting inside a
- * comment, or putting the cursor in one, takes the comment off again.
+ * Comments text out, or brings it back. Part of a line becomes `++text++`;
+ * with nothing selected, or whole lines selected, each line starts with `%%`.
+ * With the cursor or selection in a comment, the comment comes off.
  */
 export function toggleComment(state: EditorState): TransactionSpec | null {
   const range = state.selection.main
+  const first = state.doc.lineAt(range.from)
+  // A selection ending at the start of a line does not take that line in.
+  let last = state.doc.lineAt(range.to)
+  if (last.number > first.number && range.to === last.from) last = state.doc.line(last.number - 1)
+  const lines: Line[] = []
+  for (let n = first.number; n <= last.number; n++) lines.push(state.doc.line(n))
+  const filled = lines.filter((line) => line.text.trim() !== '')
+
+  if (filled.length > 0 && filled.every((line) => COMMENT_LINE.test(line.text))) {
+    const changes = filled.map((line) => {
+      const [whole, indent] = COMMENT_LINE.exec(line.text)!
+      return { from: line.from + indent!.length, to: line.from + whole.length }
+    })
+    const set = state.changes(changes)
+    return { changes: set, selection: state.selection.map(set), userEvent: 'input' }
+  }
   const existing = commentAt(state, range.from, range.to)
   if (existing) return unwrapComment(state, existing)
 
-  let { from, to } = range
-  const selected = state.sliceDoc(from, to)
-  if (selected.trim().startsWith('<!--') && selected.trim().endsWith('-->')) {
-    const start = from + (selected.length - selected.trimStart().length)
-    return unwrapComment(state, { from: start, to: start + selected.trim().length })
+  const selected = state.sliceDoc(range.from, range.to)
+  const trimmed = selected.trim()
+  if ((trimmed.startsWith('<!--') && trimmed.endsWith('-->')) || /^\+\+[^\n]*\+\+$/.test(trimmed)) {
+    const start = range.from + (selected.length - selected.trimStart().length)
+    return unwrapComment(state, { from: start, to: start + trimmed.length })
   }
 
-  const first = state.doc.lineAt(from)
-  const last = state.doc.lineAt(to)
-  if (range.empty || first.number !== last.number) {
-    // The line, or the lines the selection touches, without their indentation.
-    from = first.from + (first.text.length - first.text.trimStart().length)
-    to = last.to
-    if (from > to) from = to
+  const wholeLine = range.from <= first.from + (first.text.length - first.text.trimStart().length) && range.to >= first.to
+  if (!range.empty && first.number === last.number && !wholeLine) {
+    if (trimmed === '' || trimmed.includes('++')) return null
+    // The marks hug the text, or they would not read as a comment.
+    const from = range.from + (selected.length - selected.trimStart().length)
+    return {
+      changes: { from, to: from + trimmed.length, insert: `++${trimmed}++` },
+      selection: EditorSelection.range(from + 2, from + 2 + trimmed.length),
+      userEvent: 'input'
+    }
   }
-  const text = state.sliceDoc(from, to)
-  if (text.includes('-->') || text.includes('<!--')) return null
-  const body = text === '' ? '  ' : ` ${text} `
+
+  const targets = filled.length > 0 ? filled : [first]
+  const set = state.changes(
+    targets.map((line) => ({ from: line.from + (line.text.length - line.text.trimStart().length), insert: '%% ' }))
+  )
   return {
-    changes: { from, to, insert: `<!--${body}-->` },
-    selection:
-      text === ''
-        ? EditorSelection.cursor(from + 5)
-        : range.empty
-          ? EditorSelection.cursor(from + 5 + text.length)
-          : EditorSelection.range(from + 5, from + 5 + text.length),
+    changes: set,
+    selection: EditorSelection.create([
+      EditorSelection.range(set.mapPos(range.anchor, 1), set.mapPos(range.head, 1))
+    ]),
     userEvent: 'input'
   }
 }

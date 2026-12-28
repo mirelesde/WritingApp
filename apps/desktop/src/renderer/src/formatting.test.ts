@@ -1,6 +1,7 @@
 import { EditorSelection, EditorState } from '@codemirror/state'
 import { describe, expect, it } from 'vitest'
 import { markdown, markdownLanguage } from '@codemirror/lang-markdown'
+import { commentSyntax } from './commentMark'
 import { insertLink, insertParagraphBreak, toggleComment, toggleEmphasis } from './formatting'
 
 /** Applies `spec` to `doc`, where `[` `]` mark the selection; returns the result in the same notation. */
@@ -111,7 +112,7 @@ describe('commenting out', () => {
     const state = EditorState.create({
       doc: text,
       selection: sel ? EditorSelection.range(from, to) : EditorSelection.cursor(doc.indexOf('|')),
-      extensions: markdown({ base: markdownLanguage })
+      extensions: markdown({ base: markdownLanguage, extensions: [commentSyntax] })
     })
     const spec = toggleComment(state)
     if (!spec) return doc
@@ -123,36 +124,41 @@ describe('commenting out', () => {
       : out.slice(0, r.from) + '[' + out.slice(r.from, r.to) + ']' + out.slice(r.to)
   }
 
-  it('comments out the selection and keeps it selected', () => {
-    expect(toggle('a [secret] b')).toBe('a <!-- [secret] --> b')
+  it('comments out part of a line and keeps it selected', () => {
+    expect(toggle('a [secret] b')).toBe('a ++[secret]++ b')
   })
 
-  it('comments out the whole line when nothing is selected', () => {
-    expect(toggle('first\nsecond li|ne\nthird')).toBe('first\n<!-- second line| -->\nthird')
+  it('makes the line a comment when nothing is selected', () => {
+    expect(toggle('first\nsecond li|ne\nthird')).toBe('first\n%% second li|ne\nthird')
   })
 
   it('keeps indentation outside the comment', () => {
-    expect(toggle('  - item|')).toBe('  <!-- - item| -->')
+    expect(toggle('  - item|')).toBe('  %% - item|')
   })
 
-  it('opens an empty comment on an empty line', () => {
-    expect(toggle('|')).toBe('<!-- | -->')
+  it('starts a comment on an empty line', () => {
+    expect(toggle('|')).toBe('%% |')
   })
 
-  it('takes a comment off when the cursor is in it', () => {
+  it('brings a comment line back', () => {
+    expect(toggle('%% sec|ret')).toBe('sec|ret')
+  })
+
+  it('takes an inline comment off when the cursor is in it', () => {
+    expect(toggle('a ++se|cret++ b')).toBe('a [secret] b')
+  })
+
+  it('still takes off an HTML comment', () => {
     expect(toggle('a <!-- se|cret --> b')).toBe('a [secret] b')
-  })
-
-  it('takes a comment off when it is selected', () => {
     expect(toggle('a [<!-- secret -->] b')).toBe('a [secret] b')
   })
 
-  it('comments out whole lines when the selection spans lines', () => {
-    expect(toggle('x\n[one\ntwo]\ny')).toBe('x\n<!-- [one\ntwo] -->\ny')
+  it('comments out each line a selection spans', () => {
+    expect(toggle('x\n[one\ntwo]\ny')).toBe('x\n%% [one\n%% two]\ny')
   })
 
   it('does nothing where comments would nest', () => {
-    expect(toggle('[a <!-- b --> c]')).toBe('[a <!-- b --> c]')
+    expect(toggle('x [a ++b++ c] y')).toBe('x [a ++b++ c] y')
   })
 })
 
