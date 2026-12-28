@@ -838,4 +838,10 @@ Things the developer could not drive in the test harness. Tick each one on your 
 
 Run in the installed macOS app on 2026-12-26 (throwaway library): the ticked items above that were still open passed. No stray marks showed on test cards, but your own library was not checked. From the native menus, Task List, Toggle Task, Footnote, Table, Horizontal Rule, Save, Duplicate, Move to Trash and Command Palette worked; the other menu items, right-click menus and pickers are still to do.
 
+**Menu checks, 2026-12-28** (source build, throwaway library). Menu items were triggered from inside the app, not clicked in the macOS menu bar, and native dialogs were answered by a stub.
+
+- **Passed:** every Format and Insert item; Fold; the View items (sidebar, sheet list, distraction-free, outline, focus, line numbers, themes, editor fonts, text size); Find, Find and Replace, Quick Open, Command Palette, Move to, templates (save, then a new sheet from it), Daily Note twice (one sheet), Duplicate, Move to Trash, Split and undo, Glue, Unglue, Merge; New, Next, Previous, Close and Reopen Tab; New Window and Close Window; New Group; Keywords, Preferences, Export, Clean Up Unused Images, Resolve Sync Conflicts; Show Error Log; Close Library; Import, Insert Image and Open Library open their pickers (cancelled).
+- **Right-click menus shown:** sheet, group (top and nested), project title, editor.
+- **Not covered:** clicking the real menu bar; the system items (About, Services, Hide, Quit, Cut, Copy, Paste, Speech, Minimize, Zoom, Full Screen, Reload); Open Recent; Typewriter Scrolling and Save All by their effect.
+
 Found: the footnote popup stayed on screen after its sheet was moved to the Trash. Fixed, with an end-to-end test.
