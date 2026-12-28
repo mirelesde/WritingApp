@@ -26,6 +26,16 @@ const build = async (options = {}) => {
 }
 
 describe('exportEpub', () => {
+  it('keeps the words of a picture it cannot pack, not a broken link', async () => {
+    const fs = setup()
+    await fs.writeText('/Lib/Book/c.md', '![a map](images/map.png) ![gone](.assets/none.png) ![far](https://example.com/x.png)\n')
+    const tree = await loadLibrary(fs, '/Lib')
+    const out = await exportEpub(fs, tree, ['/Lib/Book'], { identifier: 'urn:uuid:test', now: new Date('2026-01-02T03:04:05.678Z') })
+    const chapter = strFromU8(unzipSync(out.bytes)['OEBPS/chapter-3.xhtml']!)
+    expect(chapter).not.toContain('<img')
+    expect(chapter).toContain('a map gone far')
+  })
+
   it('writes a package with the mimetype first and stored', async () => {
     const { out, files } = await build()
     expect(Object.keys(files)[0]).toBe('mimetype')

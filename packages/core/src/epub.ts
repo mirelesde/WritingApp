@@ -199,6 +199,22 @@ export async function exportEpub(
   }
 
   const cover = options.cover
+  // A book may only point at what is inside it: any other picture (elsewhere on
+  // disk, on the web, or missing) is left as its description.
+  const packed = new Set(media.map((m) => m.href))
+  for (const chapter of chapters) {
+    chapter.xhtml = chapter.xhtml.replace(/<img\b[^<>]*>/g, (tag) => {
+      const src = tag.match(/\ssrc="([^"]*)"/)?.[1] ?? ''
+      let href = src
+      try {
+        href = decodeURIComponent(src)
+      } catch {
+        // Not an encoded path: compare it as written.
+      }
+      return packed.has(href) ? tag : (tag.match(/\salt="([^"]*)"/)?.[1] ?? '')
+    })
+  }
+
   const coverType = cover ? imageMime(cover.name) : undefined
   const identifier = options.identifier ?? newId()
   const modified = (options.now ?? new Date()).toISOString().replace(/\.\d+Z$/, 'Z')
