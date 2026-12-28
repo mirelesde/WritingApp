@@ -132,6 +132,13 @@ export function viewMenu(isMac: boolean): MenuItemConstructorOptions {
         accelerator: 'CmdOrCtrl+Plus',
         click: () => setView({ fontSize: clampFontSize(current.fontSize + 1) })
       },
+      // The same key without Shift, as other apps allow.
+      {
+        label: 'Larger Text',
+        accelerator: 'CmdOrCtrl+=',
+        visible: false,
+        click: () => setView({ fontSize: clampFontSize(current.fontSize + 1) })
+      },
       {
         label: 'Smaller Text',
         accelerator: 'CmdOrCtrl+-',
