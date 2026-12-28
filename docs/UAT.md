@@ -770,6 +770,12 @@ A partial run in the installed app on a throwaway library.
 - **Failed:** after a save dialog is cancelled, Escape no longer closes Export (it does before).
 - **To confirm by hand:** in a sheet of about 38,000 words, very fast automated typing misplaced spaces and saved them that way (`some more words` became `some morewords`); the same phrase in a short sheet was correct. Cmd+= and Cmd+Shift+= did not enlarge the text when sent by automation; View ▸ Larger Text did.
 
+**Follow-up, 2026-12-28:**
+
+- **Escape after a cancelled save:** fixed (the disabled Export button had dropped the focus), with an end-to-end test. Not yet rechecked in the installed app.
+- **Misplaced spaces in long sheets:** not reproduced. Real key events at about 80 characters a second into a 41,000-word sheet saved the text intact. The test harness does not go through macOS's own text input, so watch for it when typing by hand.
+- **Cmd+=:** now bound beside Cmd+Shift+= (View ▸ Larger Text). Needs a key press by hand; the harness cannot trigger native menu shortcuts.
+
 ## 18. Checks only a packaged build can do
 
 The dev build runs from the source folder; an installed app runs inside its own bundle, with its own paths and the OS's file rules. Do these on the DMG, installer or AppImage, not `npm run dev`. [ROADMAP section 2]
