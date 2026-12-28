@@ -822,7 +822,7 @@ Things the developer could not drive in the test harness. Tick each one on your 
 - [ ] **Dragging a tab**: one with a dot cannot leave its window; one without can. 13.39 step 11
 - [ ] **Windows and Linux**: launch the app itself (CI only runs the tests) and try tabs, Save, and a group name with `:` and `?`. 11, 13.39, 13.40
 - [ ] **Word**: open an exported .docx and update the contents page (right-click ▸ Update Field). 13.22
-- [ ] **EPUB**: open an exported .epub in a reader and a validator (epubcheck needs your permission to download). 13.25
+- [ ] **EPUB**: open an exported .epub in a reader. The validator (epubcheck 5.4.0) passed on 2026-12-28, on a book with pictures, footnotes, a table, maths, code, accents and repeated headings, after one fix: a picture that was not packed left a broken link. 13.25
 - [x] **Inline group rename**: right-click ▸ Rename, type `Act I: Why? Because`, Return; list shows it as typed. 13.40 step 1
 - [x] **Rename the group's folder in Finder**: the group then shows the folder name. 13.40 step 2
 - [x] **Sheet file rename**: first line `# Why: is it so?`, leave the sheet: file becomes `Why is it so.md`. 13.40 step 6
