@@ -230,6 +230,18 @@ describe('the app', () => {
     }
   })
 
+  it('still closes Export with Escape after the save dialog is cancelled', async () => {
+    await start()
+    await app.mainEval(`(()=>{const d=process.mainModule.require('electron').dialog; d.showSaveDialog=()=>new Promise(r=>setTimeout(()=>r({canceled:true}),300)); return 1})()`)
+    await app.menu('export-html')
+    await until(() => app.eval(`document.querySelector('.primary.export') !== null`), 'the export dialog')
+    await app.click(`document.querySelector('.primary.export')`)
+    await until(() => app.eval(`document.querySelector('.primary.export').disabled`), 'the save to start')
+    await until(() => app.eval(`!document.querySelector('.primary.export').disabled`), 'the save to be cancelled')
+    await app.key('Escape')
+    await until(() => app.eval(`document.querySelector('[aria-label="Export preview"]') === null`), 'Export to close', 3000)
+  })
+
   it('imports text files chosen in the import dialog', async () => {
     await start()
     await app.stubDialogs()

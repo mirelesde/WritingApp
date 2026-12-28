@@ -138,6 +138,17 @@
 
   let saveButton = $state<HTMLButtonElement>()
 
+  // The button is disabled while a save runs, which drops the focus out of the
+  // dialog, and Escape with it. Take it back when the dialog stays open.
+  let wasSaving = false
+  $effect(() => {
+    if (saving) wasSaving = true
+    else if (wasSaving) {
+      wasSaving = false
+      if (document.activeElement === document.body) saveButton?.focus()
+    }
+  })
+
   // --- Styles ---------------------------------------------------------------
 
   const REMEMBER = 'writingapp.exportStyle'
