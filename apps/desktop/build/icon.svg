@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- InkWright: a pen nib on the default graphite accent, its breather hole an ink drop. -->
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="#6b7280"/>
+  <g transform="translate(512 512) rotate(45) translate(-512 -512)">
+    <path fill="#fcfcfc" d="M512 812 C470 726 352 612 344 500 C339 432 372 372 400 318 L624 318 C652 372 685 432 680 500 C672 612 554 726 512 812 Z"/>
+    <rect x="392" y="214" width="240" height="76" rx="18" fill="#fcfcfc"/>
+    <path fill="#222222" d="M512 438 C512 438 556 500 556 530 A44 44 0 0 1 468 530 C468 500 512 438 512 438 Z"/>
+    <rect x="504" y="560" width="16" height="256" fill="#6b7280"/>
+  </g>
+</svg>
