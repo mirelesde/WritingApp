@@ -21,6 +21,7 @@ const OTHER_BLOCKS = new Set([
   'SetextHeading2',
   'HTMLBlock',
   'CommentBlock',
+  'LineComment',
   'FootnoteDefinition'
 ])
 

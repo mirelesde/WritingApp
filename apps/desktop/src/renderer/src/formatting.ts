@@ -147,7 +147,7 @@ function commentAt(state: EditorState, from: number, to: number): { from: number
     to,
     enter(node) {
       if (
-        (node.name === 'Comment' || node.name === 'CommentBlock') &&
+        (node.name === 'Comment' || node.name === 'CommentBlock' || node.name === 'LineComment') &&
         node.from <= from &&
         node.to >= to
       ) {

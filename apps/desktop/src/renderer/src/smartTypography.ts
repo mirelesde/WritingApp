@@ -13,7 +13,7 @@ const CODE = new Set(['FencedCode', 'CodeBlock', 'InlineCode', 'CodeText', 'Code
 /** True when `pos` is inside code or a comment. */
 export function inLiteral(state: EditorState, pos: number): boolean {
   for (let node = syntaxTree(state).resolveInner(pos, -1); ; node = node.parent!) {
-    if (CODE.has(node.name) || node.name === 'Comment' || node.name === 'CommentBlock') return true
+    if (CODE.has(node.name) || node.name === 'Comment' || node.name === 'CommentBlock' || node.name === 'LineComment') return true
     if (!node.parent) break
   }
   const line = state.doc.lineAt(pos)

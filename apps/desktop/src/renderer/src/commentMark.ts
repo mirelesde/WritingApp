@@ -1,19 +1,22 @@
 import type { MarkdownConfig } from '@lezer/markdown'
+import { tags } from '@lezer/highlight'
 import { INLINE_COMMENT } from '@inkwright/core'
 
 const AT_POSITION = new RegExp(INLINE_COMMENT, 'uy')
 
 /**
- * Ulysses comments for the editor's parser: `++inline++` and `%%` lines. They
- * become the same nodes as HTML comments, so they look and behave alike.
+ * Ulysses comments for the editor's parser: `++inline++` and `%%` lines.
+ * `%%` lines need a node of their own: the content of an HTML `CommentBlock`
+ * is handed to the HTML highlighter, which would show them as plain text.
  */
 export const commentSyntax: MarkdownConfig = {
+  defineNodes: [{ name: 'LineComment', block: true, style: tags.comment }],
   parseBlock: [
     {
       name: 'CommentLine',
       parse(cx, line) {
         if (line.next !== 37 || line.text.charCodeAt(line.pos + 1) !== 37) return false
-        cx.addElement(cx.elt('CommentBlock', cx.lineStart + line.pos, cx.lineStart + line.text.length))
+        cx.addElement(cx.elt('LineComment', cx.lineStart + line.pos, cx.lineStart + line.text.length))
         cx.nextLine()
         return true
       },
