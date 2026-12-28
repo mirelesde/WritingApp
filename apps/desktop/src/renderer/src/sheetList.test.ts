@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { GroupNode, SheetNode } from '@writingapp/core'
+import type { GroupNode, SheetNode } from '@inkwright/core'
 import type { LibraryInfo } from '../../preload/api'
 import { SheetList } from './sheetList.svelte'
 

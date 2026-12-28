@@ -12,7 +12,7 @@
     THEMES,
     type ColorTheme,
     type ViewSettings
-  } from '@writingapp/core'
+  } from '@inkwright/core'
 
   interface Props {
     view: ViewSettings

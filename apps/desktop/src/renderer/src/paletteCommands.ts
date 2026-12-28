@@ -1,5 +1,5 @@
 import type { MenuCommand } from '../../preload/api'
-import type { SheetSort, ViewSettings } from '@writingapp/core'
+import type { SheetSort, ViewSettings } from '@inkwright/core'
 import type { FormatKind } from './blockStyle'
 import type { PaletteCommand } from './palette'
 

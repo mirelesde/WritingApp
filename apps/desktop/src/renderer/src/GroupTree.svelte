@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { GROUP_COLORS, groupLabel, type GroupNode } from '@writingapp/core'
+  import { GROUP_COLORS, groupLabel, type GroupNode } from '@inkwright/core'
   import GroupTree from './GroupTree.svelte'
   import { dropZone, type TreeDnd } from './organise'
 

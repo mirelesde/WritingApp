@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { type SheetNode, type SheetSort } from '@writingapp/core'
+  import { type SheetNode, type SheetSort } from '@inkwright/core'
   import { SORTS, toggleKeywordInFilter, type Section } from './listing'
   import type { SelectionState } from './selectionState.svelte'
   import ToolButton from './ToolButton.svelte'

@@ -1,4 +1,4 @@
-# WritingApp
+# InkWright
 
 Working title. A free, open-source writing app: a library of ordered
 Markdown sheets, keyboard-driven organisation, and clean export.
@@ -21,7 +21,7 @@ npm run dev        # launch the desktop app with hot reload
 npm test           # unit tests
 npm run typecheck  # type-check every package
 npm run build      # production build of the desktop app
-npm run e2e -w @writingapp/desktop   # drive the built app (build first; opens windows)
+npm run e2e -w @inkwright/desktop   # drive the built app (build first; opens windows)
 ```
 
 ## Licence

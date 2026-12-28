@@ -1,4 +1,4 @@
-import { groupLabel, type GroupNode } from '@writingapp/core'
+import { groupLabel, type GroupNode } from '@inkwright/core'
 
 /**
  * Where a path ends up after a rename or move. `moved` lists [from, to]

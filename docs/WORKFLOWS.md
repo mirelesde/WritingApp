@@ -1,4 +1,4 @@
-# WritingApp — ways of working
+# InkWright — ways of working
 
 People write differently, and the app is meant to suit each of them without forcing one style on the others. Two settings carry most of the difference: **when text is saved** and **where choosing a sheet opens it**. Tabs are optional: someone who never wants them never sees them.
 

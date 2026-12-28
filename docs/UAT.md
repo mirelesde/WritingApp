@@ -429,10 +429,10 @@ Quick checks that earlier features still work with today's changes.
 
 ## 13.33 A crashed window comes back
 
-1. Start the app, then in a terminal kill its renderer process (Activity Monitor → the "WritingApp Helper (Renderer)" process → Force Quit). The window reloads by itself within a second or two and shows the library again.
+1. Start the app, then in a terminal kill its renderer process (Activity Monitor → the "InkWright Helper (Renderer)" process → Force Quit). The window reloads by itself within a second or two and shows the library again.
 2. If you had typed just before, the text is offered back by the recovery dialog.
 3. The first three kills within a minute reload the window; the fourth shows "This window keeps crashing" instead.
-4. `errors.log` in the app's data folder (`~/Library/Application Support/WritingApp`) has a line for each crash.
+4. `errors.log` in the app's data folder (`~/Library/Application Support/InkWright`) has a line for each crash.
 
 ## 13.34 Split and merge never half-finish
 
@@ -784,7 +784,7 @@ The dev build runs from the source folder; an installed app runs inside its own 
 | 18.4 | Passed, saving by hand (26 December). PDF text, pictures and page numbers right; Word opens (view only, no licence); HTML renders; Markdown and EPUB checked by their contents. The EPUB was not opened in a reader or validator. HTML and Markdown put pictures in a `-images` folder beside the file. |
 | 18.5, 18.6 | Passed. |
 | 18.7 | Passed (force quit in "Only when I save" mode, then Restore recovered text). |
-| 18.8 | Passed. `themes` was not there; no theme had been added on this run. The folder was then named `@writingapp/desktop`; it is now `WritingApp`. |
+| 18.8 | Passed. `themes` was not there; no theme had been added on this run. The folder was then named `@writingapp/desktop`; it is now `InkWright`. |
 | 18.9 | Passed (0.0.0 replaced by 0.0.1: settings unchanged, same library opened). Recent libraries compared through `settings.json`. |
 | 18.10 | Not run (Windows and Linux). |
 | 18.11 | Passed. Libraries unchanged after moving the app to the Trash. |
@@ -798,7 +798,7 @@ The dev build runs from the source folder; an installed app runs inside its own 
 | 18.5 | Check the fonts: the interface in Geist, an editor with Source Serif 4. | They show; nothing falls back to a system font unless chosen. |
 | 18.6 | Spell check: misspell a word. | The underline and suggestions appear. |
 | 18.7 | Force quit while typing; relaunch. | The text comes back through the recovery dialog. |
-| 18.8 | Open the settings folder (`~/Library/Application Support/WritingApp` on macOS, `%APPDATA%\WritingApp` on Windows, `~/.config/WritingApp` on Linux). | `settings.json`, `sheet-cache`, `journal`, `themes` and `export-styles` live there, and `errors.log` once something fails. |
+| 18.8 | Open the settings folder (`~/Library/Application Support/InkWright` on macOS, `%APPDATA%\InkWright` on Windows, `~/.config/InkWright` on Linux). | `settings.json`, `sheet-cache`, `journal`, `themes` and `export-styles` live there, and `errors.log` once something fails. |
 | 18.9 | Replace the app with a newer build over the old one. | Settings, recent libraries and the open library survive the update. |
 | 18.10 | Windows and Linux only: menu accelerators use Ctrl (not ⌘); the menu bar and window frame look right; tabs, drag-out, Save and Export work; a group named `Act I: Why?` is handled. | As on macOS. Note any toast or dialog that still says ⌘ on these platforms. |
 | 18.11 | Uninstall the app. | Your libraries are untouched. |

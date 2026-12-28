@@ -1,9 +1,9 @@
 {
-  "name": "@writingapp/desktop",
-  "productName": "WritingApp",
+  "name": "@inkwright/desktop",
+  "productName": "InkWright",
   "version": "0.0.0",
   "private": true,
-  "description": "WritingApp desktop app",
+  "description": "InkWright desktop app",
   "license": "AGPL-3.0-only",
   "homepage": "https://github.com/mirelesde/WritingApp",
   "author": "David Mireles",
@@ -29,7 +29,7 @@
     "@codemirror/search": "^6.7.2",
     "@electron-toolkit/preload": "^3.0.2",
     "@electron-toolkit/utils": "^4.0.0",
-    "@writingapp/core": "*",
+    "@inkwright/core": "*",
     "pdf-lib": "^1.17.1"
   },
   "devDependencies": {

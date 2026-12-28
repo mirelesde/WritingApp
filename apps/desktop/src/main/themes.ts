@@ -1,7 +1,7 @@
 import { app, ipcMain, shell } from 'electron'
 import { promises as fs } from 'fs'
 import { join } from 'path'
-import { parseColorTheme, type ColorTheme } from '@writingapp/core'
+import { parseColorTheme, type ColorTheme } from '@inkwright/core'
 
 const folder = (): string => join(app.getPath('userData'), 'themes')
 

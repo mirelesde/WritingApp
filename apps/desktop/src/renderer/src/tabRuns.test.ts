@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { GroupNode } from '@writingapp/core'
+import type { GroupNode } from '@inkwright/core'
 import { runInOwnGroup, sheetName, tabHasChanges } from './tabRuns'
 
 const s = (path: string, glued = false): unknown => ({ kind: 'sheet', path, name: path, glued })

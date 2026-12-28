@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { GroupNode, SheetNode } from '@writingapp/core'
+import type { GroupNode, SheetNode } from '@inkwright/core'
 import { DragDrop, type DragHost } from './dragDrop.svelte'
 
 const sheet = (path: string): SheetNode => ({ kind: 'sheet', path, name: path.split('/').pop()! }) as SheetNode

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Backlink, Heading } from '@writingapp/core'
+  import type { Backlink, Heading } from '@inkwright/core'
 
   export interface Entry extends Heading {
     /** The sheet the heading is in. */

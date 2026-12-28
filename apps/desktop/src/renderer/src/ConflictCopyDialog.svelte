@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { textStats } from '@writingapp/core'
+  import { textStats } from '@inkwright/core'
   import DiffView from './DiffView.svelte'
 
   interface Props {

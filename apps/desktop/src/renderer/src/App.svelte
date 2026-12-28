@@ -9,7 +9,7 @@
     type ColorTheme,
     allSheets as librarySheets,
     AUTOSAVE_DELAY_MS,
-  } from '@writingapp/core'
+  } from '@inkwright/core'
   import type { LibraryInfo, MenuCommand } from '../../preload/api'
   import { applyView } from './view'
   import { ViewState } from './viewState.svelte'

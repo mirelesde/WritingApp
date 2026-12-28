@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { textStats } from '@writingapp/core'
+  import { textStats } from '@inkwright/core'
 
   interface Props {
     /** Everything in the open run, as it is being edited. */

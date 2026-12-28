@@ -1,4 +1,4 @@
-import { editorFontStack, isHexColour, textOn, UI_FONT_SIZE, UI_FONT_FAMILIES, THEME_COLORS, type ColorTheme, type ViewSettings } from '@writingapp/core'
+import { editorFontStack, isHexColour, textOn, UI_FONT_SIZE, UI_FONT_FAMILIES, THEME_COLORS, type ColorTheme, type ViewSettings } from '@inkwright/core'
 
 const COLUMN_WIDTH = {
   compact: '30rem',

@@ -1,4 +1,4 @@
-import type { GroupNode } from '@writingapp/core'
+import type { GroupNode } from '@inkwright/core'
 import { findGroup } from './listing'
 import { runOf } from './organise'
 

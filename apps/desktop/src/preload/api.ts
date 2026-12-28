@@ -1,4 +1,4 @@
-import type { ColorTheme, ExportStyleDef, GroupNode, SearchHit, SearchOptions, ViewSettings } from '@writingapp/core'
+import type { ColorTheme, ExportStyleDef, GroupNode, SearchHit, SearchOptions, ViewSettings } from '@inkwright/core'
 
 /** A loaded library: where it lives and its tree. */
 export interface LibraryInfo {

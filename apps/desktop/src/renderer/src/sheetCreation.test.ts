@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { GroupNode, SheetNode } from '@writingapp/core'
+import type { GroupNode, SheetNode } from '@inkwright/core'
 import type { OpResult } from '../../preload/api'
 import { SelectionState } from './selectionState.svelte'
 import { SheetCreation, type CreationHost } from './sheetCreation.svelte'

@@ -13,7 +13,7 @@ import {
   footnoteJump,
   removeFootnoteChanges,
   setFootnoteChange
-} from '@writingapp/core'
+} from '@inkwright/core'
 
 /*
  * Footnotes in the editor: each `[^id]` reference is drawn as a small chip,

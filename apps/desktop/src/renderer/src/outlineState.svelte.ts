@@ -1,4 +1,4 @@
-import { backlinksTo, extractHeadings } from '@writingapp/core'
+import { backlinksTo, extractHeadings } from '@inkwright/core'
 import type { LibraryInfo } from '../../preload/api'
 import type { Entry } from './Outline.svelte'
 

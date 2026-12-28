@@ -5,7 +5,7 @@
 
 <main class="empty">
   {#if !loading}
-    <h1>WritingApp</h1>
+    <h1>InkWright</h1>
     <p>
       Choose a folder to use as your library. Its folders become groups, and its
       Markdown files become sheets.

@@ -10,8 +10,8 @@ const put = (file: string, text: string): void => {
   writeFileSync(join(appData, file), text)
 }
 const read = (file: string): string => readFileSync(join(appData, file), 'utf8')
-const migrate = (folder = 'WritingApp'): void =>
-  migrateUserData(appData, join(appData, folder), 'WritingApp')
+const migrate = (folder = 'InkWright'): void =>
+  migrateUserData(appData, join(appData, folder), 'InkWright')
 
 beforeEach(() => (appData = mkdtempSync(join(tmpdir(), 'wa-migrate-'))))
 afterEach(() => rmSync(appData, { recursive: true, force: true }))
@@ -21,21 +21,32 @@ describe('migrateUserData', () => {
     put('@writingapp/desktop/settings.json', 'old')
     put('@writingapp/desktop/themes/a.json', 'theme')
     migrate()
-    expect(read('WritingApp/settings.json')).toBe('old')
-    expect(read('WritingApp/themes/a.json')).toBe('theme')
+    expect(read('InkWright/settings.json')).toBe('old')
+    expect(read('InkWright/themes/a.json')).toBe('theme')
     expect(read('@writingapp/desktop/settings.json')).toBe('old')
   })
 
   it('never overwrites settings already in the new folder', () => {
     put('@writingapp/desktop/settings.json', 'old')
-    put('WritingApp/settings.json', 'new')
+    put('InkWright/settings.json', 'new')
     migrate()
-    expect(read('WritingApp/settings.json')).toBe('new')
+    expect(read('InkWright/settings.json')).toBe('new')
   })
 
   it('leaves a folder chosen on the command line alone', () => {
     put('@writingapp/desktop/settings.json', 'old')
     migrate('elsewhere')
     expect(() => read('elsewhere/settings.json')).toThrow()
+  })
+
+  it('takes over from WritingApp, without what belongs to the running copy', () => {
+    put('WritingApp/settings.json', 'newer')
+    put('@writingapp/desktop/settings.json', 'older')
+    put('WritingApp/SingletonLock', 'lock')
+    put('WritingApp/journal/a.json', 'unsaved')
+    migrate()
+    expect(read('InkWright/settings.json')).toBe('newer')
+    expect(() => read('InkWright/SingletonLock')).toThrow()
+    expect(() => read('InkWright/journal/a.json')).toThrow()
   })
 })

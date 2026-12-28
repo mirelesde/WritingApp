@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { rankSheets, type QuickOpenItem } from '@writingapp/core'
+  import { rankSheets, type QuickOpenItem } from '@inkwright/core'
 
   let {
     items,

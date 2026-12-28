@@ -51,7 +51,7 @@ import {
   type SheetCache,
   type SheetChange,
   type UndoAction
-} from '@writingapp/core'
+} from '@inkwright/core'
 import type { LibraryInfo, OpResult } from '../preload/api'
 import type { ExportPreview } from '../preload/api'
 

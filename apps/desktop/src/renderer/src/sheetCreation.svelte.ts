@@ -1,4 +1,4 @@
-import type { GroupNode } from '@writingapp/core'
+import type { GroupNode } from '@inkwright/core'
 import type { Api, OpResult } from '../../preload/api'
 import type { SelectionState } from './selectionState.svelte'
 

@@ -9,7 +9,7 @@ import {
   styleFileName,
   styleFileText,
   type ExportStyleDef
-} from '@writingapp/core'
+} from '@inkwright/core'
 
 const folder = (): string => join(app.getPath('userData'), 'export-styles')
 const USER_PREFIX = 'user:'

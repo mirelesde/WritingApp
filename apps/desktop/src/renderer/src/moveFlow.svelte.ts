@@ -1,4 +1,4 @@
-import type { GroupNode } from '@writingapp/core'
+import type { GroupNode } from '@inkwright/core'
 import type { OpResult } from '../../preload/api'
 import { moveTargets, type MoveTarget } from './organise'
 

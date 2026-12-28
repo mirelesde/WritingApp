@@ -15,7 +15,7 @@ import {
   setAlign,
   type Align,
   type Table
-} from '@writingapp/core'
+} from '@inkwright/core'
 
 /** What a table's DOM remembers between updates. */
 interface Live {

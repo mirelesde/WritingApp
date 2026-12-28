@@ -1,4 +1,4 @@
-import type { GroupNode } from '@writingapp/core'
+import type { GroupNode } from '@inkwright/core'
 import { sheetsKey, tabKey, treeKey, windowKey } from './keyActions'
 import { visibleGroups } from './organise'
 

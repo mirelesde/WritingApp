@@ -1,7 +1,7 @@
 import { EditorState, StateField, type Extension, type Range } from '@codemirror/state'
 import { Decoration, EditorView, WidgetType, type DecorationSet } from '@codemirror/view'
 import { getSearchQuery, searchPanelOpen, setSearchQuery } from '@codemirror/search'
-import { findMath, mathToHtml } from '@writingapp/core'
+import { findMath, mathToHtml } from '@inkwright/core'
 
 class MathWidget extends WidgetType {
   constructor(

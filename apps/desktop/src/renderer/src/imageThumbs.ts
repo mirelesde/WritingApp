@@ -1,6 +1,6 @@
 import { EditorState, RangeSet, StateEffect, StateField, type Range, type Text } from '@codemirror/state'
 import { Decoration, EditorView, WidgetType, type DecorationSet } from '@codemirror/view'
-import { assetNameFromUrl, droppedImageLink, findImages } from '@writingapp/core'
+import { assetNameFromUrl, droppedImageLink, findImages } from '@inkwright/core'
 
 /**
  * A picture from the library's assets folder is drawn inline as a small fixed

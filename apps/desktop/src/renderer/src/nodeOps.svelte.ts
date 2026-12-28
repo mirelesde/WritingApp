@@ -1,4 +1,4 @@
-import { groupLabel, type GroupNode } from '@writingapp/core'
+import { groupLabel, type GroupNode } from '@inkwright/core'
 import type { Api, LibraryInfo, OpResult } from '../../preload/api'
 import { findGroup, sheetExists } from './listing'
 import { remapPath } from './organise'

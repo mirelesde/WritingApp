@@ -1,4 +1,4 @@
-import type { SheetCache, SheetCacheEntry } from '@writingapp/core'
+import type { SheetCache, SheetCacheEntry } from '@inkwright/core'
 
 // Raise this whenever titles, previews or other cached values are worked out differently,
 // or a saved cache keeps showing the old ones.

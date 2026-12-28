@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { ConflictPair } from '@writingapp/core'
+import type { ConflictPair } from '@inkwright/core'
 import { ConflictFlow } from './conflictFlow.svelte'
 
 const pair = (n: string): ConflictPair => ({

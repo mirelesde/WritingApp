@@ -9,7 +9,7 @@ import {
   type Font,
   type Theme,
   type ViewSettings
-} from '@writingapp/core'
+} from '@inkwright/core'
 import { appSettings } from './library'
 import { listThemes } from './themes'
 

@@ -1,5 +1,5 @@
 ---
-name: WritingApp
+name: InkWright
 description: A quiet, OS-neutral writing desk of three gray panes, where the page is the only thing asking for attention.
 colors:
   accent: "#6b7280"
@@ -165,7 +165,7 @@ components:
     rounded: "{rounded.lg}"
 ---
 
-# Design System: WritingApp
+# Design System: InkWright
 
 ## Overview
 

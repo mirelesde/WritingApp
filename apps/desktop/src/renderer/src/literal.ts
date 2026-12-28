@@ -1,6 +1,6 @@
 import { syntaxTree } from '@codemirror/language'
 import type { EditorState } from '@codemirror/state'
-import { findMath } from '@writingapp/core'
+import { findMath } from '@inkwright/core'
 
 /** True when `pos` is inside a code block or a `$$` formula, where text is taken as typed. */
 export function inLiteral(state: EditorState, pos: number): boolean {

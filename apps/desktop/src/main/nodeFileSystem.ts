@@ -1,6 +1,6 @@
 import { constants, promises as nodeFs } from 'node:fs'
 import { dirname, basename, join } from 'node:path'
-import type { DirEntry, FileSystem } from '@writingapp/core'
+import type { DirEntry, FileSystem } from '@inkwright/core'
 
 /**
  * The Node implementation of the core's FileSystem. Electron's

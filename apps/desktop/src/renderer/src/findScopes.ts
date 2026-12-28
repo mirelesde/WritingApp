@@ -1,4 +1,4 @@
-import { groupLabel, type GroupNode } from '@writingapp/core'
+import { groupLabel, type GroupNode } from '@inkwright/core'
 import type { FindScope } from './FindBar.svelte'
 import { findGroup } from './listing'
 

@@ -32,7 +32,7 @@
 
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte'
-  import { findMatches, type SearchOptions, type TextMatch } from '@writingapp/core'
+  import { findMatches, type SearchOptions, type TextMatch } from '@inkwright/core'
   import { errorMessage } from './organise'
   import Select from './Select.svelte'
 

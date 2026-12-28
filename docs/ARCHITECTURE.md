@@ -1,4 +1,4 @@
-# WritingApp — architecture and design
+# InkWright — architecture and design
 
 Working title. A free, open-source writing app in the spirit of Ulysses: a library of ordered sheets, fast keyboard-driven organisation, and clean export. Cross-platform on desktop first, iPad and iPhone later.
 
@@ -10,7 +10,7 @@ Companion docs: [ROADMAP.md](ROADMAP.md) (what is next), [CHANGELOG.md](CHANGELO
 
 ```
 package.json            npm workspace root; scripts delegate to the packages
-packages/core/          @writingapp/core — library model, operations, export
+packages/core/          @inkwright/core — library model, operations, export
   src/filesystem.ts     the FileSystem interface (the core's only door to disk)
   src/sheet.ts          sheetTitle(), sheetPreview(); tests sit next to sources as *.test.ts
   src/sidecar.ts        parse and reconcile .writingapp.json with the folder
@@ -19,7 +19,7 @@ packages/core/          @writingapp/core — library model, operations, export
   src/operations.ts     create, rename, delete, move, reorder
   src/path.ts           path helpers
   src/testing/          MemoryFileSystem, for tests
-apps/desktop/           @writingapp/desktop — Electron + Svelte 5
+apps/desktop/           @inkwright/desktop — Electron + Svelte 5
   src/main/             Electron main process (Node side);
                         nodeFileSystem.ts is the disk implementation,
                         library.ts the IPC handlers, settings.ts the
@@ -61,7 +61,7 @@ test, not into `App.svelte`.
 | `npm test` | Unit tests for every package (Vitest) |
 | `npm run typecheck` | Type-check both packages |
 | `npm run build` | Type-check, then production build into `apps/desktop/out` |
-| `npm run e2e -w @writingapp/desktop` | End-to-end checks of the built app (run `npm run build` first; opens real windows, so it needs a display) |
+| `npm run e2e -w @inkwright/desktop` | End-to-end checks of the built app (run `npm run build` first; opens real windows, so it needs a display) |
 
 Requires Node.js 24 or newer.
 
@@ -82,7 +82,7 @@ Requires Node.js 24 or newer.
 - **Electron is pinned to an exact version** in `apps/desktop/package.json`.
   The packaging tool's post-install step fails on a version range inside a
   workspace. Keep it exact when upgrading.
-- **`@writingapp/core` ships TypeScript source, not a build.**
+- **`@inkwright/core` ships TypeScript source, not a build.**
   `electron.vite.config.ts` excludes it from dependency externalisation so
   the main and preload bundles compile it in. Any future workspace package
   used by the main process needs the same entry.

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import type { GroupNode } from '@writingapp/core'
+import type { GroupNode } from '@inkwright/core'
 import { GroupNav } from './groupNav.svelte'
 
 const group = (path: string, ...children: GroupNode[]): GroupNode => ({

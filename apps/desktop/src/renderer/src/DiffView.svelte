@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { changeCount, diffHunks, diffWords, mergeHunks } from '@writingapp/core'
+  import { changeCount, diffHunks, diffWords, mergeHunks } from '@inkwright/core'
 
   interface Props {
     /** The left-hand text and its heading. */

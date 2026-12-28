@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { GroupNode } from '@writingapp/core'
+import type { GroupNode } from '@inkwright/core'
 import {
   commonParent,
   dropZone,

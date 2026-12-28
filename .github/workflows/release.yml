@@ -39,7 +39,7 @@ jobs:
       - run: npm test
       - name: Use the tag as the app version
         shell: bash
-        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version -w @writingapp/desktop
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version -w @inkwright/desktop
       - name: Build installers
         shell: bash
         working-directory: apps/desktop

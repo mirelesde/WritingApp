@@ -1,6 +1,6 @@
 import { RangeSetBuilder, type ChangeSpec } from '@codemirror/state'
 import { Decoration, EditorView, ViewPlugin, WidgetType, type DecorationSet, type ViewUpdate } from '@codemirror/view'
-import { findMarkers } from '@writingapp/core'
+import { findMarkers } from '@inkwright/core'
 
 class ContentsWidget extends WidgetType {
   eq(): boolean {

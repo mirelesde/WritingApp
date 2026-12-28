@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { GroupNode } from '@writingapp/core'
+import type { GroupNode } from '@inkwright/core'
 import { KeyboardFlow, type KeyboardHost } from './keyboardFlow'
 
 const group = (path: string, children: GroupNode[] = []): GroupNode =>

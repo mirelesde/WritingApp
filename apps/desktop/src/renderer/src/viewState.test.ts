@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { DEFAULT_VIEW } from '@writingapp/core'
+import { DEFAULT_VIEW } from '@inkwright/core'
 import { ViewState } from './viewState.svelte'
 
 let sent: unknown[]

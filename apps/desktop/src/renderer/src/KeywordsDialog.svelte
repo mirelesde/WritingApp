@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cleanKeywords, normalizeKeyword } from '@writingapp/core'
+  import { cleanKeywords, normalizeKeyword } from '@inkwright/core'
 
   interface Props {
     /** The sheets being edited, with the keywords each has now. */

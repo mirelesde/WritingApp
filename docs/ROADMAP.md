@@ -1,4 +1,4 @@
-# WritingApp — roadmap
+# InkWright — roadmap
 
 This is the register of everything that is not finished: things only the owner can do, things to check live, gaps in what exists, features not built, and ideas parked on purpose. Item numbers (for example "item 57") point into [CHANGELOG.md](CHANGELOG.md), where each feature's full notes live. Nothing here is a promise; the owner picks the order.
 
@@ -208,7 +208,7 @@ The target is an OS X-inspired look that is the same on every OS, with the main 
 - **First-run setup.** Whether it is a dialog or a full page, whether it also covers the look (font, size, width, accent), and whether a fourth preset for people who want tabs with autosave is worth naming.
 - **"Join".** Confirm whether this means something different from merge.
 - **Images.** Resolved: one shared `.assets/` folder per library (alternative A, next to each sheet, was tried and dropped; the browsable "stash" picker was not chosen). Open: whether to offer web-picture auto-load and thumbnails for `http:`.
-- **Name.** "WritingApp" is a placeholder; the sidecar filename depends on it.
+- **Name.** "InkWright" is a placeholder; the sidecar filename depends on it.
 - **Library title as a drop target:** add it or not (parked).
 - **Preferences as its own window, and tab orientation:** undecided.
 - **Release:** whether to ship an unsigned first release; whether to add auto-update.

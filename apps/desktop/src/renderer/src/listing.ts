@@ -6,7 +6,7 @@ import {
   type GroupNode,
   type SheetNode,
   type SheetSort
-} from '@writingapp/core'
+} from '@inkwright/core'
 
 /** A group's own sheets, under the name of the group (relative to the one the list is for). */
 export interface Section {

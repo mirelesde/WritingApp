@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { DEFAULT_VIEW } from '@writingapp/core'
+import { DEFAULT_VIEW } from '@inkwright/core'
 import { buildPaletteCommands, isTemplateCommand, type PaletteInput } from './paletteCommands'
 import type { PaletteCommand } from './palette'
 

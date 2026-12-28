@@ -1,4 +1,4 @@
-import type { ViewSettings } from '@writingapp/core'
+import type { ViewSettings } from '@inkwright/core'
 
 /** How long the hidden sidebar stays peeking after the pointer leaves it. */
 const PEEK_DELAY = 250

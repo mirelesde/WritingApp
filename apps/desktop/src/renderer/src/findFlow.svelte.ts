@@ -1,4 +1,4 @@
-import type { SearchOptions } from '@writingapp/core'
+import type { SearchOptions } from '@inkwright/core'
 import type { Api, OpResult } from '../../preload/api'
 import type Editor from './Editor.svelte'
 import type { FindHost, FindScope } from './FindBar.svelte'

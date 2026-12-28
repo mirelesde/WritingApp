@@ -1085,3 +1085,7 @@ the items marked done above.
 ## Comments the Ulysses way
 
 Comments are now `++inline++` and `%%` at the start of a line, replacing `<!-- -->` as what Cmd/Ctrl+/ writes. HTML comments are still hidden from exports and counts, so earlier sheets and imported Markdown behave as before. Inline marks must hug their text and not touch a word outside, so `C++` stays text; code is never a comment. Note that `++` and `%%` are not comments to other Markdown programs, which will show them.
+
+## Renamed to InkWright
+
+The app, its packages and its app id are now InkWright. On first start it copies WritingApp's settings and themes to its own folder and leaves the old ones, so an installed WritingApp keeps working beside it. Libraries are unchanged: the sidecar is still `.writingapp.json`, so both read the same order, colours and glue. A few internal keys keep the old name for the same reason.

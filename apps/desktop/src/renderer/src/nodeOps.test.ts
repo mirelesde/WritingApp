@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { GroupNode, SheetNode } from '@writingapp/core'
+import type { GroupNode, SheetNode } from '@inkwright/core'
 import type { LibraryInfo, OpResult } from '../../preload/api'
 import { GroupNav } from './groupNav.svelte'
 import { NodeOps, type NodeHost } from './nodeOps.svelte'

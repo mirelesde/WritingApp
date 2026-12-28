@@ -1,4 +1,4 @@
-import { fuzzyScore } from '@writingapp/core'
+import { fuzzyScore } from '@inkwright/core'
 
 export interface PaletteCommand {
   id: string

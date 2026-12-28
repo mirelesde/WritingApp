@@ -1,4 +1,4 @@
-import { extractHeadings } from '@writingapp/core'
+import { extractHeadings } from '@inkwright/core'
 import { EditorSelection, type EditorState } from '@codemirror/state'
 import { EditorView, type Command } from '@codemirror/view'
 

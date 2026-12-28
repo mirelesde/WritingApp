@@ -503,7 +503,7 @@ app.whenReady().then(async () => {
   Menu.setApplicationMenu(buildMenu())
 
   // Set app user model id for windows
-  electronApp.setAppUserModelId('com.writingapp.desktop')
+  electronApp.setAppUserModelId('com.inkwright.desktop')
 
   // Default open or close DevTools by F12 in development
   // and ignore CommandOrControl + R in production.

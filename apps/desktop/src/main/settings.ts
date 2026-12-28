@@ -1,7 +1,7 @@
 import { writeFileAtomic } from './atomicWrite'
 import { promises as fs } from 'node:fs'
 import { dirname } from 'node:path'
-import { parseViewSettings, type ViewSettings } from '@writingapp/core'
+import { parseViewSettings, type ViewSettings } from '@inkwright/core'
 
 export interface Settings {
   /** The library folder to reopen at launch. */

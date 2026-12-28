@@ -1,5 +1,5 @@
 import type { MarkdownConfig } from '@lezer/markdown'
-import { INLINE_COMMENT } from '@writingapp/core'
+import { INLINE_COMMENT } from '@inkwright/core'
 
 const AT_POSITION = new RegExp(INLINE_COMMENT, 'uy')
 

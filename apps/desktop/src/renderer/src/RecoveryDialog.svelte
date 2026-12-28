@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { textStats } from '@writingapp/core'
+  import { textStats } from '@inkwright/core'
 
   interface Props {
     /** The sheet's file name, for the heading. */

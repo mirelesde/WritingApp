@@ -1,8 +1,8 @@
 <script lang="ts">
   import Select from './Select.svelte'
   import { onMount } from 'svelte'
-  import { applyExportStyle, CHAPTER_NUMBER_CSS, embeddedGrowth, FOLDER_SUGGESTION_GROWTH, withTitlePage } from '@writingapp/core'
-  import type { ExportStyleDef } from '@writingapp/core'
+  import { applyExportStyle, CHAPTER_NUMBER_CSS, embeddedGrowth, FOLDER_SUGGESTION_GROWTH, withTitlePage } from '@inkwright/core'
+  import type { ExportStyleDef } from '@inkwright/core'
   import type { EpubDialogOptions, PdfOptions, TitlePage } from '../../preload/api'
   import { errorMessage } from './organise'
 

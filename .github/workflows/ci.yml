@@ -22,10 +22,10 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - run: npm run lint -w @writingapp/desktop
+      - run: npm run lint -w @inkwright/desktop
       # End-to-end checks of the built app. Linux has no display, so it gets a virtual one.
-      - run: npm run build -w @writingapp/desktop
-      - run: xvfb-run -a npm run e2e -w @writingapp/desktop
+      - run: npm run build -w @inkwright/desktop
+      - run: xvfb-run -a npm run e2e -w @inkwright/desktop
         if: runner.os == 'Linux'
-      - run: npm run e2e -w @writingapp/desktop
+      - run: npm run e2e -w @inkwright/desktop
         if: runner.os != 'Linux'

@@ -7,7 +7,7 @@ import {
   type GroupNode,
   type SheetNode,
   type SheetSort
-} from '@writingapp/core'
+} from '@inkwright/core'
 import type { LibraryInfo } from '../../preload/api'
 import { buildSections, filterSections, gluedFollowers, whereIs } from './listing'
 

@@ -10,7 +10,7 @@ import {
   moveNode,
   type FileSystem,
   type GroupNode
-} from '@writingapp/core'
+} from '@inkwright/core'
 import { createNodeFileSystem } from './nodeFileSystem'
 
 let dir: string

@@ -1,4 +1,4 @@
-import type { ConflictPair } from '@writingapp/core'
+import type { ConflictPair } from '@inkwright/core'
 import type { Api } from '../../preload/api'
 
 type ConflictApi = Pick<Api, 'readSheet'>

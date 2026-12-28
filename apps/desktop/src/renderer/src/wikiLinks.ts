@@ -1,7 +1,7 @@
 import { autocompletion, type CompletionContext, type CompletionResult } from '@codemirror/autocomplete'
 import { RangeSetBuilder, StateEffect, StateField, type Extension } from '@codemirror/state'
 import { Decoration, EditorView, ViewPlugin, type DecorationSet, type ViewUpdate } from '@codemirror/view'
-import { findWikiLinks, titleKey } from '@writingapp/core'
+import { findWikiLinks, titleKey } from '@inkwright/core'
 
 /** What the editor needs to know about the library to draw and follow [[wiki links]]. */
 export interface WikiHost {

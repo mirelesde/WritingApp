@@ -1,5 +1,5 @@
 {
-  "name": "writingapp",
+  "name": "inkwright",
   "private": true,
   "license": "AGPL-3.0-only",
   "workspaces": [
@@ -7,8 +7,8 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run dev -w @writingapp/desktop",
-    "build": "npm run build -w @writingapp/desktop",
+    "dev": "npm run dev -w @inkwright/desktop",
+    "build": "npm run build -w @inkwright/desktop",
     "test": "npm test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"
   }

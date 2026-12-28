@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron'
-import type { ViewSettings } from '@writingapp/core'
+import type { ViewSettings } from '@inkwright/core'
 import type { Api, LibraryInfo, MenuCommand } from './api'
 
 const api: Api = {

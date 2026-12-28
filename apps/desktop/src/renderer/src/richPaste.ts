@@ -1,5 +1,5 @@
 import { EditorView } from '@codemirror/view'
-import { htmlToMarkdown, isRichPaste } from '@writingapp/core'
+import { htmlToMarkdown, isRichPaste } from '@inkwright/core'
 import { inLiteral } from './literal'
 
 /** Set by Cmd/Ctrl+Shift+V, which pastes the plain text as it is. */
