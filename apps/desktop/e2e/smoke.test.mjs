@@ -242,6 +242,22 @@ describe('the app', () => {
     await until(() => app.eval(`document.querySelector('[aria-label="Export preview"]') === null`), 'Export to close', 3000)
   })
 
+  for (const leave of ['Save style', 'Cancel']) {
+    it(`still closes Export with Escape after ${leave} in the style editor`, async () => {
+      await start()
+      await app.open('Alpha')
+      await app.menu('export-html')
+      const open = () => app.eval(`document.querySelector('[aria-label=Format]') !== null`)
+      await until(() => app.eval(`${app.button('Copy and edit…')} !== undefined`), 'the styles')
+      await app.click(app.button('Copy and edit…'))
+      await until(() => app.eval(`${app.button(leave)} !== undefined`), 'the style editor')
+      await app.click(app.button(leave))
+      await until(() => app.eval(`${app.button(leave)} === undefined`), 'the editor to close')
+      await app.key('Escape')
+      await until(async () => !(await open()), 'the dialog to close')
+    })
+  }
+
   it('imports text files chosen in the import dialog', async () => {
     await start()
     await app.stubDialogs()

@@ -149,6 +149,16 @@
     }
   })
 
+  // Leaving the style editor removes the button that had the focus, with the same result.
+  let wasEditing = false
+  $effect(() => {
+    if (editing) wasEditing = true
+    else if (wasEditing) {
+      wasEditing = false
+      if (document.activeElement === document.body) saveButton?.focus()
+    }
+  })
+
   // --- Styles ---------------------------------------------------------------
 
   const REMEMBER = 'writingapp.exportStyle'
