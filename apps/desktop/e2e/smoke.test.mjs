@@ -2,9 +2,9 @@
 // Run: npm run build && npm run e2e   (needs a display; on Linux CI use xvfb-run)
 import { afterEach, describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { rename, writeFile } from 'node:fs/promises'
+import { mkdtemp, rename, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { App, makeLibrary, readFile, readdir, rm, join, until, sleep } from './harness.mjs'
+import { App, makeLibrary, readFile, readdir, rm, join, until, sleep, existsSync } from './harness.mjs'
 const onWindows = process.platform === 'win32'
 
 const LIB = {
@@ -437,6 +437,27 @@ describe('maths', () => {
     await until(() => app.eval(`document.querySelector('.cm-math') !== null`), 'the drawn formula')
     await app.click(`document.querySelector('.cm-math')`)
     await until(() => app.eval(`document.querySelector('.cm-math') === null && document.querySelector('.cm-content').textContent.includes('$e^')`), 'the source', 3000)
+  })
+})
+
+describe('exported maths', () => {
+  it('has no scrollbar beside a block formula', async () => {
+    await start({ ...LIB, 'Novel/Half.md': '# Half\n\n$$\n\\frac{1}{2}\n$$\n' })
+    await app.open('Half')
+    const out = join(await mkdtemp(join(tmpdir(), 'wa-maths-')), 'half.html')
+    await exportAs('HTML', out)
+    await until(() => existsSync(out), 'the exported page')
+    const over = await app.eval(`(async () => {
+      const frame = document.createElement('iframe')
+      frame.style.cssText = 'position:fixed;width:800px;height:600px'
+      document.body.append(frame)
+      await new Promise((done) => { frame.onload = done; frame.srcdoc = ${JSON.stringify(await readFile(out, 'utf8'))} })
+      const block = frame.contentDocument.querySelector('.math-block')
+      const over = block.scrollHeight - block.clientHeight
+      frame.remove()
+      return over
+    })()`)
+    assert.equal(over, 0)
   })
 })
 

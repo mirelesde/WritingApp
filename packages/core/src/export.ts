@@ -160,7 +160,8 @@ h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 2em 0 .5em; font-family: sys
 h1 { font-size: 2rem; margin-top: 0; }
 p, ul, ol, blockquote, pre, table { margin: 0 0 1em; }
 blockquote { margin-left: 0; padding-left: 1em; border-left: 3px solid #8885; color: #666; }
-.math-block { margin: 0 0 1em; text-align: center; overflow-x: auto; }
+/* The padding keeps tall formulas inside the box, which would otherwise grow a scrollbar. */
+.math-block { margin: 0 0 1em; padding: .5em 0; text-align: center; overflow-x: auto; overflow-y: hidden; }
 mark { background: #ffe14d88; color: inherit; padding: 0 .1em; border-radius: 2px; }
 code { font: .9em ui-monospace, Menlo, Consolas, monospace; background: #8882; padding: .1em .3em; border-radius: 3px; }
 pre { background: #8882; padding: 1em; overflow-x: auto; border-radius: 4px; }
@@ -176,6 +177,7 @@ hr.break::after { content: '* * *'; letter-spacing: .5em; color: #888; }
   h1, h2, h3, h4, h5, h6 { break-after: avoid; }
   pre, blockquote, table, img { break-inside: avoid; }
   p { orphans: 3; widows: 3; }
+  .math-block { overflow: visible; }
 }
 `
 
