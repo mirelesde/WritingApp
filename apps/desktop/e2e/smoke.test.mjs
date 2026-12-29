@@ -266,6 +266,8 @@ describe('the app', () => {
       await app.menu('export-html')
       const open = () => app.eval(`document.querySelector('[aria-label=Format]') !== null`)
       await until(() => app.eval(`${app.button('Copy and edit…')} !== undefined`), 'the styles')
+      // On a small screen the button is below the fold of the settings column.
+      await app.eval(`${app.button('Copy and edit…')}.scrollIntoView({ block: 'center' })`)
       await app.click(app.button('Copy and edit…'))
       await until(() => app.eval(`${app.button(leave)} !== undefined`), 'the style editor')
       await app.click(app.button(leave))
