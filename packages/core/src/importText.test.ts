@@ -31,6 +31,11 @@ describe('rtfToMarkdown', () => {
     expect(rtfToMarkdown(doc('\\{a\\} 2*3 _x_\\par'))).toBe('{a} 2\\*3 \\_x\\_')
   })
 
+  it('numbers a list whose markers have no full stop, as TextEdit writes them', () => {
+    const rtf = doc('\\ls2 {\\listtext\t1\t}first\\par\\ls2 {\\listtext\t2\t}second\\par')
+    expect(rtfToMarkdownWithImages(rtf).markdown).toContain('1. first\n2. second')
+  })
+
   it('reads bullet and numbered lists', () => {
     const rtf = doc('{\\listtext\\f1 \\u8226\\tab}One\\par {\\listtext 1.\\tab}Two\\par')
     expect(rtfToMarkdown(rtf)).toContain('- One')

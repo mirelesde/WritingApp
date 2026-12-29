@@ -127,7 +127,8 @@ export function rtfToMarkdownWithImages(rtf: string): { markdown: string; images
     let line = render(runs).replace(/[ \t]+$/g, '')
     runs = []
     const bullet = /^[•·●○▪o\-–*]\s*$/.test(marker.trim()) && marker.trim() !== ''
-    const numbered = /^(\d+|[a-z])[.)]\s*$/i.exec(marker.trim())
+    // TextEdit writes a numbered list's markers bare: "1", "2".
+    const numbered = /^(\d+(?=[.)]?$)|[a-z](?=[.)]$))/i.exec(marker.trim())
     if (line.trim()) {
       // A line that would read as Markdown syntax when it is not a list item.
       if (!bullet && !numbered) line = line.replace(/^(\s*)([#>])/, '$1\\$2')
