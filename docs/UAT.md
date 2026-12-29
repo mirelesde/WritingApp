@@ -65,11 +65,26 @@ The steps the earlier runs left out, then section 18 again on a DMG built from `
 | 18.2 | Passed for Desktop, Documents and a mounted disk image. A real external drive was not tried. |
 | 18.3 to 18.9, 18.11 | Passed. For 18.11 the app was moved aside and put back. |
 
+A last read of the whole script found checks this run had not covered or had recorded too generously. They were then run:
+
+| Steps | Result |
+|---|---|
+| 13.1, 13.2 | Passed: every dialog in 13.1, Clean Up Images included, in light and dark. |
+| 13.25 | Passed for the cover: it is packed and marked as the cover. Not viewed in a reader. |
+| 17.4.17, 18.6 | Passed: the red underline shows. |
+| 18.8 | Passed: `themes`, `export-styles` and `errors.log` appear once used. |
+| 7.2 | Passed with the real Mac clipboard: an image, and a copied picture file. |
+
+Found and fixed: after saving or cancelling in the export style editor, Escape no longer closed Export. InkWright was rebuilt with the fix and the 34 end-to-end tests passed against it.
+
+The app was started from a terminal, so macOS folder permission prompts (18.2) were not exercised in this run.
+
 Still to do by hand:
 
 - 7.1: decide whether the raw text should show while the cursor is on a thumbnail (the script) or only when the picture is selected (the app).
 - 11.13, 11.14 (drag a tab off the window, and between windows).
 - 13.22 step 7 (update the contents page in Word).
+- 4.13: check that a `.rtfd` is not greyed out in the real Import picker.
 - 18.2 with a real external drive.
 - Windows and Linux (18.10, 9.6, 14).
 
@@ -368,7 +383,7 @@ Known gaps: maths appears as its TeX source; export styles do not apply to Word;
 | 13.11 | Right-click a misspelled word in the editor. | Up to five suggestions, Add to Dictionary, then Undo, Redo, Cut, Copy, Paste, Select All with shortcuts. |
 | 13.12 | Choose a suggestion, then Cut and Paste from that menu. | The word is replaced; cut and paste act on the editor's selection. Some words have no suggestions; "No Spelling Suggestions" shows then. |
 | 13.13 | Press Tab through a dialog's buttons. | A visible accent ring on the focused button; no ring around the dialog itself. |
-| 13.14 | Look at any section label (Preferences, Outline). | Sentence case, not spaced capitals; text is in Inter on every OS. |
+| 13.14 | Look at any section label (Preferences, Outline). | Sentence case, not spaced capitals; text is in Geist on every OS. |
 | 13.15 | Preferences > Accent colour > the last swatch. | A colour picker opens (the browser engine's own, not macOS's colour panel; kept on purpose). Choosing a colour sets the accent. |
 
 **Subgroup sections (13.16).**
@@ -890,6 +905,7 @@ Things the developer could not drive in the test harness. Tick each one on your 
 - [x] **Packaged build** (18): install, folders, pictures, exports, recovery, update, uninstall. Passed 2026-12-28 on `62996d6`. 18
 - [ ] **External drive**: open and save a library on a real one. 18.2
 - [ ] **Tabs between windows**: drag a tab off the window, and onto another window. 11.13, 11.14
+- [ ] **RTFD in the Import picker**: a `.rtfd` can be picked, not greyed out. 4.13
 - [ ] **Thumbnail raw text**: decide which behaviour is wanted. 7.1
 - [x] **First launch and Close Library**: with the settings folder moved aside the chooser shows; Close Library then a restart shows it again. 16.1
 - [x] **New preferences** (16.8): When the app starts, Confirm before moving to the trash, Word count, Hyphenate, Close brackets and quotes, Save delay. 16.8
