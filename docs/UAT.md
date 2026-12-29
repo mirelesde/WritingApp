@@ -81,7 +81,6 @@ The app was started from a terminal, so macOS folder permission prompts (18.2) w
 
 Still to do by hand:
 
-- 7.1: decide whether the raw text should show while the cursor is on a thumbnail (the script) or only when the picture is selected (the app).
 - 11.13, 11.14 (drag a tab off the window, and between windows).
 - 13.22 step 7 (update the contents page in Word).
 - 4.13: check that a `.rtfd` is not greyed out in the real Import picker.
@@ -268,7 +267,7 @@ Known gaps: exports leave code uncoloured; no KaTeX macros; no menu entry or sho
 
 | # | Steps | Expected |
 |---|-------|----------|
-| 7.1 | Insert > Image… (Cmd/Ctrl+Alt+I), pick one or more files. | A square thumbnail appears at the cursor for each; the raw `![name](.assets/name.png)` shows while the cursor is on it. |
+| 7.1 | Insert > Image… (Cmd/Ctrl+Alt+I), pick one or more files. | A square thumbnail appears at the cursor for each; the raw `![name](.assets/name.png)` shows while the cursor is on it (moved up to either side of it). A picture just inserted, or at the start of a sheet just opened, stays a thumbnail until the cursor moves. |
 | 7.1b | Click the picture button in the toolbar. | The same picker opens; chosen files insert at the cursor. The button is disabled with no sheet open. |
 | 7.2 | Paste a screenshot, then a picture file copied in the file manager. | Each saves into the library's hidden `.assets` folder and shows a thumbnail. |
 | 7.3 | Drop picture files on the editor. | Thumbnails land where dropped. |
@@ -906,7 +905,7 @@ Things the developer could not drive in the test harness. Tick each one on your 
 - [ ] **External drive**: open and save a library on a real one. 18.2
 - [ ] **Tabs between windows**: drag a tab off the window, and onto another window. 11.13, 11.14
 - [ ] **RTFD in the Import picker**: a `.rtfd` can be picked, not greyed out. 4.13
-- [ ] **Thumbnail raw text**: decide which behaviour is wanted. 7.1
+- [x] **Thumbnail raw text**: decided 2026-12-29: it shows while the cursor is on the picture, as the script says. Changed, with a test. 7.1
 - [x] **First launch and Close Library**: with the settings folder moved aside the chooser shows; Close Library then a restart shows it again. 16.1
 - [x] **New preferences** (16.8): When the app starts, Confirm before moving to the trash, Word count, Hyphenate, Close brackets and quotes, Save delay. 16.8
 - [x] **Reset all preferences** from the packaged app, including the question and Cancel. 16.4
