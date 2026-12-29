@@ -461,6 +461,29 @@ describe('exported maths', () => {
   })
 })
 
+describe('printed code', () => {
+  it('wraps a long line instead of cutting it off', async () => {
+    const long = 'const words = "' + 'abcdefghij '.repeat(20) + '"'
+    await start({ ...LIB, 'Novel/Code.md': `# Code\n\n\`\`\`js\n${long}\n\`\`\`\n` })
+    await app.open('Code')
+    const out = join(await mkdtemp(join(tmpdir(), 'wa-code-')), 'code.html')
+    await exportAs('HTML', out)
+    await until(() => existsSync(out), 'the exported page')
+    await app.send('Emulation.setEmulatedMedia', { media: 'print' })
+    const cut = await app.eval(`(async () => {
+      const frame = document.createElement('iframe')
+      frame.style.cssText = 'position:fixed;width:600px;height:600px'
+      document.body.append(frame)
+      await new Promise((done) => { frame.onload = done; frame.srcdoc = ${JSON.stringify(await readFile(out, 'utf8'))} })
+      const pre = frame.contentDocument.querySelector('pre')
+      const cut = pre.scrollWidth - pre.clientWidth
+      frame.remove()
+      return cut
+    })()`)
+    assert.equal(cut, 0)
+  })
+})
+
 describe('headings with hanging marks', () => {
   it('takes the cursor to the very start of the line, ahead of the marks', async () => {
     await start({ ...LIB, 'Novel/Head.md': '# Head\n\n## Section\n\nText.\n' })

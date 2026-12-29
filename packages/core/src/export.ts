@@ -178,6 +178,7 @@ hr.break::after { content: '* * *'; letter-spacing: .5em; color: #888; }
   pre, blockquote, table, img { break-inside: avoid; }
   p { orphans: 3; widows: 3; }
   .math-block { overflow: visible; }
+  pre { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 `
 
