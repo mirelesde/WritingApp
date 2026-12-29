@@ -84,6 +84,9 @@ export function toXhtml(html: string): string {
     .replace(/<math(?![^>]*xmlns)/g, '<math xmlns="http://www.w3.org/1998/Math/MathML"')
 }
 
+// The pictures' folder inside the book: a name no one's own links are likely to use.
+const PICTURES = 'book-pictures'
+
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
 
 function page(title: string, lang: string, body: string, extra = ''): string {
@@ -165,7 +168,7 @@ export async function exportEpub(
         const end = text.indexOf('\n', at)
         text = text.slice(0, at) + text.slice(end === -1 ? text.length : end + 1)
       }
-      const linked = linkImagesToFolder(text, 'images')
+      const linked = linkImagesToFolder(text, PICTURES)
       for (const name of linked.names) used.add(name)
       texts.push(linked.text)
     }
@@ -195,7 +198,7 @@ export async function exportEpub(
     const type = imageMime(name)
     const from = joinPath(joinPath(root.path, ASSETS_DIR), name)
     if (!type || !(await fs.exists(from))) continue
-    media.push({ id: `img-${media.length + 1}`, href: `images/${name}`, type, bytes: await fs.readBinary(from) })
+    media.push({ id: `img-${media.length + 1}`, href: `${PICTURES}/${name}`, type, bytes: await fs.readBinary(from) })
   }
 
   const cover = options.cover

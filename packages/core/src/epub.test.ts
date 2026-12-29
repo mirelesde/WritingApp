@@ -26,6 +26,14 @@ const build = async (options = {}) => {
 }
 
 describe('exportEpub', () => {
+  it('does not show a packed picture for a link to another folder with the same name', async () => {
+    const fs = setup()
+    await fs.writeText('/Lib/Book/c.md', '![elsewhere](images/p.png)\n')
+    const tree = await loadLibrary(fs, '/Lib')
+    const out = await exportEpub(fs, tree, ['/Lib/Book'], { identifier: 'urn:uuid:test', now: new Date('2026-01-02T03:04:05.678Z') })
+    expect(strFromU8(unzipSync(out.bytes)['OEBPS/chapter-3.xhtml']!)).not.toContain('<img')
+  })
+
   it('keeps the words of a picture it cannot pack, not a broken link', async () => {
     const fs = setup()
     await fs.writeText('/Lib/Book/c.md', '![a map](images/map.png) ![gone](.assets/none.png) ![far](https://example.com/x.png)\n')
@@ -57,7 +65,7 @@ describe('exportEpub', () => {
     expect(opf).toContain('<dc:language>es</dc:language>')
     expect(opf).toContain('dcterms:modified">2026-01-02T03:04:05Z<')
     expect(opf).toContain('properties="nav"')
-    expect(opf).toContain('href="images/p.png" media-type="image/png"')
+    expect(opf).toContain('href="book-pictures/p.png" media-type="image/png"')
     expect(opf).toContain('properties="mathml"')
   })
 
@@ -74,8 +82,8 @@ describe('exportEpub', () => {
   it('drops (cnt), points pictures into the book and embeds them', async () => {
     const { files } = await build()
     expect(strFromU8(files['OEBPS/chapter-1.xhtml']!)).not.toContain('(cnt)')
-    expect(strFromU8(files['OEBPS/chapter-2.xhtml']!)).toContain('src="images/p.png"')
-    expect(files['OEBPS/images/p.png']).toBeDefined()
+    expect(strFromU8(files['OEBPS/chapter-2.xhtml']!)).toContain('src="book-pictures/p.png"')
+    expect(files['OEBPS/book-pictures/p.png']).toBeDefined()
   })
 
   it('adds a cover and the export style', async () => {
