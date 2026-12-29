@@ -772,6 +772,8 @@ A partial run in the installed app on a throwaway library.
 
 **Follow-up, 2026-12-28:**
 
+- **By hand:** everyday writing works, the new icon shows, and the system menu items work (this closes the icon failure in 18.1). Still to do later: the Word contents page, an external drive (18.2), Windows and Linux (18.10).
+- **Misplaced spaces:** also not seen in daily writing. It only ever appeared under automated typing; no action unless it shows up by hand.
 - **Escape after a cancelled save:** fixed (the disabled Export button had dropped the focus), with an end-to-end test. Passed by hand in the installed app.
 - **Misplaced spaces in long sheets:** not reproduced. Real key events at about 80 characters a second into a 41,000-word sheet saved the text intact. The test harness does not go through macOS's own text input, so watch for it when typing by hand.
 - **Cmd+=:** now bound beside Cmd+Shift+= (View ▸ Larger Text). By hand on a Spanish keyboard, Cmd+Shift+0 (how = is typed there) did nothing. Cmd with the + key (its own key on that layout) enlarges and Cmd+- shrinks: passed.
@@ -784,7 +786,7 @@ The dev build runs from the source folder; an installed app runs inside its own 
 
 | Step | Result |
 |---|---|
-| 18.1 | **Failed.** Opens with no Gatekeeper warning (built locally, so never quarantined). The About box name is right, but the icon is Electron's default, and the menus said "@writingapp/desktop". The name is now fixed (checked on a rebuilt app: "About WritingApp", "Quit WritingApp", existing settings carried over to the new folder); the icon is still Electron's. |
+| 18.1 | **Passed on 2026-12-28** (first failed: Opens with no Gatekeeper warning (built locally, so never quarantined). The About box name is right, but the icon is Electron's default, and the menus said "@writingapp/desktop". The name is now fixed (checked on a rebuilt app: "About WritingApp", "Quit WritingApp", existing settings carried over to the new folder); the icon was still Electron's). |
 | 18.2 | Passed for Desktop and Documents (both iCloud-synced). External drive not run. |
 | 18.3 | Passed: insert, paste, and pictures in the PDF, Word, EPUB, HTML and Markdown exports. |
 | 18.4 | Passed, saving by hand (26 December). PDF text, pictures and page numbers right; Word opens (view only, no licence); HTML renders; Markdown and EPUB checked by their contents. The EPUB was not opened in a reader or validator. HTML and Markdown put pictures in a `-images` folder beside the file. |
@@ -819,7 +821,7 @@ Things the developer could not drive in the test harness. Tick each one on your 
 - [x] **Autosave off / "When I switch or close"**: the toolbar says "Unsaved" while typing and "Saved" after switching sheets. 13.37
 - [x] **Preferences tabs**: clicking, ←/→ keys, and the last tab being remembered after reopening. 13.38
 - [x] **A failing save from the prompt** (read-only folder, then Save) keeps the tab or window open with the message. 13.39 step 10
-- [ ] **Dragging a tab**: one with a dot cannot leave its window; one without can. 13.39 step 11
+- [x] **Dragging a tab**: one with a dot cannot leave its window; one without can. 13.39 step 11 Passed 2026-12-28.
 - [ ] **Windows and Linux**: launch the app itself (CI only runs the tests) and try tabs, Save, and a group name with `:` and `?`. 11, 13.39, 13.40
 - [ ] **Word**: open an exported .docx and update the contents page (right-click ▸ Update Field). 13.22
 - [x] **EPUB**: opened in Apple Books on 2026-12-28 (headings, formatting, footnotes, table, maths, code and picture right). That showed a link to another folder displaying the inserted picture of the same name, since fixed; typed HTML such as `<br>` shows as text, as intended. The validator (epubcheck 5.4.0) passed on 2026-12-28, on a book with pictures, footnotes, a table, maths, code, accents and repeated headings, after one fix: a picture that was not packed left a broken link. 13.25
@@ -827,9 +829,9 @@ Things the developer could not drive in the test harness. Tick each one on your 
 - [x] **Rename the group's folder in Finder**: the group then shows the folder name. 13.40 step 2
 - [x] **Sheet file rename**: first line `# Why: is it so?`, leave the sheet: file becomes `Why is it so.md`. 13.40 step 6
 - [x] **Export dialog layout**: open Export; the preview fills the left, the settings column scrolls if the window is short while Export stays at its foot, and nothing overflows. 13.27
-- [ ] **Stray marks on sheet cards**: in your own library, no `<!-->` or `**` shows in card previews. 13.31
-- [ ] **Native menus and dialogs**: click through Format, Insert and File menu items, the right-click menus, each save dialog and the Import and Insert Picture pickers; ⌘, opens Preferences; ⌘⇧V pastes plain; ⌘-click opens a link. Full list: ROADMAP section 1.
-- [ ] **Everyday paths** (17): browsing, creating, keyboard organising, writing basics, sheet operations, export, outside changes. 17
+- [x] **Stray marks on sheet cards**: in your own library, no `<!-->` or `**` shows in card previews. 13.31 Checked by hand 2026-12-28; stray marks removed.
+- [x] **Native menus and dialogs**: click through Format, Insert and File menu items, the right-click menus, each save dialog and the Import and Insert Picture pickers; ⌘, opens Preferences; ⌘⇧V pastes plain; ⌘-click opens a link. Full list: ROADMAP section 1. Done across the passes above, the system items by hand.
+- [x] **Everyday paths** (17): browsing, creating, keyboard organising, writing basics, sheet operations, export, outside changes. 17 Passed across the passes above; daily writing works (17.4.19).
 - [ ] **Packaged build** (18): install, folders, pictures, exports, recovery, update, uninstall. 18
 - [x] **First launch and Close Library**: with the settings folder moved aside the chooser shows; Close Library then a restart shows it again. 16.1
 - [x] **New preferences** (16.8): When the app starts, Confirm before moving to the trash, Word count, Hyphenate, Close brackets and quotes, Save delay. 16.8
