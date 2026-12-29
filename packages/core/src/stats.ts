@@ -14,13 +14,41 @@ export interface TextStats {
   minutes: number
 }
 
+// A list number, or a task box, at the start of a line, inside any quote marks.
+const LIST_MARKS = /^([\t ]*(?:>[\t ]*)*)(?:(?:\d{1,9}[.)]|[-*+])[\t ]+\[[ xX]\](?=\s|$)|\d{1,9}[.)](?=\s|$))/
+const LINK_DEFINITION = /^ {0,3}\[[^\]^]+\]:[\t ]+(?:<[^>]*>|\S+)(?:[\t ]+(?:"[^"]*"|'[^']*'|\([^)]*\)))?[\t ]*$/
+const FENCE = /^[\t ]*(?:>[\t ]*)*(`{3,}|~{3,})/
+
+/**
+ * Drops the Markdown that has letters or digits in it but is not prose: list numbers, task boxes,
+ * the language after a code fence and link definitions. Lines inside code are left as they are.
+ */
+function stripSyntax(text: string): string {
+  let fence = ''
+  return text
+    .split('\n')
+    .map((line) => {
+      const mark = FENCE.exec(line)?.[1]
+      if (fence) {
+        if (mark?.startsWith(fence) && line.trimEnd().endsWith(mark)) fence = ''
+        return line
+      }
+      if (mark) {
+        fence = mark
+        return ''
+      }
+      return LINK_DEFINITION.test(line) ? '' : line.replace(LIST_MARKS, '$1')
+    })
+    .join('\n')
+}
+
 /**
  * Counts what a writer would call words: runs of non-space characters that
  * contain a letter or a digit, so a lone `#`, `-`, `>` or `---` does not count.
  */
 export function countWords(text: string): number {
   let count = 0
-  for (const token of stripImages(stripFootnotes(stripComments(text))).split(/\s+/)) {
+  for (const token of stripSyntax(stripImages(stripFootnotes(stripComments(text)))).split(/\s+/)) {
     if (/[\p{L}\p{N}]/u.test(token)) count++
   }
   return count

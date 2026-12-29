@@ -17,6 +17,23 @@ describe('countWords', () => {
     expect(countWords('# Title\n\n- item\n\n> quote\n\n---')).toBe(3)
   })
 
+  it('does not count list numbers or task boxes', () => {
+    expect(countWords('1. one\n2) two\n  10. three\n> 3. four')).toBe(4)
+    expect(countWords('- [x] done\n- [ ] not\n1. [X] also')).toBe(3)
+  })
+
+  it('still counts numbers that are part of the writing', () => {
+    expect(countWords('In 1984. Then 2) more\n1984 was a year\n3.5 miles')).toBe(11)
+  })
+
+  it('does not count a code fence language or a link definition', () => {
+    expect(countWords('```js\nlet a\n```\n\n[ref]: https://example.com "A title"')).toBe(2)
+  })
+
+  it('counts the lines inside code as they are', () => {
+    expect(countWords('~~~\n1. x\n~~~\n1. y')).toBe(3)
+  })
+
   it('leaves commented-out text out', () => {
     expect(countWords('one <!-- two three --> four')).toBe(2)
     expect(textStats('a <!-- hidden -->').characters).toBe(2)
