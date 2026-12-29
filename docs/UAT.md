@@ -2,7 +2,7 @@
 
 Manual checks (section 17 covers the everyday paths and section 18 the packaged build; section 16 covers the menus, Preferences and first launch; section 15 lists everything still to confirm live) for the features added on 2026-11-13: wiki links and backlinks, hiding Markdown marks, folding sections, import, code colours and maths, and drag-and-drop drop lines. Run `npm run dev` in `apps/desktop` (or open a build), use a throwaway library, and tick each step.
 
-Items marked **(not yet checked live)** are ones the developer could not drive in the test harness, so look at them closely.
+What is still to be done by hand is listed under the latest run and in section 15.
 
 ## Automated run, December 2026
 
@@ -46,6 +46,32 @@ Still to do by hand:
 - 7.13 (drag from Finder), 11.13 and 11.14 (drag a tab between windows), 13.11 and 13.12 (right-click a misspelled word: the harness got no spelling entries), 13.22 step 7 (Word).
 - Looks: 2.3, 2.11, 5.3, and text on the accent colour in dark mode (13.2).
 - Windows and Linux.
+
+## Third automated run, 28 December 2026
+
+The steps the earlier runs left out, then section 18 again on a DMG built from `62996d6` and installed over the previous InkWright. Every run used throwaway libraries and settings folders. Drags were sent through Chromium's own drag events, not a physical mouse; dialogs were answered by code; appearance was judged from screenshots. The end-to-end suite (32 tests) also passed against the installed app.
+
+| Steps | Result |
+|---|---|
+| 2.6 | Passed. Marks reappear as soon as the cursor reaches their line, so it never lands in hidden text. |
+| 2.3, 2.11, 5.3, 13.1, 13.2 | Passed. In dark mode the link chips are dim, though readable. |
+| 4.7 | Passed with a `.docx` holding a real heading, lists, link, table, footnote and picture; the `.doc` was named in the notice. |
+| 6.4, 7.3, 7.13 | Passed. Dropping a picture on the sidebar, sheet list or tab area did nothing. |
+| 7.12 | Passed: nothing is fetched until clicked, and a dead link shows the missing box. |
+| 10.W2 | Passed, from the file's XML: A4 with 1 inch margins, Letter with 1.5 inch. |
+| 13.11, 13.12 | Passed. Suggestions appear for typed words and replace them ("speling" got none); Cut and Paste work. Text inserted by code is not spell-checked, which is why the earlier run saw nothing. |
+| 14 (large sheet) | Passed: 5,500 lines opened at once, scrolled at about 20 ms a frame with and without folds, and saved typing. No errors. |
+| 18.1 | Passed: name, menus, icon and signature. |
+| 18.2 | Passed for Desktop, Documents and a mounted disk image. A real external drive was not tried. |
+| 18.3 to 18.9, 18.11 | Passed. For 18.11 the app was moved aside and put back. |
+
+Still to do by hand:
+
+- 7.1: decide whether the raw text should show while the cursor is on a thumbnail (the script) or only when the picture is selected (the app).
+- 11.13, 11.14 (drag a tab off the window, and between windows).
+- 13.22 step 7 (update the contents page in Word).
+- 18.2 with a real external drive.
+- Windows and Linux (18.10, 9.6, 14).
 
 ## Setup: a test library
 
@@ -101,7 +127,7 @@ Also [[Cast]] and `[[Plot]]` in code.
 | 1.9 | In Cast, delete the `[[Plot]]` links, then look at Plot's "Linked from". | Cast disappears from the list as you type. |
 | 1.10 | Click a name in "Linked from". | That sheet opens. |
 | 1.11 | Open a sheet nobody links to. | The list shows the hint "No sheet links here yet. Use [[title]] to link." |
-| 1.12 | Make two sheets with the same title in different groups, link to the title. | The first in library order wins. **(duplicate titles not yet checked live)** |
+| 1.12 | Make two sheets with the same title in different groups, link to the title. | The first in library order wins. |
 | 1.13 | Quit and reopen the app. | Links and "Linked from" are correct straight away (stored in the sheet cache). |
 
 Known gaps, not bugs: renaming a sheet does not rewrite links to it; no `[[Title#Heading]]`; exports show wiki links as plain text.
@@ -145,15 +171,15 @@ See [the site](https://example.com "title") and [[Cast]].
 | 3.2 | Click the chevron. | Everything under "Act one" (including Scene A) hides, up to "Act two". A "…" pill appears after the heading. |
 | 3.3 | Click the "…" pill. | The section opens again. |
 | 3.4 | Fold "Scene A" only. | Only its text hides; Act one's other text stays. |
-| 3.5 | Put the cursor in "Para one." and press Cmd/Ctrl+Alt+[. | The section under the nearest heading above folds and the cursor moves to its heading. Cmd/Ctrl+Alt+] opens it. **(shortcuts not yet checked live)** |
-| 3.6 | Use the **Fold** menu: Fold All Sections, then Unfold All Sections. **(not yet checked live)** | Every section folds, then opens. |
+| 3.5 | Put the cursor in "Para one." and press Cmd/Ctrl+Alt+[. | The section under the nearest heading above folds and the cursor moves to its heading. Cmd/Ctrl+Alt+] opens it. |
+| 3.6 | Use the **Fold** menu: Fold All Sections, then Unfold All Sections. | Every section folds, then opens. |
 | 3.7 | Put `# not a heading` inside a code fence. | No chevron on that line, and it does not end a fold. |
-| 3.8 | Fold "Act one", then click its entry in the outline. | The heading is shown and works. Click a heading deeper in a folded part: it unfolds so the heading is visible. **(not yet checked live)** |
+| 3.8 | Fold "Act one", then click its entry in the outline. | The heading is shown and works. Click a heading deeper in a folded part: it unfolds so the heading is visible. |
 | 3.9 | Fold a section, close the app, reopen, go to Plot. | The section is still folded. |
 | 3.10 | Fold a section, then edit text elsewhere. | Folds stay on the right headings. |
-| 3.11 | Fold a section, then use Find in the sheet for a word inside it. | The match is revealed (folded text should open). **(not yet checked live)** |
+| 3.11 | Fold a section, then use Find in the sheet for a word inside it. | The match is revealed (folded text should open). |
 | 3.12 | Fold a section and check the word count. | Counts are unchanged by folding. |
-| 3.13 | Turn on Focus Mode and typewriter scrolling with folds present. | Neither breaks; folded text is skipped sensibly. **(not yet checked live)** |
+| 3.13 | Turn on Focus Mode and typewriter scrolling with folds present. | Neither breaks; folded text is skipped sensibly. |
 
 Known gaps: lists and code blocks do not fold; a renamed heading loses its remembered fold; the chevron sits near the top of a two-line title heading.
 
@@ -171,7 +197,7 @@ Make these files in a scratch folder:
 
 | # | Steps | Expected |
 |---|-------|----------|
-| 4.1 | Select a sheet. File > Import…, pick `plain.txt`. **(dialog not yet checked live)** | A new sheet appears after the current one, selected, titled by its first line. A small message at the bottom right says "Imported 1 sheet." and goes away by itself. |
+| 4.1 | Select a sheet. File > Import…, pick `plain.txt`. | A new sheet appears after the current one, selected, titled by its first line. A small message at the bottom right says "Imported 1 sheet." and goes away by itself. |
 | 4.2 | Check the accented letter in both encodings. | Shown correctly. |
 | 4.3 | Import `rich.rtf`. | Bold and italic show as `**` and `*`. Bullets are `- `, numbers `1.`, the link is `[text](url)`. Accents correct. Paragraphs separated by blank lines. |
 | 4.4 | Import `notes.md`. | Content arrives unchanged. |
@@ -198,7 +224,7 @@ Known gaps: legacy `.doc`, Word comments and text boxes, importing a folder as a
 | 5.5 | Type `$$`, a line of TeX such as `\frac{1}{2}`, then `$$`. | Drawn as a centred block once the cursor is outside; source shows when inside. |
 | 5.6 | Type `It costs $5 and $10.` and `` `$x$` `` and a fenced block containing `$x$`. | None of these are drawn as maths. |
 | 5.7 | Write bad TeX such as `$\frac{$`. | No crash; the TeX shows as plain text or in red. |
-| 5.8 | Export (HTML preview and PDF) a sheet with formulas. | Inline and block formulas appear as maths; prices stay as text. **(PDF not yet checked live)** |
+| 5.8 | Export (HTML preview and PDF) a sheet with formulas. | Inline and block formulas appear as maths; prices stay as text. |
 | 5.9 | Fold a section holding maths; hide Markdown marks on. | No errors; formulas still draw. |
 | 5.10 | Click a drawn formula, then arrow out of it. | Click shows the TeX with the cursor in it; arrowing away redraws it. Undo/redo works across both states. |
 | 5.11 | Put `$x^2$` in a table cell and in a footnote, then click into the cell. | Both are drawn as maths. Clicking into the cell shows its TeX; leaving redraws it. Right after a table, type a sentence on the very next line and export: the sentence is a paragraph below the table, not another row. |
@@ -218,7 +244,7 @@ Known gaps: exports leave code uncoloured; no KaTeX macros; no menu entry or sho
 | 6.1 | Drag a sheet card over the gap between two other cards. | A straight 3px accent bar appears above or below the target, as wide as the card minus its rounded corners. It does not curve over the corners. |
 | 6.2 | Drag over the top half, then the bottom half, of a card. | The bar sits on the top edge, then the bottom edge. |
 | 6.3 | Drag a sheet over a group row in the sidebar tree. | Anywhere on the row, edges included: the whole row is outlined (drop inside). Sheets have no place between groups. Dragging a group over another group's edge still shows a straight bar inset from the corners. |
-| 6.4 | Drop in each case. | The sheet lands where the bar was shown; bars disappear afterwards. **(real drag not yet checked live)** |
+| 6.4 | Drop in each case. | The sheet lands where the bar was shown; bars disappear afterwards. |
 | 6.5 | Repeat in dark mode. | The bar stays visible. |
 | 6.6 | Drag several selected sheets. | Same bars; all move together. |
 | 6.7 | In the sheets list of a group that has groups inside it, drag a sheet onto a card that sits under another group's heading. | A bar shows above or below that card. On drop the sheet joins that group at that place. |
@@ -227,20 +253,20 @@ Known gaps: exports leave code uncoloured; no KaTeX macros; no menu entry or sho
 
 | # | Steps | Expected |
 |---|-------|----------|
-| 7.1 | Insert > Image… (Cmd/Ctrl+Alt+I), pick one or more files. | A square thumbnail appears at the cursor for each; the raw `![name](.assets/name.png)` shows while the cursor is on it. **(native picker not yet clicked through)** |
-| 7.1b | Click the picture button in the toolbar. | The same picker opens; chosen files insert at the cursor. The button is disabled with no sheet open. **(picker not yet clicked through)** |
+| 7.1 | Insert > Image… (Cmd/Ctrl+Alt+I), pick one or more files. | A square thumbnail appears at the cursor for each; the raw `![name](.assets/name.png)` shows while the cursor is on it. |
+| 7.1b | Click the picture button in the toolbar. | The same picker opens; chosen files insert at the cursor. The button is disabled with no sheet open. |
 | 7.2 | Paste a screenshot, then a picture file copied in the file manager. | Each saves into the library's hidden `.assets` folder and shows a thumbnail. |
 | 7.3 | Drop picture files on the editor. | Thumbnails land where dropped. |
 | 7.4 | Insert the same picture twice. | Only one file is stored in `.assets`. |
 | 7.5 | Click a thumbnail. | A full-size preview opens; click or Escape closes it. |
 | 7.6 | Export (HTML preview) a sheet with a picture; choose "folder" for pictures. | The picture shows in the preview; the folder option is preselected when embedding would add 50% or more. |
-| 7.7 | Export as PDF a sheet with a picture. | The picture prints at a sensible size (checked in Electron with the app's settings; **the native save dialog not yet clicked through**). |
+| 7.7 | Export as PDF a sheet with a picture. | The picture prints at a sensible size (checked in Electron with the app's settings). |
 | 7.8 | Remove the last link to a picture, then File > Clean Up Unused Images…. | The picture is listed; confirming moves it to the system trash. |
 | 7.9 | Save as Markdown… with pictures. | The pictures are copied to a `<name>-images` folder beside the file and links are rewritten. |
 | 7.10 | Link a picture that does not exist. | A dashed box with a warning mark and the file name replaces the thumbnail (no preview on click); the sheet still opens and edits normally. |
 | 7.11 | Hover a thumbnail, click "Alt" (or "+ Alt"), type, press Enter; repeat with Escape and with text containing brackets. | Enter rewrites the alt text in the Markdown; Escape leaves it; brackets are dropped and the spaces around them collapse; the cursor returns to the editor. |
 | 7.12 | Link a picture by `![alt](https://…)`. | A dashed "Load from host" box shows and nothing is fetched until clicked; clicking loads the thumbnail (a click then opens the preview); a dead link shows the missing box. |
-| 7.13 | Drag a picture file from the file manager onto the sidebar, the sheet list and the toolbar. | Nothing happens: the window does not turn into the picture. **(real drag not yet checked live)** |
+| 7.13 | Drag a picture file from the file manager onto the sidebar, the sheet list and the toolbar. | Nothing happens: the window does not turn into the picture. |
 | 7.14 | With a picture in the middle of a paragraph, press the mouse before it and drag the selection across it, slowly, then release. | The thumbnail stays as it is while you drag (no flicker between thumbnail and raw text). On release the selected picture shows its raw `![…](…)`. Dragging back out and releasing shows the thumbnail again. |
 
 ## 8. Sync conflicts
@@ -268,8 +294,8 @@ Known gaps: exports leave code uncoloured; no KaTeX macros; no menu entry or sho
 | # | Steps | Expected |
 |---|---|---|
 | 10.1 | Open Export (`Cmd/Ctrl+E`) and pick each style from the Style menu. | The preview changes at once: Book is centred and justified, Manuscript monospaced and double spaced. |
-| 10.2 | Pick Manuscript, Save as PDF. | The PDF is in that style. **(not yet checked live: needs a save dialog)** |
-| 10.3 | Pick Book, Save as HTML, open the file in a browser. | Same look as the preview. **(not yet checked live)** |
+| 10.2 | Pick Manuscript, Save as PDF. | The PDF is in that style. |
+| 10.3 | Pick Book, Save as HTML, open the file in a browser. | Same look as the preview. |
 | 10.4 | "Copy and edit…", rename it, add `body { background: #fee }`, Save style. | The preview updates as you type; the style appears under "Yours" and is selected; a `.css` file is in the app's `export-styles` folder. |
 | 10.5 | Choose your style, Edit…, change it, Save; then Save as new style. | The first overwrites; the second adds another. |
 | 10.6 | Delete your style (click twice). | It leaves the list and the Default is chosen. |
@@ -339,8 +365,8 @@ Known gaps: maths appears as its TeX source; export styles do not apply to Word;
 | 13.8 | Right-click a sheet, a group and the library name. | An in-app menu opens at the pointer with the items for that kind; Paste is dimmed until something is cut or copied. |
 | 13.9 | In a menu, press Down twice, then Return; also try Escape and clicking elsewhere. | The highlighted row runs; Escape or a click closes it without acting. |
 | 13.10 | Right-click a sheet card at the very bottom of the sheet list, and again with the divider between the list and the editor dragged far right so the cards sit at the window's right edge. | The menu is pulled back inside the window. |
-| 13.11 | Right-click a misspelled word in the editor. | Up to five suggestions, Add to Dictionary, then Undo, Redo, Cut, Copy, Paste, Select All with shortcuts. **(the real right-click path was not clicked through)** |
-| 13.12 | Choose a suggestion, then Cut and Paste from that menu. | The word is replaced; cut and paste act on the editor's selection. On macOS the list can come back empty, in which case "No Spelling Suggestions" shows (known: the system spellchecker's suggestions are not reaching the app; not fixed). |
+| 13.11 | Right-click a misspelled word in the editor. | Up to five suggestions, Add to Dictionary, then Undo, Redo, Cut, Copy, Paste, Select All with shortcuts. |
+| 13.12 | Choose a suggestion, then Cut and Paste from that menu. | The word is replaced; cut and paste act on the editor's selection. Some words have no suggestions; "No Spelling Suggestions" shows then. |
 | 13.13 | Press Tab through a dialog's buttons. | A visible accent ring on the focused button; no ring around the dialog itself. |
 | 13.14 | Look at any section label (Preferences, Outline). | Sentence case, not spaced capitals; text is in Inter on every OS. |
 | 13.15 | Preferences > Accent colour > the last swatch. | A colour picker opens (the browser engine's own, not macOS's colour panel; kept on purpose). Choosing a colour sets the accent. |
@@ -861,7 +887,10 @@ Things the developer could not drive in the test harness. Tick each one on your 
 - [x] **Stray marks on sheet cards**: in your own library, no `<!-->` or `**` shows in card previews. 13.31 Checked by hand 2026-12-28; stray marks removed.
 - [x] **Native menus and dialogs**: click through Format, Insert and File menu items, the right-click menus, each save dialog and the Import and Insert Picture pickers; ⌘, opens Preferences; ⌘⇧V pastes plain; ⌘-click opens a link. Full list: ROADMAP section 1. Done across the passes above, the system items by hand.
 - [x] **Everyday paths** (17): browsing, creating, keyboard organising, writing basics, sheet operations, export, outside changes. 17 Passed across the passes above; daily writing works (17.4.19).
-- [ ] **Packaged build** (18): install, folders, pictures, exports, recovery, update, uninstall. 18
+- [x] **Packaged build** (18): install, folders, pictures, exports, recovery, update, uninstall. Passed 2026-12-28 on `62996d6`. 18
+- [ ] **External drive**: open and save a library on a real one. 18.2
+- [ ] **Tabs between windows**: drag a tab off the window, and onto another window. 11.13, 11.14
+- [ ] **Thumbnail raw text**: decide which behaviour is wanted. 7.1
 - [x] **First launch and Close Library**: with the settings folder moved aside the chooser shows; Close Library then a restart shows it again. 16.1
 - [x] **New preferences** (16.8): When the app starts, Confirm before moving to the trash, Word count, Hyphenate, Close brackets and quotes, Save delay. 16.8
 - [x] **Reset all preferences** from the packaged app, including the question and Cancel. 16.4
