@@ -588,6 +588,9 @@
 
   /** A click on the empty page around the text puts the cursor at the end. */
   function clickBelowText(e: MouseEvent): void {
+    // The editor has already dealt with it. It may have redrawn what was clicked
+    // (a formula turning into its source), which then looks like it is outside.
+    if (e.defaultPrevented || !(e.target as Node).isConnected) return
     const box = e.currentTarget as HTMLElement
     const path = sheetToFocusAtEnd(
       {

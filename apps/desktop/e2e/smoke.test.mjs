@@ -429,6 +429,17 @@ describe('the Edit menu', () => {
   })
 })
 
+describe('maths', () => {
+  it('shows the source of a drawn formula when it is clicked', async () => {
+    await start({ ...LIB, 'Novel/Sums.md': '# Sums\n\nEuler: $e^{i\\pi}+1=0$ here.\n\nend\n' })
+    await app.open('Sums')
+    await app.click(`[...document.querySelectorAll('.cm-line')].find(l => l.textContent === 'end')`)
+    await until(() => app.eval(`document.querySelector('.cm-math') !== null`), 'the drawn formula')
+    await app.click(`document.querySelector('.cm-math')`)
+    await until(() => app.eval(`document.querySelector('.cm-math') === null && document.querySelector('.cm-content').textContent.includes('$e^')`), 'the source', 3000)
+  })
+})
+
 describe('headings with hanging marks', () => {
   it('takes the cursor to the very start of the line, ahead of the marks', async () => {
     await start({ ...LIB, 'Novel/Head.md': '# Head\n\n## Section\n\nText.\n' })
