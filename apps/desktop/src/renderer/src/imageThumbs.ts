@@ -5,7 +5,8 @@ import { assetNameFromUrl, droppedImageLink, findImages } from '@inkwright/core'
 /**
  * A picture from the library's assets folder is drawn inline as a small fixed
  * square, whatever its shape, like Ulysses does. The Markdown underneath stays
- * plain, and the raw `![alt](.assets/name)` shows while the cursor is on it.
+ * plain, and the raw `![alt](.assets/name)` shows while the cursor is on it: moved
+ * up against it or into it, or with the picture selected.
  */
 
 /** Shows a picture at full size over the window; a click or Escape closes it. */
@@ -173,16 +174,20 @@ class ThumbWidget extends WidgetType {
   }
 }
 
-function build(state: EditorState): DecorationSet {
+/**
+ * `moved` is true when the cursor was just put where it is. A cursor that is only next to a
+ * picture because the picture was inserted there, or the sheet just opened, leaves the thumbnail.
+ */
+function build(state: EditorState, moved = false): DecorationSet {
   const sel = state.selection.main
   const ranges: Range<Decoration>[] = []
   for (const ref of findImages(state.doc.toString())) {
     const name = assetNameFromUrl(ref.url)
     const remote = /^https:\/\//i.test(ref.url) ? ref.url : ''
     if (!name && !remote) continue
-    // The raw text shows while the cursor is inside it or it is selected.
+    // The raw text shows while the cursor is on it or it is selected.
     if (sel.from < ref.to && sel.to > ref.from) continue
-    if (sel.empty && sel.head > ref.from && sel.head < ref.to) continue
+    if (moved && sel.empty && sel.head >= ref.from && sel.head <= ref.to) continue
     ranges.push(Decoration.replace({ widget: new ThumbWidget(name ?? '', ref.alt, remote) }).range(ref.from, ref.to))
   }
   return Decoration.set(ranges, true)
@@ -207,7 +212,7 @@ const field = StateField.define<DecorationSet>({
   update: (value, tr) => {
     if (tr.docChanged) return build(tr.state)
     if (tr.state.field(held)) return value
-    return tr.selection || tr.startState.field(held) ? build(tr.state) : value
+    return tr.selection || tr.startState.field(held) ? build(tr.state, true) : value
   },
   provide: (f) => [
     EditorView.decorations.from(f),

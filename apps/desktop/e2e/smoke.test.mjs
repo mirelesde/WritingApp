@@ -51,6 +51,23 @@ describe('the app', () => {
     assert.ok(await app.eval(`${app.sheetCard('Beta')} !== undefined`))
   })
 
+  it('shows a picture as Markdown while the cursor is next to it', async () => {
+    await start({ ...LIB, 'Novel/Pic.md': '![one](.assets/one.png)\n\nPic\n' })
+    await app.open('Pic')
+    const thumbs = () => app.eval(`document.querySelectorAll('.cm-image-thumb').length`)
+    const raw = () => app.eval(`document.querySelector('.cm-content').innerText.includes('.assets/one.png')`)
+    // Opening the sheet leaves the cursor at the start, but the picture stays a thumbnail.
+    assert.equal(await thumbs(), 1)
+    await app.click(`[...document.querySelectorAll('.cm-line')].find(l => l.textContent === 'Pic')`)
+    assert.equal(await thumbs(), 1)
+    await app.key('ArrowUp')
+    await app.key('ArrowUp')
+    await until(raw, 'the Markdown')
+    assert.equal(await thumbs(), 0)
+    await app.key('ArrowDown')
+    await until(async () => (await thumbs()) === 1, 'the thumbnail again')
+  })
+
   it('opens a sheet and saves what is typed', async () => {
     await start()
     await app.open('Alpha')
