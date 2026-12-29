@@ -18,6 +18,35 @@ The developer ran these by driving the built app (`apps/desktop/e2e/harness.mjs`
 
 Found and fixed: 13.33 step 2 (text lost after a window crash), 16.2.3 and 17.9.1 (new theme not listed until restart), 16.7.2 (Default Text Size set the wrong size), 16.8 (Close brackets and quotes "Off" ignored after a restart), 13.40 step 8 (Quick Open showed folder names), 17.5.2 (footnotes counted as words), 17.4.1 (a quote took two Returns to end), 17.5.5 (Return in New Sheet from Template… made a blank sheet). The failing steps were run again after the fixes.
 
+## Second automated run, 28 December 2026
+
+Sections 1 to 14, run the same way as above on the source build. Menu items were chosen by code and drags, drops and pastes were made by code, so real dragging, native pickers and how things look were **not** checked.
+
+| Steps | Result |
+|---|---|
+| 1 (all) | Passed. |
+| 2 | Passed, except 2.6 (not run). |
+| 3 (all) | Passed. Shortcuts were sent as keys to the window. |
+| 4 | Passed, except 4.7: the test `.docx` had no real list, heading, footnote or picture, so only the unit tests cover those. |
+| 5 | Passed after the fixes below. |
+| 6.1, 6.2, 6.3, 6.5 to 6.7 | Passed. |
+| 7.1b to 7.11 | Passed. 7.1: see below. |
+| 7.12 | The "Load from" box shows. Loading it was not run. |
+| 7.14 | Passed. |
+| 8, 9, 10, 11.1 to 11.12, 11.15, 11.16, 12 | Passed. 10.W1 and 10.W3 were checked in the file's XML, not in Word. 10.W2 not run. |
+| 13.1 to 13.10, 13.13 to 13.17, 13.19 to 13.21, 13.23, 13.24, 13.26 to 13.32 | Passed. |
+| 13.22 | Passed, except step 7 (Word). |
+| 14 | Passed for what overlaps the sections above. The other platforms were not tried. |
+
+Found and fixed: 5.10 (clicking a drawn formula did nothing), 4.3 (a TextEdit numbered list lost its numbers), 5.8 (a scrollbar printed beside a block formula), and long code lines cut off in PDF.
+
+Still to do by hand:
+
+- 7.1: the arrow keys step over a thumbnail, so its raw text shows only when the picture is selected. The script says it shows while the cursor is on it; decide which is wanted.
+- 7.13 (drag from Finder), 11.13 and 11.14 (drag a tab between windows), 13.11 and 13.12 (right-click a misspelled word: the harness got no spelling entries), 13.22 step 7 (Word).
+- Looks: 2.3, 2.11, 5.3, and text on the accent colour in dark mode (13.2).
+- Windows and Linux.
+
 ## Setup: a test library
 
 Open a library folder that holds a group `Test` (so the library is the folder *above* `Test`, not `Test` itself), with these sheets in `Test` (the first line is the title):
